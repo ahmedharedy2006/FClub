@@ -1,0 +1,61 @@
+﻿@using FClub.Application.Common
+@using FClub.Domain.DTOS.ContactUs
+@model ContactUsDto
+@inject IAppLocalizer Localizer
+
+
+<section class="newsteller style_two rounded_radius bg_op_1" style="background: url(/assets/images/comunication.webp);">
+    <div class="container">
+        <div class="inner_stell">
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="content">
+                        <h2>@Localizer["FollowUs"]</h2>
+                    </div>
+                    <div class="item_scubscribe">
+                        <div class="social_media_v_one style_two">
+                            <ul>
+                                @if (!string.IsNullOrEmpty(Model.FacebookUrl))
+                                {
+                                    <li>
+                                        <a href="@Model.FacebookUrl" target="_blank" aria-label="facebook">
+                                            <span class="fa fa-facebook"></span>
+                                            <small>facebook</small>
+                                        </a>
+                                    </li>
+                                }
+                                @if (!string.IsNullOrEmpty(Model.TwitterUrl))
+                                {
+                                    <li>
+                                        <a href="@Model.TwitterUrl" target="_blank" aria-label="X">
+                                            <span class="fa fa-twitter"></span>
+                                            <small>X</small>
+                                        </a>
+                                    </li>
+                                }
+                                @if (!string.IsNullOrEmpty(Model.YoutubeUrl))
+                                {
+                                    <li>
+                                        <a href="@Model.YoutubeUrl" target="_blank" aria-label="youtube">
+                                            <span class="fa fa-youtube"></span>
+                                            <small>Youtube</small>
+                                        </a>
+                                    </li>
+                                }
+                                @if (!string.IsNullOrEmpty(Model.InstagramUrl))
+                                {
+                                    <li>
+                                        <a href="@Model.InstagramUrl" target="_blank" aria-label="instagram">
+                                            <span class="fa fa-instagram"></span>
+                                            <small>instagram</small>
+                                        </a>
+                                    </li>
+                                }
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

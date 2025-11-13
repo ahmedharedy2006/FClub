@@ -1,0 +1,421 @@
+﻿@using FClub.Application.Common
+@using FClub.Areas.Public.VM
+@using Microsoft.AspNetCore.Http.Extensions
+@using Microsoft.AspNetCore.Localization
+@inject IAppLocalizer Localizer
+@model NewsPartialViewModel
+
+@{
+    Layout = "_layout_Client";
+    ViewData["Title"] = Localizer["News"];
+
+ 
+
+    ViewData["LayoutData"] = new LayoutViewModel
+    {
+        TopBarInfo = Model.TopBarInfo,
+        ContactSection = Model.ContactSection
+    };
+        var requestCulture = Context.Features.Get<IRequestCultureFeature>();
+    var currentCulture = requestCulture?.RequestCulture.Culture.Name ?? "en";
+    var isArabic = currentCulture.StartsWith("ar");
+}
+
+                <section class="p-relative">
+                    <div class="scientific-bg-right">
+                        <img width="861" src="~/assets/images/testimonial.png" alt="patern">
+                    </div>
+                    <div class="pd_top_50"></div>
+                    <div class="container">
+                        <div class="row">
+                            <div class="join-us-one">
+                                <div class="container">
+                                    <div class="join-us-one__inner">
+                                        <div class="join-us-one__shape-1">
+                                            <img src="~/assets/images/join-us-one-shape-1.png" alt="">
+                                        </div>
+                                        <div class="join-us-one__shape-2">
+                                            <img src="~/assets/images/join-us-one-shape-2.png" alt="">
+                                        </div>
+                                        <form class="join-us-one__contact-form" method="get" asp-controller="News" asp-action="Index" id="newsSearchForm">
+                                            <input type="hidden" name="pageNumber" value="1" id="pageNumberInput">
+                                            <div class="row">
+                                                <div class="col-xl-3 col-lg-3 col-md-12 col-sm-12 col-xs-12 pd_top_15 pd_bottom_15">
+                                                    <div class="search-title">@Localizer["Search"]</div>
+                                                </div>
+                                                <div class="col-xl-3 col-lg-3 col-md-6 col-sm-12 col-xs-12 pd_top_15 ">
+                                                    <input type="text"
+                                                        placeholder="@Localizer["TypeHere"]..."
+                                                           name="searchTerm"
+                                                           value="@Model?.SearchTerm"
+                                                           class="form-control">
+                                                </div>
+                                                <div class="col-xl-3 col-lg-3 col-md-6 col-sm-12 col-xs-12 pd_top_15">
+                                              <select name="year" class="custom-select sources" placeholder=@Localizer["ChooseYear"] >
+                                                <option value="">@Localizer["ChooseYear"]</option>
+                                                @foreach (var year in ViewBag.AvailableYears)
+                                                {
+                                                    <option value="@year" selected="@(ViewBag.SelectedYear == year)">
+                                                        @year
+                                                    </option>
+                                                }
+                                            </select>
+                                            
+                                                </div>
+                                                <div class="col-xl-3 col-lg-3 col-md-12 col-sm-12 col-xs-12 pd_top_15 pd_bottom_15 two-buttons-center">
+                                                          <button type="submit"  class="theme-btn two " >
+                                                        <i class="icon-search2"></i> <div>@Localizer["Search"]</div> 
+                                                    </button>
+        
+                                                          <a href="@Url.Action("Index", "News")" class="theme-btn two" >
+                                                        <i class="icon-close"></i><div>@Localizer["Cancel"] </div> 
+                                                    </a>
+                                                  
+                                                </div>
+                                            </div>
+                                        </form>
+                                        <div class="join-us-one__form-box"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="pd_bottom_50"></div>
+                </section>
+
+                <!-- منطقة عرض الأخبار -->
+                <div id="newsGridContainer">
+                    <!-- منطقة عرض الأخبار -->
+                    <section class="p-relative">
+                        <div class="container">
+                            <div class="row">
+                                <div class="service_section grid_all three_column news_wrapper_grid dark_color">
+                                    <div class="grid_show_case grid_layout clearfix">
+                                        @if (Model.News?.Items != null && Model.News.Items.Any())
+                                        {
+                                            @foreach (var item in Model.News.Items)
+                                            {
+                                                var arabicTranslation = item.Translations?.FirstOrDefault(t => t.LanguageCode == "ar");
+                                                var englishTranslation = item.Translations?.FirstOrDefault(t => t.LanguageCode == "en");
+
+                                                var displayTitle = isArabic ?
+                                                (arabicTranslation?.Title ?? "لا يوجد عنوان عربي") :
+                                                (englishTranslation?.Title ?? "No English Title");
+
+                                                var displayDescription = isArabic ?
+                                                (arabicTranslation?.Description ?? "لا يوجد مقال مكتوبه ب الللغه العربيه") :
+                                                (englishTranslation?.Description ?? "Not found");
+
+                                                <div class="grid_box _card ">
+                                                    <div class="service_post style_four h-100">
+                                                        <div class="image_box">
+                                                            <div class="icon_box">
+                                                                <div class="text-three">@item.CreatedAt.ToString("dd")</div>
+                                                                <div class="text-five">@item.CreatedAt.ToString("MMM")</div>
+                                                            </div>
+                                                            @if (!string.IsNullOrEmpty(item.ImageUrl))
+                                                            {
+                                                                <img src="@item.ImageUrl" class="img-fluid" alt="@displayTitle" loading="lazy">
+                                                            }
+                                                            else
+                                                            {
+                                                                <img src="~/assets/images/news.jpg" class="img-fluid" alt="default image" loading="lazy">
+                                                            }
+                                                        </div>
+                                                        <div class="content_in_box h-100">
+                                                            <div class="content_box h-100">
+                                                                <h2 class="title_service">
+                                                                    <a target="_self" href="@Url.Action("Details", "News", new { id = item.Id })">
+                                                                        @(!string.IsNullOrEmpty(displayTitle) ? displayTitle : "No Title")
+                                                                    </a>
+                                                                </h2>
+                                                                <p class="short_desc">
+                                                                    @if (!string.IsNullOrEmpty(displayDescription))
+                                                                    {
+                                                                        @if (displayDescription.Length > 100)
+                                                                        {
+                                                                            @displayDescription.Substring(0, 100)
+                                                                            <text>...</text>
+                                                                        }
+                                                                        else
+                                                                        {
+                                                                            @displayDescription
+                                                                        }
+                                                                    }
+                                                                    else
+                                                                    {
+                                                                        <text>@Localizer["NoDescriptionAvailable"]</text>
+                                                                    }
+                                                                </p>
+                                                                <a target="_self" href="@Url.Action("Details", "News", new { id = item.Id })" class="read-more-link">
+                                                                    @Localizer["ReadMore"] <i class="icon-right-arrow-long"></i>
+                                                                </a>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            }
+                                        }
+                                        else
+                                        {
+                                            <div class="col-12">
+                                                <div class="no-results">
+                                                    <h3>@Localizer["NoNewsFound"]</h3>
+                                                    <p>@Localizer["TryDifferentSearch"]</p>
+                                                </div>
+                                            </div>
+                                        }
+                                           </div> <!-- .grid_show_case -->
+                </div> <!-- .service_section -->
+            </div> <!-- .row -->
+        </div> <!-- .container -->
+    </section> <!-- .p-relative -->
+</div>
+                 <!-- Pagination -->
+                        @if (Model?.News != null && Model.News.TotalPages > 1)
+                        {
+                            <section class="bg_op_1" style="background-image: url(/assets/images/bg-footer-01.webp);">
+                                <div class="container">
+                                    <div class="row">
+                                        <div id="pag-cover">
+                                            <div id="pg-links">
+                                                <!-- السهم الأيسر -->
+                                                <div class="td arr-cover">
+                                                    @if (Model.News.PageNumber > 1)
+                                                    {
+                                                        <a href="@Url.Action("Index", "News", new { 
+                                                            searchTerm = Model.SearchTerm,
+                                                            year = Model.Year,
+                                                            pageNumber = Model.News.PageNumber - 1,
+                                                            pageSize = 12
+                                                        })" class="arrow" id="l-arrow">
+                                                            <i class="icon-left-arrow"></i>
+                                                        </a>
+                                                    }
+                                                    else
+                                                    {
+                                                        <div class="arrow" style="opacity:0.5; cursor:not-allowed;">
+                                                            <i class="icon-left-arrow"></i>
+                                                        </div>
+                                                    }
+                                                </div>
+                        
+                                                <!-- أرقام الصفحات -->
+                                                <div class="td">
+                                                    <div id="links">
+                                                        @{
+                                                            int startPage = Math.Max(1, Model.News.PageNumber - 2);
+                                                            int endPage = Math.Min(Model.News.TotalPages, Model.News.PageNumber + 2);
+                        
+                                                            if (startPage > 1)
+                                                            {
+                                                                <a href="@Url.Action("Index", "News", new { 
+                                                                    searchTerm = Model.SearchTerm,
+                                                                    year = Model.Year,
+                                                                    pageNumber = 1,
+                                                                    pageSize = 12
+                                                                })" class="pg-link @(1 == Model.News.PageNumber ? "active" : "")">
+                                                                    <span>1</span>
+                                                                </a>
+                                                                if (startPage > 2)
+                                                                {
+                                                                    <div class="pg-link" style="cursor:default;">
+                                                                        <span>...</span>
+                                                                    </div>
+                                                                }
+                                                            }
+                        
+                                                            for (int i = startPage; i <= endPage; i++)
+                                                            {
+                                                                <a href="@Url.Action("Index", "News", new { 
+                                                                    searchTerm = Model.SearchTerm,
+                                                                    year = Model.Year,
+                                                                    pageNumber = i,
+                                                                    pageSize = 12
+                                                                })" class="pg-link @(i == Model.News.PageNumber ? "active" : "")">
+                                                                    <span>@i</span>
+                                                                </a>
+                                                            }
+                        
+                                                            if (endPage < Model.News.TotalPages)
+                                                            {
+                                                                if (endPage < Model.News.TotalPages - 1)
+                                                                {
+                                                                    <div class="pg-link" style="cursor:default;">
+                                                                        <span>...</span>
+                                                                    </div>
+                                                                }
+                                                                <a href="@Url.Action("Index", "News", new { 
+                                                                    searchTerm = Model.SearchTerm,
+                                                                    year = Model.Year,
+                                                                    pageNumber = Model.News.TotalPages,
+                                                                    pageSize = 12
+                                                                })" class="pg-link @(Model.News.TotalPages == Model.News.PageNumber ? "active" : "")">
+                                                                    <span>@Model.News.TotalPages</span>
+                                                                </a>
+                                                            }
+                                                        }
+                                                    </div>
+                                                </div>
+                        
+                                                <!-- السهم الأيمن -->
+                                                <div class="td arr-cover">
+                                                    @if (Model.News.PageNumber < Model.News.TotalPages)
+                                                    {
+                                                        <a href="@Url.Action("Index", "News", new { 
+                                                            searchTerm = Model.SearchTerm,
+                                                            year = Model.Year,
+                                                            pageNumber = Model.News.PageNumber + 1,
+                                                            pageSize = 12
+                                                        })" class="arrow" id="r-arrow">
+                                                            <i class="icon-right-arrow"></i>
+                                                        </a>
+                                                    }
+                                                    else
+                                                    {
+                                                        <div class="arrow" style="opacity:0.5; cursor:not-allowed;">
+                                                            <i class="icon-right-arrow"></i>
+                                                        </div>
+                                                    }
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </section>
+
+                        }
+                        </section>
+
+    <style>
+.news_wrapper_grid .grid_show_case {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 25px;
+    align-items: stretch;
+}
+
+.news_wrapper_grid .grid_box {
+    height: 480px;
+    display: flex;
+}
+
+.news_wrapper_grid .service_post {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+.news_wrapper_grid .image_box {
+    height: 200px;
+    flex-shrink: 0;
+}
+
+.news_wrapper_grid .image_box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.news_wrapper_grid .content_in_box {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 15px;
+}
+
+.news_wrapper_grid .content_box {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.news_wrapper_grid .title_service {
+    min-height: 60px;
+    margin-bottom: 10px;
+}
+
+.news_wrapper_grid .short_desc {
+    flex: 1;
+    overflow: hidden;
+    margin-bottom: 15px;
+    line-height: 1.5;
+}
+</style>
+ 
+    <script>
+  
+         $(document).ready(function() {
+             // تفعيل البحث عند submit النموذج
+             $('#newsSearchForm').on('submit', function(e) {
+                 e.preventDefault();
+                 loadNews(1); // العودة للصفحة الأولى عند البحث
+             });
+
+
+             // تفعيل الباجينيشن
+             $(document).on('click', '.pagination .page-link', function(e) {
+                 e.preventDefault();
+                 var pageNumber = $(this).data('page');
+                 loadNews(pageNumber);
+             });
+         });
+
+            function loadPage(page) {
+                // تحديث الرابط مع معلمة الصفحة
+                const url = new URL(window.location.href);
+                url.searchParams.set('page', page);
+                window.location.href = url.toString();
+            }
+         function loadNews(pageNumber) {
+             var searchTerm = $('input[name="searchTerm"]').val();
+             var year = $('select[name="year"]').val();
+
+             $('#pageNumberInput').val(pageNumber);
+
+             $.ajax({
+                 url: '@Url.Action("Index", "News")',
+                 type: 'GET',
+                 data: {
+                     searchTerm: searchTerm,
+                     year: year,
+                     pageNumber: pageNumber,
+                     pageSize: 12
+                 },
+                 success: function(result) {
+                     // استبدال منطقة الأخبار بالنتيجة الجديدة
+                     $('section.p-relative .container').first().parent().html(result);
+                 },
+                 error: function(xhr, status, error) {
+                     console.error('Error loading news:', error);
+                 }
+             });
+         }
+                 document.addEventListener('DOMContentLoaded', function() {
+            // التعامل مع النقر على أرقام الصفحات
+            document.querySelectorAll('.pg-link').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const page = this.getAttribute('data-page');
+                    if (page && !this.querySelector('span').textContent.includes('...')) {
+                        loadPage(parseInt(page));
+                    }
+                });
+            });
+
+            // التعامل مع الأسهم
+            document.querySelectorAll('.arrow').forEach(arrow => {
+                arrow.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const page = this.getAttribute('data-page');
+                    const isDisabled = this.style.opacity === '0.5';
+
+                    if (page && !isDisabled) {
+                        loadPage(parseInt(page));
+                    }
+                });
+            });
+
+        });
+    </script>

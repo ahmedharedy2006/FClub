@@ -1,0 +1,189 @@
+﻿@using FClub.Application.Common
+@using FClub.Areas.Admin.VM
+@model CreateMediaAlbumViewModel
+@inject IAppLocalizer Localizer
+@{
+    ViewData["Title"] = Localizer["AddNewAlbum"];
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+<section class="content">
+    <div class="row">
+        <div class="col-12">
+            <div class="box-head">
+                <div class="box-body-head">
+                    <ul class="bubbles">
+                        @for (int i = 1; i <= 20; i++)
+                        {
+                            <li class="bubble"></li>
+                        }
+                    </ul>
+                    <div class="clearfix">
+                        <div class="row">
+                            <div class="col-md-6 col-12 d-flex align-items-center">
+                                <h4 class="text-capitalize">
+                                    <span class="quick-link"><b>@Localizer["AddNewAlbum"]</b></span>
+                                </h4>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-12">
+            <div class="box">
+                <div class="box-body">
+                    <form asp-action="CreateAlbum" method="post" enctype="multipart/form-data" id="createAlbumForm">
+                        @Html.AntiForgeryToken()
+
+                        <div class="row">
+                            <div class="col-md-8">
+                                <div class="card mb-4">
+                                    <div class="card-header">
+                                        <h5 class="card-title">@Localizer["BasicInformation"]</h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <!-- حقل العنوان -->
+                                        <div class="mb-3">
+                                            <label asp-for="TitleAr" class="form-label">@Localizer["AlbumTitleAR"] *</label>
+                                            <input asp-for="TitleAr" class="form-control" placeholder="@Localizer["EnterAlbumTitle"]" required />
+                                            <small class="form-text text-muted">@Localizer["TitleHint"]</small>
+                                            <span asp-validation-for="TitleAr" class="text-danger"></span>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label asp-for="Title" class="form-label">@Localizer["AlbumTitleEN"] *</label>
+                                            <input asp-for="Title" class="form-control" placeholder="@Localizer["EnterAlbumTitle"]" required />
+                                            <small class="form-text text-muted">@Localizer["TitleHint"]</small>
+                                            <span asp-validation-for="Title" class="text-danger"></span>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label asp-for="AlbumDate" class="form-label">@Localizer["AlbumDate"]</label>
+                                            <input asp-for="AlbumDate" type="date" class="form-control" required />
+                                            <small class="form-text text-muted">@Localizer["AlbumDateHint"]</small>
+                                            <span asp-validation-for="AlbumDate" class="text-danger"></span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-4">
+                                <div class="card mt-4" style="background-color: #fb6f14; color: white;">
+                                    <div class="card-header">
+                                        <h5 class="card-title">@Localizer["QuickTips"]</h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="alert alert-info bg-white text-dark">
+                                            <h6><i class="fas fa-info-circle"></i> @Localizer["ImportantInformation"]:</h6>
+                                            <ul class="mb-0 ps-3">
+                                                <li>@Localizer["TipChooseClearTitle"]</li>
+                                                <li>@Localizer["TipAddMediaLater"]</li>
+                                                <li>@Localizer["TipDisplayOrder"]</li>
+                                                <li>@Localizer["TipDeleteFuture"]</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- أزرار الحفظ -->
+                        <div class="row mt-4">
+                            <div class="col-12">
+                                <div class="d-flex justify-content-end gap-2">
+                                    <a href="@Url.Action("Index")" class="btn btn-secondary">@Localizer["Cancel"]</a>
+                                    <button type="submit" class="btn btn-rss" id="submitBtn">
+                                        <i class="fa fa-save"></i> @Localizer["SaveAlbum"]
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.5/jquery.validate.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validation-unobtrusive/4.0.0/jquery.validate.unobtrusive.min.js"></script>
+
+    <style>
+        .field-validation-error:not(:empty) ~ .form-text.text-muted {
+            display: none;
+        }
+
+        /* إخفاء الـ hint عندما يكون الحقل فيه خطأ */
+        .input-validation-error ~ .form-text.text-muted {
+            display: none;
+        }
+    </style>
+
+    <script>
+        $(document).ready(function () {
+            // التأكد من أن jQuery Validation يعمل
+            if ($.validator) {
+                console.log('jQuery Validation loaded successfully');
+            }
+
+            if ($.validator.unobtrusive) {
+                console.log('jQuery Validation Unobtrusive loaded successfully');
+            }
+
+            // التحقق من صحة النموذج قبل الإرسال
+            $('#editAlbumForm').on('submit', function (e) {
+                const form = $(this);
+                const submitBtn = $('#submitBtn');
+
+                // التحقق من الصحة باستخدام jQuery Validation
+                if (!form.valid()) {
+                    e.preventDefault();
+                    console.log('Form validation failed');
+                    highlightErrors();
+                    return false;
+                }
+
+                console.log('Form validation passed');
+
+                // تعطيل زر الحفظ وإظهار حالة التحميل
+                submitBtn.prop('disabled', true).html('<i class="fas fa-spinner fa-spin"></i> @Localizer["Save"]');
+
+                // إذا كان النموذج صالحاً، سيتم الإرسال تلقائياً
+                // لا حاجة لمنع الإرسال إلا إذا كان هناك خطأ
+            });
+
+            // وظيفة لتسليط الضوء على الأخطاء
+            function highlightErrors() {
+                $('.field-validation-error').each(function() {
+                    const errorSpan = $(this);
+                    if (errorSpan.text().trim() !== '') {
+                        // إيجاد الحقل المرتبط وإضافة class الخطأ
+                        const fieldName = errorSpan.attr('data-valmsg-for');
+                        if (fieldName) {
+                            $(`[name="${fieldName}"]`).addClass('is-invalid');
+                        }
+                    }
+                });
+            }
+
+            // إزالة حالة الخطأ عند التعديل
+            $('select, input, textarea').on('input change', function () {
+                $(this).removeClass('is-invalid');
+
+                // إعادة إظهار الـ hint إذا لم يعد هناك خطأ
+                const field = $(this);
+                const errorSpan = $(`[data-valmsg-for="${field.attr('name')}"]`);
+                if (errorSpan.text().trim() === '') {
+                    field.nextAll('.form-text.text-muted').show();
+                }
+            });
+
+            // التحقق من صحة النموذج عند التحميل
+            console.log('Form valid on load:', $('#editAlbumForm').valid());
+        });
+    </script>
+}

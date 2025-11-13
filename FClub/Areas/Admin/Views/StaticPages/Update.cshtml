@@ -1,0 +1,293 @@
+﻿@using FClub.Application.Common
+@using FClub.Domain.DTOS.Section
+@model UpdateSectionDto
+@inject IAppLocalizer Localizer
+
+@{
+    var pageName = ViewBag.PageName as string ?? "quality";
+    var pageTitle = ViewBag.PageTitle as string ?? "Update Page";
+    ViewData["Title"] = pageTitle;
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+
+    // البحث عن الترجمات الحالية
+    var enTranslation = Model.Translations?.FirstOrDefault(t => t.LanguageCode == "en") ?? new SectionTranslationDto { LanguageCode = "en" };
+    var arTranslation = Model.Translations?.FirstOrDefault(t => t.LanguageCode == "ar") ?? new SectionTranslationDto { LanguageCode = "ar" };
+
+    // تحديد الفهرس لكل لغة
+    var enIndex = 0;
+    var arIndex = 1;
+
+    // إذا كانت الترجمات موجودة، نستخدم الفهرس الفعلي
+    if (Model.Translations != null && Model.Translations.Any())
+    {
+        var enExisting = Model.Translations.FirstOrDefault(t => t.LanguageCode == "en");
+        var arExisting = Model.Translations.FirstOrDefault(t => t.LanguageCode == "ar");
+
+        if (enExisting != null) enIndex = Model.Translations.ToList().IndexOf(enExisting);
+        if (arExisting != null) arIndex = Model.Translations.ToList().IndexOf(arExisting);
+    }
+}
+
+<section class="content">
+    <div class="row">
+        <div class="col-12">
+            <div class="box-head">
+                <div class="box-body-head">
+                    <ul class="bubbles">
+                        @for (int i = 1; i <= 20; i++)
+                        {
+                            <li class="bubble"></li>
+                        }
+                    </ul>
+                    <div class="clearfix">
+                        <div class="row">
+                            <div class="col-sm-6 col-12 d-flex align-items-center">
+                                <h4 class="text-capitalize">
+                                    <span class="quick-link"><b>Static Pages</b></span><b></b>
+                                    - @pageTitle
+                                </h4>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-xl-12 col-12">
+            <div class="box">
+                <div class="box-header">
+                    <h4 class="box-title text-capitalize">@Localizer["EditData"]</h4>
+                </div>
+                <div class="row box-body">
+                    <div class="col-12">
+                        <form asp-action="Update" method="POST" enctype="multipart/form-data" id="updateForm">
+                            <input type="hidden" name="pageName" value="@pageName" />
+                            @Html.AntiForgeryToken()
+
+             
+
+                            <ul class="nav nav-tabs mb-3" id="languageTabs" role="tablist">
+                                <li class="nav-item" role="presentation">
+                                    <a class="nav-link active rounded-top" id="en-tab" data-bs-toggle="tab" href="#en-content" role="tab" aria-controls="en-content" aria-selected="true">@Localizer["English"]</a>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <a class="nav-link rounded-top" id="ar-tab" data-bs-toggle="tab" href="#ar-content" role="tab" aria-controls="ar-content" aria-selected="false">@Localizer["Arabic"] </a>
+                                </li>
+                            </ul>
+
+                            <div class="tab-content" id="languageTabsContent">
+                                <!-- English Tab -->
+                                <div class="tab-pane fade show active" id="en-content" role="tabpanel" aria-labelledby="en-tab">
+                                    <input type="hidden" name="Translations[0].LanguageCode" value="en" />
+
+                                    <div class="mb-3 row">
+                                        <label for="enTitle" class="col-sm-2 col-form-label">@Localizer["Title"] *</label>
+                                        <div class="col-sm-10">
+                                            <input type="text"
+                                                   name="Translations[0].Title"
+                                                   class="form-control"
+                                                   value="@enTranslation.Title"
+                                                   id="enTitle"
+                                                   data-val="true"
+                                                   data-val-required="@Localizer["TitleRequired"]"
+                                                   data-val-length="@Localizer["TitleLength"]"
+                                                   data-val-length-max="200">
+                                            <span class="text-danger field-validation-valid"
+                                                  data-valmsg-for="Translations[0].Title"
+                                                  data-valmsg-replace="true"></span>
+                                        </div>
+                                    </div>
+
+                                    <div class="mb-3 row">
+                                        <label for="enDescription" class="col-sm-2 col-form-label">@Localizer["Description"]</label>
+                                        <div class="col-sm-10">
+                                            <textarea id="enDescription"
+                                                      name="Translations[0].Description"
+                                                      class="form-control"
+                                                      rows="10"
+                                                      data-val="true"
+                                                      data-val-length="@Localizer["DescriptionLength"]"
+                                                      data-val-length-max="1000">@enTranslation.Description</textarea>
+                                            <span class="text-danger field-validation-valid"
+                                                  data-valmsg-for="Translations[0].Description"
+                                                  data-valmsg-replace="true"></span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Arabic Tab -->
+                                <div class="tab-pane fade" id="ar-content" role="tabpanel" aria-labelledby="ar-tab">
+                                    <input type="hidden" name="Translations[1].LanguageCode" value="ar" />
+
+                                    <div class="mb-3 row">
+                                        <label for="arTitle" class="col-sm-2 col-form-label">@Localizer["Title"] *</label>
+                                        <div class="col-sm-10">
+                                            <input type="text"
+                                                   name="Translations[1].Title"
+                                                   class="form-control"
+                                                   value="@arTranslation.Title"
+                                                   id="arTitle"
+                                                   style="direction: rtl;"
+                                                   data-val="true"
+                                                   data-val-required="@Localizer["TitleRequired"]"
+                                                   data-val-length="@Localizer["TitleLength"]"
+                                                   data-val-length-max="200">
+                                            <span class="text-danger field-validation-valid"
+                                                  data-valmsg-for="Translations[1].Title"
+                                                  data-valmsg-replace="true"></span>
+                                        </div>
+                                    </div>
+
+                                    <div class="mb-3 row">
+                                        <label for="arDescription" class="col-sm-2 col-form-label">@Localizer["Description"]</label>
+                                        <div class="col-sm-10">
+                                            <textarea id="arDescription"
+                                                      name="Translations[1].Description"
+                                                      class="form-control"
+                                                      rows="10"
+                                                      style="direction: rtl;"
+                                                      data-val="true"
+                                                      data-val-length="@Localizer["DescriptionLength"]"
+                                                      data-val-length-max="1000">@arTranslation.Description</textarea>
+                                            <span class="text-danger field-validation-valid"
+                                                  data-valmsg-for="Translations[1].Description"
+                                                  data-valmsg-replace="true"></span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                            <!-- Image Upload Section -->
+                            <div class="mb-3 row">
+                                <label for="ImageUrl" class="col-sm-2 col-form-label">Image</label>
+                                <div class="col-sm-10">
+                                    <div class="row">
+                                        <div class="col-sm-12 pt-3">
+                                            @if (!string.IsNullOrEmpty(Model.ImageUrl))
+                                            {
+                                                <div class="mb-3">
+                                                    <img src="@Model.ImageUrl" alt="Current Image" class="img-thumbnail" style="max-height: 200px;">
+                                                </div>
+                                            }
+                                            <input type="file" name="imageFile" class="form-control" id="customFile" accept="image/*">
+                                            <input type="hidden" asp-for="ImageUrl" />
+                                            <font class="hint">
+                                                @Localizer["FileSizeHint"]
+                                            </font>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12 d-flex justify-content-end mt-4">
+                                <button type="submit" class="btn btn btn-rss me-2 ">
+                                    <i class="fas fa-save"></i>@Localizer["Update"]
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.5/jquery.validate.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validation-unobtrusive/4.0.0/jquery.validate.unobtrusive.min.js"></script>
+
+    <script>
+        $(document).ready(function () {
+            var $form = $('#updateForm');
+
+            // إعادة تهيئة التحقق من الصحة بشكل صحيح
+            function initializeValidation() {
+                $form.removeData('validator');
+                $form.removeData('unobtrusiveValidation');
+                $.validator.unobtrusive.parse($form);
+
+                // إعدادات مخصصة للتحقق من الصحة
+                $.validator.setDefaults({
+                    ignore: [], // التأكد من تحقق جميع الحقول بما فيها المخفية
+                    errorClass: 'is-invalid',
+                    validClass: 'is-valid',
+                    errorPlacement: function (error, element) {
+                        if (element.hasClass('form-control')) {
+                            error.addClass('invalid-feedback d-block');
+                            element.after(error);
+                        } else {
+                            error.insertAfter(element);
+                        }
+                    },
+                    highlight: function (element, errorClass, validClass) {
+                        $(element).addClass(errorClass).removeClass(validClass);
+                        $(element).closest('.form-control').addClass(errorClass);
+                    },
+                    unhighlight: function (element, errorClass, validClass) {
+                        $(element).removeClass(errorClass).addClass(validClass);
+                        $(element).closest('.form-control').removeClass(errorClass);
+                    }
+                });
+            }
+
+            // تهيئة التحقق من الصحة عند التحميل
+            initializeValidation();
+
+            // إعادة التهيئة عند تبديل التبويبات
+            $('a[data-bs-toggle="tab"]').on('shown.bs.tab', function () {
+                setTimeout(initializeValidation, 100);
+            });
+
+            // التحقق من الصحة قبل الإرسال
+            $form.on('submit', function (e) {
+                const btn = $(this).find('button[type="submit"]');
+
+                // إعادة التهيئة قبل التحقق
+                initializeValidation();
+
+                if (!$form.valid()) {
+                    // الانتقال إلى أول تبويب به خطأ
+                    const firstError = $('.is-invalid').first();
+                    if (firstError.length) {
+                        const tabPane = firstError.closest('.tab-pane');
+                        const tabId = tabPane.attr('id');
+                        const tabSelector = `a[href="#${tabId}"]`;
+                        $(tabSelector).tab('show');
+
+                        $('html, body').animate({
+                            scrollTop: firstError.offset().top - 100
+                        }, 500);
+                        firstError.focus();
+                    }
+
+                    btn.prop('disabled', false);
+                    btn.html('<i class="fas fa-save"></i> @Localizer["Update"]');
+                    return false;
+                }
+
+                // تفعيل Loader إذا كانت الصياغة صحيحة
+                btn.prop('disabled', true);
+                btn.html('<i class="fas fa-spinner fa-spin"></i> @Localizer["Updating"]...');
+                return true;
+            });
+
+            // إضافة CSS لتحسين المظهر
+            $('head').append(`
+                <style>
+                    .is-invalid {
+                        border-color: #dc3545 !important;
+                    }
+                    .invalid-feedback {
+                        display: block;
+                    }
+                    .field-validation-error {
+                        color: #dc3545;
+                        font-size: 0.875rem;
+                    }
+                </style>
+            `);
+        });
+    </script>
+}

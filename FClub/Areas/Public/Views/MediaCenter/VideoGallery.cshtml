@@ -1,0 +1,412 @@
+﻿@using FClub.Application.Common
+@using FClub.Areas.Public.VM
+@using Microsoft.AspNetCore.Http.Extensions
+@using Microsoft.AspNetCore.Localization
+@inject IAppLocalizer Localizer
+@model VideoGalleryViewModel
+
+@{
+    Layout = "_layout_Client";
+    ViewData["Title"] =  Localizer["VideoGalleryPageTitle"];
+    ViewData["Description"]= Localizer["VideoGalleryPageDescription"];
+    var breadcrumbs = new List<Breadcrumb>
+    {
+        new Breadcrumb { Text = Localizer["MediaCenter"], IsActive=false, Url = Url.Action("Index", "MediaCenter") },
+    };
+    ViewData["Breadcrumbs"] = breadcrumbs;
+
+    ViewData["LayoutData"] = new LayoutViewModel
+    {
+        TopBarInfo = Model.TopBarInfo,
+        ContactSection = Model.ContactSection
+    };
+
+    var requestCulture = Context.Features.Get<IRequestCultureFeature>();
+    var currentCulture = requestCulture?.RequestCulture.Culture.Name ?? "en";
+    var isArabic = currentCulture.StartsWith("ar");
+
+
+}
+
+
+
+
+                <section class="p-relative">
+                    <div class="scientific-bg-right">
+                        <img width="861" src="~/assets/images/testimonial.png" alt="patern">
+                    </div>
+                    <div class="pd_top_50"></div>
+                    <div class="container">
+                        <div class="row">
+                            @if (Model.Videos?.Items != null && Model.Videos.Items.Any())
+                            {
+                                foreach (var video in Model.Videos.Items)
+                                {
+                                    <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 col-xs-12">
+                                        <div class="project_post style_one mr_bottom_20">
+                                            <div class="video-container">
+                                                @if (!string.IsNullOrEmpty(video.Url))
+                                                {
+                                                    var videoId = ExtractYouTubeId(video.Url);
+                                                    if (!string.IsNullOrEmpty(videoId))
+                                                    {
+                                                        <iframe title="YouTube video player"
+                                                                src="https://www.youtube.com/embed/@videoId"
+                                                                width="560" height="315" frameborder="0"
+                                                                allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                                                allowfullscreen="allowfullscreen">
+                                                        </iframe>
+                                                    }
+                                                    else
+                                                    {
+                                                        <div class="video-placeholder">
+                                                            <p>@Localizer["InvalidVideoUrl"]</p>
+                                                        </div>
+                                                    }
+                                                }
+                                                else
+                                                {
+                                                    <div class="video-placeholder">
+                                                        <p>@Localizer["NoVideoAvailable"]</p>
+                                                    </div>
+                                                }
+                                            </div>
+                                            <div class="project_caro_content">
+                                                <div class="left_side">
+                                                    <h2 class="title_pro">
+                                                        @(isArabic? video.TitleAr: video.TitleEn)
+                                                    </h2>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                }
+                            }
+                            else
+                            {
+                                <div class="col-12">
+                                    <div class="no-videos text-center">
+                                        <p>@Localizer["NoVideosFound"]</p>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+@*         <!-- Pagination -->
+@if (Model.Videos?.TotalCount > Model.PageSize)
+{
+    <section class="bg_op_1" style="background-image: url(~/assets/images/bg-footer-01.webp);">
+        <div class="container">
+            <div class="row">
+                <div id="pag-cover">
+                    <div id="pg-links">
+                        <!-- السهم الأيسر -->
+                        <div class="td arr-cover">
+                            @if (Model.CurrentPage > 1)
+                            {
+                                <a href="@Url.Action("VideoGallery", new { 
+                                    pageNumber = Model.CurrentPage - 1, 
+                                    pageSize = Model.PageSize 
+                                })" class="arrow" id="l-arrow">
+                                    <i class="icon-left-arrow"></i>
+                                </a>
+                            }
+                            else
+                            {
+                                <div class="arrow disabled" id="l-arrow">
+                                    <i class="icon-left-arrow"></i>
+                                        </div>
+                                    }
+                                </div>
+        
+        <!-- أرقام الصفحات المحسنة -->
+        <div class="td">
+            <div id="links">
+                @{
+                    // تحديد نطاق الصفحات المراد عرضها بشكل متوازن
+                    int startPage, endPage;
+                    const int maxVisiblePages = 5; // أقصى عدد للصفحات المرئية
+                    
+                    if (Model.TotalPages <= maxVisiblePages)
+                    {
+                        // إذا كان العدد الإجمالي للصفحات أقل من أو يساوي الحد الأقصى
+                        startPage = 1;
+                        endPage = Model.TotalPages;
+                    }
+                    else
+                    {
+                        // حساب بداية ونهاية النطاق بشكل متوازن
+                        int maxPagesBeforeCurrent = (int)Math.Ceiling((double)maxVisiblePages / 2) - 1;
+                        int maxPagesAfterCurrent = (int)Math.Floor((double)maxVisiblePages / 2);
+                        
+                        startPage = Math.Max(1, Model.CurrentPage - maxPagesBeforeCurrent);
+                        endPage = Math.Min(Model.TotalPages, Model.CurrentPage + maxPagesAfterCurrent);
+                        
+                        // تعديل النطاق إذا كان قريبًا من البداية أو النهاية
+                        if (endPage - startPage + 1 < maxVisiblePages)
+                        {
+                            if (Model.CurrentPage < (Model.TotalPages / 2))
+                            {
+                                endPage = Math.Min(Model.TotalPages, endPage + (maxVisiblePages - (endPage - startPage)));
+                            }
+                            else
+                            {
+                                startPage = Math.Max(1, startPage - (maxVisiblePages - (endPage - startPage)));
+                            }
+                        }
+                    }
+        
+                    // عرض رابط الصفحة الأولى والنقاط إذا لزم الأمر
+                    if (startPage > 1)
+                    {
+                        <div class="pg-link">
+                            <a href="@Url.Action("VideoGallery", new { 
+                                pageNumber = 1, 
+                                pageSize = Model.PageSize 
+                            })">1</a>
+                        </div>
+                        if (startPage > 2)
+                        {
+                            <div class="pg-link dots">
+                                <span>...</span>
+                            </div>
+                        }
+                    }
+                    
+                    // عرض أرقام الصفحات
+                    for (int i = startPage; i <= endPage; i++)
+                    {
+                        <div class="pg-link @(i == Model.CurrentPage ? "active" : "")">
+                            @if (i == Model.CurrentPage)
+                            {
+                                <span class="current-page">@i</span>
+                            }
+                            else
+                            {
+                                <a href="@Url.Action("VideoGallery", new { 
+                                    pageNumber = i, 
+                                    pageSize = Model.PageSize 
+                                })">@i</a>
+                            }
+                        </div>
+                    }
+        
+                    // عرض النقاط ورابط الصفحة الأخيرة إذا لزم الأمر
+                    if (endPage < Model.TotalPages)
+                    {
+                        if (endPage < Model.TotalPages - 1)
+                        {
+                            <div class="pg-link dots">
+                                <span>...</span>
+                            </div>
+                        }
+                        <div class="pg-link">
+                            <a href="@Url.Action("VideoGallery", new { 
+                                pageNumber = Model.TotalPages, 
+                                pageSize = Model.PageSize 
+                            })">@Model.TotalPages</a>
+                        </div>
+                    }
+                }
+            </div>
+        </div>
+                                <!-- السهم الأيمن -->
+                        <div class="td arr-cover">
+                            @if (Model.CurrentPage < Model.TotalPages)
+                            {
+                                <a href="@Url.Action("VideoGallery", new { 
+                                    pageNumber = Model.CurrentPage + 1, 
+                                    pageSize = Model.PageSize 
+                                })" class="arrow" id="r-arrow">
+                                    <i class="icon-right-arrow"></i>
+                                </a>
+                            }
+                            else
+                            {
+                                <div class="arrow disabled" id="r-arrow">
+                                    <i class="icon-right-arrow"></i>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+} *@
+<!-- Pagination -->
+@if (Model.Videos?.TotalCount > Model.PageSize)
+{
+    <section class="bg_op_1" style="background-image: url(~/assets/images/bg-footer-01.webp);">
+        <div class="container">
+            <div class="row">
+                <div id="pag-cover">
+                    <div id="pg-links">
+                        <!-- السهم الأيسر -->
+                        <div class="td arr-cover">
+                            @if (Model.CurrentPage > 1)
+                            {
+                                <a href="@Url.Action("VideoGallery", new { 
+                                    pageNumber = Model.CurrentPage - 1, 
+                                    pageSize = Model.PageSize 
+                                })" class="arrow" id="l-arrow">
+                                    <i class="icon-left-arrow"></i>
+                                </a>
+                            }
+                            else
+                            {
+                                <div class="arrow disabled" id="l-arrow">
+                                    <i class="icon-left-arrow"></i>
+                                </div>
+                            }
+                        </div>
+            
+                        <!-- أرقام الصفحات المحسنة -->
+                        <div class="td">
+                            <div id="links">
+                                @{
+                                    int startPage, endPage;
+                                    const int maxVisiblePages = 5;
+                                    
+                                    if (Model.TotalPages <= maxVisiblePages)
+                                    {
+                                        // جميع الصفحات مرئية
+                                        startPage = 1;
+                                        endPage = Model.TotalPages;
+                                    }
+                                    else
+                                    {
+                                        // منطق محسن لتحريك النطاق بشكل تدريجي
+                                        if (Model.CurrentPage <= 3)
+                                        {
+                                            // الصفحات 1-5 للصفحات الأولى
+                                            startPage = 1;
+                                            endPage = 5;
+                                        }
+                                        else if (Model.CurrentPage >= Model.TotalPages - 2)
+                                        {
+                                            // آخر 5 صفحات للصفحات الأخيرة
+                                            startPage = Model.TotalPages - 4;
+                                            endPage = Model.TotalPages;
+                                        }
+                                        else
+                                        {
+                                            // للمنتصف: صفحتين قبل وصفحتين بعد
+                                            startPage = Model.CurrentPage - 2;
+                                            endPage = Model.CurrentPage + 2;
+                                        }
+                                    }
+
+                                    // عرض رابط الصفحة الأولى والنقاط إذا لزم الأمر
+                                    if (startPage > 1)
+                                    {
+                                        <div class="pg-link">
+                                            <a href="@Url.Action("VideoGallery", new { 
+                                                pageNumber = 1, 
+                                                pageSize = Model.PageSize 
+                                            })">1</a>
+                                        </div>
+                                        if (startPage > 2)
+                                        {
+                                            <div class="pg-link dots">
+                                                <span>...</span>
+                                            </div>
+                                        }
+                                    }
+                                    
+                                    // عرض أرقام الصفحات
+                                    for (int i = startPage; i <= endPage; i++)
+                                    {
+                                        <div class="pg-link @(i == Model.CurrentPage ? "active" : "")">
+                                            @if (i == Model.CurrentPage)
+                                            {
+                                                <span class="current-page">@i</span>
+                                            }
+                                            else
+                                            {
+                                                <a href="@Url.Action("VideoGallery", new { 
+                                                    pageNumber = i, 
+                                                    pageSize = Model.PageSize 
+                                                })">@i</a>
+                                            }
+                                        </div>
+                                    }
+
+                                    // عرض النقاط ورابط الصفحة الأخيرة إذا لزم الأمر
+                                    if (endPage < Model.TotalPages)
+                                    {
+                                        if (endPage < Model.TotalPages - 1)
+                                        {
+                                            <div class="pg-link dots">
+                                                <span>...</span>
+                                            </div>
+                                        }
+                                        <div class="pg-link">
+                                            <a href="@Url.Action("VideoGallery", new { 
+                                                pageNumber = Model.TotalPages, 
+                                                pageSize = Model.PageSize 
+                                            })">@Model.TotalPages</a>
+                                        </div>
+                                    }
+                                }
+                            </div>
+                        </div>
+
+                        <!-- السهم الأيمن -->
+                        <div class="td arr-cover">
+                            @if (Model.CurrentPage < Model.TotalPages)
+                            {
+                                <a href="@Url.Action("VideoGallery", new { 
+                                    pageNumber = Model.CurrentPage + 1, 
+                                    pageSize = Model.PageSize 
+                                })" class="arrow" id="r-arrow">
+                                    <i class="icon-right-arrow"></i>
+                                </a>
+                            }
+                            else
+                            {
+                                <div class="arrow disabled" id="r-arrow">
+                                    <i class="icon-right-arrow"></i>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+}
+                    </div>
+                    <div class="pd_bottom_25"></div>
+                    <div class="scientific-bg-left">
+                        <img width="861" src="~/assets/images/testimonial-left.webp" alt="patern">
+                    </div>
+                </section>
+
+                @functions {
+                    private string ExtractYouTubeId(string url)
+                    {
+                        if (string.IsNullOrEmpty(url))
+                            return null;
+
+                        // Handle various YouTube URL formats
+                        var patterns = new[]
+                        {
+                                @"(?:youtube\.com\/watch\?v=|youtu\.be\/)([^&]+)",
+                                @"youtube\.com\/embed\/([^?]+)",
+                                @"youtube\.com\/v\/([^?]+)"
+                                };
+
+                        foreach (var pattern in patterns)
+                        {
+                            var match = System.Text.RegularExpressions.Regex.Match(url, pattern);
+                            if (match.Success && match.Groups.Count > 1)
+                            {
+                                return match.Groups[1].Value;
+                            }
+                        }
+
+                        return null;
+                    }
+                }
+
+ 

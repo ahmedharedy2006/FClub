@@ -1,0 +1,178 @@
+﻿@using FClub.Application.Common
+@using FClub.Domain.DTOS.User
+@model UpdateUserDTO
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IAppLocalizer Localizer
+@{
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+    bool isActive = ViewBag.IsActive ?? false;
+    var currentRole = ViewBag.CurrentRole as string ?? string.Empty;
+    var allRoles = ViewBag.AllRoles as List<string> ?? new List<string>();
+}
+
+<section class="content">
+    <div class="row">
+        <div class="col-12">
+            <div class="box-head">
+                <div class="box-body-head">
+                    <ul class="bubbles">
+                        <li class="bubble"></li>
+                        <li class="bubble"></li>
+                        <li class="bubble"></li>
+                        <li class="bubble"></li>
+                        <li class="bubble"></li>
+                        <li class="bubble"></li>
+                        <li class="bubble"></li>
+                        <li class="bubble"></li>
+                        <li class="bubble"></li>
+                        <li class="bubble"></li>
+                        <li class="bubble"></li>
+                        <li class="bubble"></li>
+                        <li class="bubble"></li>
+                        <li class="bubble"></li>
+                        <li class="bubble"></li>
+                        <li class="bubble"></li>
+                        <li class="bubble"></li>
+                        <li class="bubble"></li>
+                        <li class="bubble"></li>
+                        <li class="bubble"></li>
+                    </ul>
+
+                    <div class="clearfix">
+                        <div class="row">
+                            <div class="col-sm-6 col-12 d-flex align-items-center">
+                                <h4 class="text-capitalize">
+                                    <span class="quick-link">
+                                        <b>@Localizer["Edit"]</b>
+                                    </span>
+                                    - @ViewBag.UserName
+                                </h4>
+                            </div>
+                            <div class="col-sm-6 col-12 d-flex justify-content-end">
+                                <a href="@Url.Action("Index")" class="btn btn-rss float-end">@Localizer["AllUsers"]</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+        <div class="row">
+            <div class="col-xl-12 col-12">
+                <div class="box">
+                    <div class="box-header">
+                        <h4 class="box-title text-capitalize">@Localizer["EditData"]</h4>
+                    </div>
+                    <div class="row box-body">
+                        <div class="col-12">
+                            <form asp-controller="Identity" id="myForm" onsubmit="showLoaderOnSubmit()" asp-action="Edit" method="POST" enctype="multipart/form-data">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" asp-for="UserId" value="@ViewBag.UserId" />
+
+                                <div class="tab-content" id="ex1-content">
+                                    <div class="tab-pane fade show active" id="en-tabs-2" role="tabpanel" aria-labelledby="ex1-tab-1">
+                                        <div class="row">
+                                            <!-- الاسم الأول -->
+                                            <div class="col-sm-6 col-12 mb-3">
+                                                <label asp-for="FirstName" class="col-form-label">@Localizer["Name"]</label>
+                                                <input type="text" asp-for="FirstName" class="form-control" placeholder="@Localizer["EnterFirstName"]">
+                                                <span asp-validation-for="FirstName" class="text-danger"></span>
+                                            </div>
+
+                                        
+
+                                         
+
+                                            <!-- اسم المستخدم -->
+                                            <div class="col-sm-6 col-12 mb-3">
+                                            <label class="col-form-label">@Localizer["Username"]</label>
+                                                <input asp-for=UserName type="text" class="form-control" value="@ViewBag.UserName" >
+                                            </div>
+
+                                        <!-- البريد الإلكتروني -->
+                                        <div class="col-sm-6 col-12 mb-3">
+                                            <label class="col-form-label">@Localizer["Email"]</label>
+                                            <input asp-for=Email type="email" class="form-control" value="@ViewBag.Email">
+                                        </div>
+
+                                            <!-- كلمة المرور الجديدة -->
+                                            <div class="col-sm-6 col-12 mb-3">
+                                                <label asp-for="NewPassword" class="col-form-label">@Localizer["NewPassword"]</label>
+                                                <input type="password" asp-for="NewPassword" class="form-control" placeholder="@Localizer["EnterNewPassword"]">
+                                                <span asp-validation-for="NewPassword" class="text-danger"></span>
+                                                <small class="text-muted">@Localizer["LeaveEmptyToKeepCurrent"]</small>
+                                            </div>
+
+                                          
+
+                                            <!-- اختيار الدور -->
+                                            <div class="col-sm-6 col-12 mb-3">
+                                                <label asp-for="SelectedRole" class="col-form-label">@Localizer["Role0"]</label>
+                                                <select asp-for="SelectedRole" class="form-select">
+                                                    <option value="">@Localizer["SelectRole"]</option>
+                                                    @foreach (var role in allRoles)
+                                                    {
+                                                        if (role == currentRole)
+                                                        {
+                                                            <option value="@role" selected>@role</option>
+                                                        }
+                                                        else
+                                                        {
+                                                            <option value="@role">@role</option>
+                                                        }
+                                                    }
+                                                </select>
+                                                <span asp-validation-for="SelectedRole" class="text-danger"></span>
+                                            </div>
+
+                              
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- أزرار التنفيذ -->
+                                <div class="col-12 d-flex justify-content-end mt-4">
+                                    <a href="@Url.Action("Index")" class="btn btn-secondary me-2">@Localizer["Cancel"]</a>
+                                    <button type="submit" class="btn btn-rss">
+                                        <i class="fas fa-save me-1"></i>@Localizer["Update"]
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+</section>
+
+@section Scripts {
+    <script>
+        function showLoaderOnSubmit() {
+            const submitBtn = document.querySelector('button[type="submit"]');
+            if (submitBtn) {
+                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i><div class="m-1> @Localizer["Updating"]...</div>';
+                submitBtn.disabled = true;
+            }
+            return true;
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            // إضافة تحقق من كلمة المرور
+            const newPassword = document.getElementById('NewPassword');
+            const confirmPassword = document.getElementById('ConfirmPassword');
+
+            if (newPassword && confirmPassword) {
+                confirmPassword.addEventListener('input', function() {
+                    if (newPassword.value !== confirmPassword.value) {
+                        confirmPassword.setCustomValidity('@Localizer["PasswordsDoNotMatch"]');
+                    } else {
+                        confirmPassword.setCustomValidity('');
+                    }
+                });
+            }
+
+            console.log('@Localizer["PageLoadedSuccessfully"]');
+        });
+    </script>
+}

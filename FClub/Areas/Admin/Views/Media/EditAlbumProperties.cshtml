@@ -1,0 +1,236 @@
+﻿@using FClub.Application.Common
+@using FClub.Areas.Admin.VM
+@model UpdateMediaAlbumViewModel
+@inject IAppLocalizer Localizer
+
+@{
+    ViewData["Title"] = Localizer["EditAlbumProperties"];
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+<section class="content">
+    <div class="row">
+        <div class="col-12">
+            <div class="box-head">
+                <div class="box-body-head">
+                    <ul class="bubbles">
+                        @for (int i = 1; i <= 20; i++)
+                        {
+                            <li class="bubble"></li>
+                        }
+                    </ul>
+                    <div class="clearfix">
+                        <div class="row">
+                            <div class="col-md-6 col-12 d-flex align-items-center">
+                                <h4 class="text-capitalize">
+                                    <span class="quick-link"><b>@Localizer["EditAlbumProperties"]</b></span>
+                                </h4>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-12">
+            <div class="box">
+                <div class="box-body">
+                    <form asp-action="EditAlbumProperties" asp-controller="Media" method="post" enctype="multipart/form-data" id="editAlbumForm">
+                        @Html.AntiForgeryToken()
+
+                        <div class="row">
+                            <div class="col-md-8">
+                                <div class="card mb-4">
+                                    <div class="card-header">
+                                        <h5 class="card-title">@Localizer["BasicInformation"]</h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <!-- حقل العنوان -->
+                                        <div class="mb-3">
+                                            <label asp-for="TitleAr" class="form-label">@Localizer["AlbumTitleAR"] *</label>
+                                            <input asp-for="TitleAr" class="form-control" placeholder="@Localizer["EnterAlbumTitle"]" required />
+                                            <small class="form-text text-muted">@Localizer["TitleHint"]</small>
+                                            <span asp-validation-for="TitleAr" class="text-danger"></span>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label asp-for="TitleEn" class="form-label">@Localizer["AlbumTitleEN"] *</label>
+                                            <input asp-for="TitleEn" class="form-control" placeholder="@Localizer["EnterAlbumTitle"]" required />
+                                            <small class="form-text text-muted">@Localizer["TitleHint"]</small>
+                                            <span asp-validation-for="TitleEn" class="text-danger"></span>
+                                        </div>
+
+                                        @* <div class="mb-3">
+                                            <label asp-for="Type" class="form-label">@Localizer["AlbumType"] *</label>
+                                            <select asp-for="Type" asp-items="ViewBag.MediaTypes" class="form-select" required>
+                                                <option value="">@Localizer["SelectAlbumType"]</option>
+                                            </select>
+                                            <span asp-validation-for="Type" class="text-danger"></span>
+                                        </div> *@
+
+                                        @* <!-- Image Upload Section -->
+                                        <div class="mb-3">
+                                            <label class="form-label" for="CoverImageFile">@Localizer["CoverImage"]</label>
+
+                                            <!-- عرض الصورة الحالية -->
+                                            @if (!string.IsNullOrEmpty(Model.CoverImageUrl))
+                                            {
+                                                <div id="currentImage" class="mb-3">
+                                                    <div class="current-image">
+                                                        <img src="@Model.CoverImageUrl" class="img-thumbnail" style="max-height: 200px;" alt="@Localizer["CurrentCover"]">
+                                                        <div class="mt-2">
+                                                            <small class="text-muted">@Localizer["CurrentCover"]</small>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            }
+                                            else
+                                            {
+                                                <div id="currentImage" class="mb-3">
+                                                    <div class="no-image">
+                                                        <p class="text-muted mb-0">@Localizer["NoCoverImage"]</p>
+                                                    </div>
+                                                </div>
+                                            } *@
+
+                                        @* <!-- معاينة الصورة الجديدة -->
+                                            <div id="newImagePreview" class="mt-3" style="display: none;">
+                                                <img id="previewImage" class="img-thumbnail" style="max-height: 200px;">
+                                                <div class="mt-2">
+                                                    <small class="text-muted">@Localizer["NewImagePreview"]</small>
+                                                    <button type="button" class="btn btn-sm btn-outline-danger ms-2" id="removeImage">
+                                                        <i class="fas fa-times"></i> @Localizer["Remove"]
+                                                    </button>
+                                                </div>
+                                            </div> *@
+
+                                        @*     <!-- حقل رفع الملف -->
+                                            <input type="file" class="form-control" id="CoverImageFile" name="CoverImageFile" accept="image/*">
+                                            <input type="hidden" asp-for="CoverImageUrl" id="CoverImageUrl" />
+
+                                            <small class="form-text text-muted">
+                                                @Localizer["FileSizeHint"]
+                                            </small>
+
+                                            <span class="text-danger field-validation-valid" data-valmsg-for="CoverImageUrl" data-valmsg-replace="true"></span>
+                                        </div> *@
+
+                                        <div class="mb-3">
+                                            <label asp-for="AlbumDate" class="form-label">@Localizer["AlbumDate"]</label>
+                                            <input asp-for="AlbumDate" type="date" class="form-control" required />
+                                            <small class="form-text text-muted">@Localizer["AlbumDateHint"]</small>
+                                            <span asp-validation-for="AlbumDate" class="text-danger"></span>
+                                        </div>
+
+                                        @*   <div class="mb-3">
+                                            <label asp-for="DisplayOrder" class="form-label">@Localizer["DisplayOrder"] *</label>
+                                            <input asp-for="DisplayOrder" class="form-control" min="0" required />
+                                            <small class="form-text text-muted">@Localizer["DisplayOrderHint"]</small>
+                                            <span asp-validation-for="DisplayOrder" class="text-danger"></span>
+                                        </div> *@
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <!-- أزرار الحفظ -->
+                        <div class="row mt-4">
+                            <div class="col-12">
+                                <div class="d-flex justify-content-end gap-2">
+                                    <a href="@Url.Action("Index")" class="btn btn-secondary">@Localizer["Cancel"]</a>
+                                    <button type="submit" class="btn btn-rss" id="submitBtn">
+                                        <i class="fa fa-save"></i> @Localizer["SaveChanges"]
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.5/jquery.validate.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validation-unobtrusive/4.0.0/jquery.validate.unobtrusive.min.js"></script>
+
+    <style>
+        .field-validation-error:not(:empty) ~ .form-text.text-muted {
+            display: none;
+        }
+
+        /* إخفاء الـ hint عندما يكون الحقل فيه خطأ */
+        .input-validation-error ~ .form-text.text-muted {
+            display: none;
+        }
+    </style>
+
+    <script>
+        $(document).ready(function () {
+            // التأكد من أن jQuery Validation يعمل
+            if ($.validator) {
+                console.log('jQuery Validation loaded successfully');
+            }
+
+            if ($.validator.unobtrusive) {
+                console.log('jQuery Validation Unobtrusive loaded successfully');
+            }
+
+            // التحقق من صحة النموذج قبل الإرسال
+            $('#editAlbumForm').on('submit', function (e) {
+                const form = $(this);
+                const submitBtn = $('#submitBtn');
+
+                // التحقق من الصحة باستخدام jQuery Validation
+                if (!form.valid()) {
+                    e.preventDefault();
+                    console.log('Form validation failed');
+                    highlightErrors();
+                    return false;
+                }
+
+                console.log('Form validation passed');
+
+                // تعطيل زر الحفظ وإظهار حالة التحميل
+                submitBtn.prop('disabled', true).html('<i class="fas fa-spinner fa-spin"></i> @Localizer["Update"]');
+
+                // إذا كان النموذج صالحاً، سيتم الإرسال تلقائياً
+                // لا حاجة لمنع الإرسال إلا إذا كان هناك خطأ
+            });
+
+            // وظيفة لتسليط الضوء على الأخطاء
+            function highlightErrors() {
+                $('.field-validation-error').each(function() {
+                    const errorSpan = $(this);
+                    if (errorSpan.text().trim() !== '') {
+                        // إيجاد الحقل المرتبط وإضافة class الخطأ
+                        const fieldName = errorSpan.attr('data-valmsg-for');
+                        if (fieldName) {
+                            $(`[name="${fieldName}"]`).addClass('is-invalid');
+                        }
+                    }
+                });
+            }
+
+            // إزالة حالة الخطأ عند التعديل
+            $('select, input, textarea').on('input change', function () {
+                $(this).removeClass('is-invalid');
+
+                // إعادة إظهار الـ hint إذا لم يعد هناك خطأ
+                const field = $(this);
+                const errorSpan = $(`[data-valmsg-for="${field.attr('name')}"]`);
+                if (errorSpan.text().trim() === '') {
+                    field.nextAll('.form-text.text-muted').show();
+                }
+            });
+
+            // التحقق من صحة النموذج عند التحميل
+            console.log('Form valid on load:', $('#editAlbumForm').valid());
+        });
+    </script>
+}

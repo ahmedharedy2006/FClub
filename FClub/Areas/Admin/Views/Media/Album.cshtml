@@ -1,0 +1,542 @@
+﻿@* @using FClub.Domain.Enums
+@model List<FClub.Domain.DTOS.MediaCenter.MediaDto>
+
+@{
+    ViewData["Title"] = "إدارة وسائط الألبوم";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+    var albumId = ViewBag.AlbumId;
+    var albumTitle = ViewBag.AlbumTitle;
+}
+
+<section class="content">
+    <div class="row">
+        <div class="col-12">
+            <div class="box-head">
+                <div class="box-body-head">
+                    <ul class="bubbles">
+                        @for (int i = 1; i <= 20; i++)
+                        {
+                            <li class="bubble"></li>
+                        }
+                    </ul>
+                    <div class="clearfix">
+                        <div class="row">
+                            <div class="col-md-6 col-12 d-flex align-items-center">
+                                <h4 class="text-capitalize">
+                                    <span class="quick-link">
+                                        <b>إدارة وسائط الألبوم: @albumTitle</b>
+                                    </span>
+                                </h4>
+                            </div>
+                            <div class="col-md-6 col-12 d-flex justify-content-md-end justify-content-start">
+                                <a href="@Url.Action("AddMedia", new { id = albumId })" class="btn btn-primary me-2">
+                                    <i class="fa fa-plus"></i> إضافة وسائط جديدة
+                                </a>
+                                <a href="@Url.Action("Index")" class="btn btn-secondary">
+                                    <i class="fa fa-arrow-right"></i> العودة إلى الألبومات
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-12">
+            <div class="box">
+                <div class="box-body px-0">
+                    <div class="table-responsive">
+                        <table id="mediaTable" class="table table dataTable mb-0 text-center table-striped no-footer">
+                            <thead>
+                                <tr>
+                                    <th width="10%">المعرف</th>
+                                    <th width="15%">النوع</th>
+                                    <th width="20%">المعاينة</th>
+                                    <th width="20%">الرابط</th>
+                                    <th width="15%">التعليق</th>
+                                    <th width="10%">الترتيب</th>
+                                    <th width="10%">أدوات التحكم</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var media in Model)
+                                {
+                                    <tr id="media_@media.Id">
+                                        <td>@media.Id</td>
+                                        <td>
+                                            <span class="badge @(media.Type == MediaType.Image ? "bg-primary" : "bg-success")">
+                                                <i class="fas @(media.Type == MediaType.Image ? "fa-image" : "fa-video") me-1"></i>
+                                                @media.Type
+                                            </span>
+                                        </td>
+                                        <td>
+                                            @if (media.Type == MediaType.Image)
+                                            {
+                                                <a href="#" data-bs-toggle="modal" data-bs-target="#imageModal_@media.Id">
+                                                    <img class="img-thumbnail" style="height: 60px; width: 80px; object-fit: cover;"
+                                                         src="@media.Url" alt="@media.Caption">
+                                                </a>
+                                            }
+                                            else
+                                            {
+                                                <div class="video-thumbnail position-relative">
+                                                    <img class="img-thumbnail" style="height: 60px; width: 80px; object-fit: cover;"
+                                                         src="@(media.ThumbnailUrl ?? "/images/video-placeholder.jpg")" alt="@media.Caption">
+                                                    <i class="fas fa-play position-absolute top-50 start-50 translate-middle text-white"></i>
+                                                </div>
+                                            }
+                                        </td>
+                                        <td>
+                                            <a href="@media.Url" target="_blank" class="text-truncate d-inline-block" style="max-width: 200px;">
+                                                @media.Url
+                                            </a>
+                                        </td>
+                                        <td>@(media.Caption ?? "لا يوجد تعليق")</td>
+                                        <td>@media.DisplayOrder</td>
+                                        <td>
+                                            <ul class="control-menu">
+                                                <li>
+                                                    <a href="#" data-bs-toggle="modal" data-bs-target="#deleteMediaModal_@media.Id" title="حذف">
+                                                        <div class="icon-bg">
+                                                            <i class="fa-solid fa-trash"></i>
+                                                        </div>
+                                                    </a>
+                                                </li>
+                                            </ul>
+
+                                            <!-- Modal for Image Preview -->
+                                            <div class="modal fade" id="imageModal_@media.Id" tabindex="-1" aria-hidden="true">
+                                                <div class="modal-dialog modal-lg">
+                                                    <div class="modal-content">
+                                                        <div class="modal-header">
+                                                            <h5 class="modal-title">معاينة الصورة</h5>
+                                                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                                        </div>
+                                                        <div class="modal-body text-center">
+                                                            <img class="img-fluid rounded" src="@media.Url" alt="@media.Caption">
+                                                            @if (!string.IsNullOrEmpty(media.Caption))
+                                                            {
+                                                                <p class="mt-3">@media.Caption</p>
+                                                            }
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <!-- Modal for Delete Confirmation -->
+                                            <div class="modal fade" id="deleteMediaModal_@media.Id" tabindex="-1" aria-hidden="true">
+                                                <div class="modal-dialog">
+                                                    <div class="modal-content">
+                                                        <div class="modal-header">
+                                                            <h5 class="modal-title">حذف الوسائط</h5>
+                                                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                                        </div>
+                                                        <div class="modal-body">
+                                                            هل أنت متأكد أنك تريد حذف هذه الوسائط؟
+                                                            @if (!string.IsNullOrEmpty(media.Caption))
+                                                            {
+                                                                <br>
+                                                        
+                                                                <strong>@media.Caption</strong>
+                                                            }
+                                                        </div>
+                                                        <div class="modal-footer">
+                                                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إلغاء</button>
+                                                            <form method="post" action="@Url.Action("DeleteMedia", new { id = albumId, mediaId = media.Id })" style="display: inline;">
+                                                                @Html.AntiForgeryToken()
+                                                                <button type="submit" class="btn btn-danger">حذف</button>
+                                                            </form>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+
+                        @if (!Model.Any())
+                        {
+                            <div class="text-center py-5">
+                                <i class="fas fa-images fa-3x text-muted mb-3"></i>
+                                <p class="text-muted">لا توجد وسائط في هذا الألبوم</p>
+                                <a href="@Url.Action("AddMedia", new { id = albumId })" class="btn btn-primary">إضافة أول وسائط</a>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            $('#mediaTable').DataTable({
+                language: {
+                    url: '//cdn.datatables.net/plug-ins/1.13.6/i18n/ar.json'
+                },
+                order: [[5, 'asc']], // الترتيب حسب عمود DisplayOrder
+                columnDefs: [
+                    {
+                        targets: [1], // عمود النوع
+                        searchable: true
+                    }
+                ]
+            });
+        });
+    </script>
+} *@
+@using FClub.Application.Common
+@using FClub.Domain.Enums
+@inject IAppLocalizer _localizer
+@model PagedResult<FClub.Domain.DTOS.MediaCenter.MediaDto>
+
+@{
+    ViewData["Title"] = _localizer["AlbumMediaManagement"];
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+    var albumId = ViewBag.AlbumId;
+    var albumTitle = ViewBag.AlbumTitle;
+    var albumType = ViewBag.AlbumType;
+    var isImageAlbum = albumType == MediaType.Image;
+}
+
+<section class="content">
+    <div class="row">
+        <div class="col-12">
+            <div class="box-head">
+                <div class="box-body-head">
+                    <ul class="bubbles">
+                        @for (int i = 1; i <= 20; i++)
+                        {
+                            <li class="bubble"></li>
+                        }
+                    </ul>
+                    <div class="clearfix">
+                        <div class="row">
+                            <div class="col-md-6 col-12 d-flex align-items-center">
+                                <h4 class="text-capitalize">
+                                    <span class="quick-link">
+                                        <b>@string.Format(_localizer["AlbumMediaManagementTitle"], albumTitle)</b>
+                                    </span>
+                                </h4>
+                            </div>
+                            <div class="col-md-6 col-12 d-flex justify-content-md-end justify-content-start">
+                                <button type="button" class="btn btn-rss me-2" data-bs-toggle="modal" data-bs-target="#addMediaModal">
+                                    <i class="fa fa-plus"></i> @_localizer["AddNewMedia"]
+                                </button>
+                                <a href="@Url.Action("Index")" class="btn btn-secondary">
+                                    <i class="fa fa-arrow-right"></i> @_localizer["BackToAlbums"]
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-12">
+            <div class="box">
+                <div class="box-body px-0">
+                    <div class="table-responsive">
+                        <table id="mediaTable" class="table table dataTable mb-0 text-center table-striped no-footer">
+                            <thead>
+                                <tr>
+                                    <th width="10%">@_localizer["Id"]</th>
+                                    <th width="20%">@_localizer["Preview"]</th>
+                                    <th width="20%">@_localizer["Url"]</th>
+                                    <th width="10%">@_localizer["Controls"]</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var media in Model.Items)
+                                {
+                                    <tr id="media_@media.Id">
+                                        <td>@media.Id</td>
+                                       
+                                        <td>
+                                            <a href="#" data-bs-toggle="modal" data-bs-target="#imageModal_@media.Id">
+                                                <img class="img-thumbnail" style="height: 60px; width: 80px; object-fit: cover;"
+                                                     src="@media.Url" alt="@media.CaptionAr">
+                                            </a>
+                                        </td>
+                                      
+                                        <td>
+                                            <a href="@media.Url" target="_blank" class="text-truncate d-inline-block" style="max-width: 200px;">
+                                                @media.Url
+                                            </a>
+                                        </td>
+                                        <td>
+                                            <ul class="control-menu">
+                                                <li>
+                                                    <a href="#" data-bs-toggle="modal" data-bs-target="#deleteMediaModal_@media.Id" title="@_localizer["Delete"]">
+                                                        <div class="icon-bg">
+                                                            <i class="fa-solid fa-trash"></i>
+                                                        </div>
+                                                    </a>
+                                                </li>
+                                            </ul>
+
+                                            <!-- Modal for Image Preview -->
+                                            <div class="modal fade" id="imageModal_@media.Id" tabindex="-1" aria-hidden="true">
+                                                <div class="modal-dialog modal-lg">
+                                                    <div class="modal-content">
+                                                        <div class="modal-header">
+                                                            <h5 class="modal-title">@_localizer["ImagePreview"]</h5>
+                                                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="@_localizer["Close"]"></button>
+                                                        </div>
+                                                        <div class="modal-body text-center">
+                                                            <img class="img-fluid rounded" src="@media.Url" alt="@media.CaptionAr">
+                                                            @if (!string.IsNullOrEmpty(media.CaptionAr))
+                                                            {
+                                                                <p class="mt-3">@media.CaptionAr</p>
+                                                            }
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <!-- Modal for Delete Confirmation -->
+                                            <div class="modal fade" id="deleteMediaModal_@media.Id" tabindex="-1" aria-hidden="true">
+                                                <div class="modal-dialog">
+                                                    <div class="modal-content">
+                                                        <div class="modal-header">
+                                                            <h5 class="modal-title">@_localizer["DeleteMedia"]</h5>
+                                                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="@_localizer["Close"]"></button>
+                                                        </div>
+                                                        <div class="modal-body">
+                                                            @_localizer["ConfirmDeleteMedia"]
+                                                            @if (!string.IsNullOrEmpty(media.CaptionAr))
+                                                            {
+                                                                <br>
+                                                                <strong>@media.CaptionAr</strong>
+                                                            }
+                                                        </div>
+                                                        <div class="modal-footer">
+                                                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@_localizer["Cancel"]</button>
+                                                            <form method="post" action="@Url.Action("DeleteMedia", new { id = albumId, mediaId = media.Id })" style="display: inline;">
+                                                                @Html.AntiForgeryToken()
+                                                                <button type="submit" class="btn btn-danger">@_localizer["Delete"]</button>
+                                                            </form>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+            <!-- الترقيم -->
+                        @if (Model != null && Model.TotalCount > 0)
+                        {
+                            <div class="row mt-3">
+                                <div class="col-md-6">
+                                 <div class="dataTables_info" id="example_info" role="status" aria-live="polite">
+@($"{_localizer["ShowingEntries"]} {(Model.PageNumber - 1) * Model.PageSize + 1} {_localizer["To"]} {Math.Min(Model.PageNumber * Model.PageSize, Model.TotalCount)} {_localizer["From"]} {Model.TotalCount} {_localizer["Entries"]}")
+</div>
+
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="dataTables_paginate paging_simple_numbers" id="example_paginate">
+                                        <ul class="pagination justify-content-end">
+                                            <li class="paginate_button page-item @(Model.HasPrevious ? "" : "disabled")">
+                                                <a href="@Url.Action("Index", new { 
+                                                    type = ViewBag.SelectedMediaType, 
+                                                    pageNumber = Model.PreviousPageNumber, 
+                                                    pageSize = Model.PageSize 
+                                                })" class="page-link">@_localizer["Previous"]</a>
+                                            </li>
+
+                                            @for (int i = 1; i <= Model.TotalPages; i++)
+                                            {
+                                                <li class="paginate_button page-item @(i == Model.PageNumber ? "active" : "")">
+                                                    <a href="@Url.Action("Index", new { 
+                                                        type = ViewBag.SelectedMediaType, 
+                                                        pageNumber = i, 
+                                                        pageSize = Model.PageSize 
+                                                    })" class="page-link">@i</a>
+                                                </li>
+                                            }
+
+                                            <li class="paginate_button page-item @(Model.HasNext ? "" : "disabled")">
+                                                <a href="@Url.Action("Index", new { 
+                                                    type = ViewBag.SelectedMediaType, 
+                                                    pageNumber = Model.NextPageNumber, 
+                                                    pageSize = Model.PageSize 
+                                                })" class="page-link">@_localizer["Next"]</a>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@* <!-- Modal لإضافة الوسائط --> *@
+<div class="modal fade" id="addMediaModal" tabindex="-1" aria-labelledby="addMediaModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="addMediaModalLabel">@_localizer["AddNewMediaModal"]</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="@_localizer["Close"]"></button>
+            </div>
+            <form id="addMediaForm" method="post" action="@Url.Action("AddMediaToAlbum", "Media")" enctype="multipart/form-data">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="albumId" value="@albumId" />
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label for="MediaFile" class="form-label">@_localizer["UploadImage"] *</label>
+
+                      @*   <div id="imagePreview" class="mb-3">
+                            <div class="no-image">
+                                <p class="text-muted">@_localizer["ImagePreviewHint"]</p>
+                            </div>
+                        </div> *@
+
+                        <input type="file" class="form-control" id="MediaFile" name="MediaFile" accept="image/*" required />
+
+                        <small class="form-text text-muted">
+                            @_localizer["FileSizeHint"]
+                        </small>
+
+                      @*   <div id="newImagePreview" class="mt-3" style="display: none;">
+                            <img id="previewImage" class="img-thumbnail" style="max-height: 200px;">
+                            <div class="mt-2">
+                                <small class="text-muted">@_localizer["NewImagePreview"]</small>
+                                <button type="button" class="btn btn-sm btn-outline-danger ms-2" id="removeImage">
+                                    <i class="fas fa-times"></i> @_localizer["Remove"]
+                                </button>
+                            </div>
+                        </div> *@
+                    </div>
+
+                    <input type="hidden" name="Type" value="@albumType" />
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@_localizer["Cancel"]</button>
+                    <button type="submit" class="btn btn-rss" id="btnAddMedia">
+                        <i class="fa fa-plus"></i> @_localizer["AddMedia"]
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            // Initialize DataTable
+            $('#mediaTable').DataTable({
+                language: {
+                    url: '//cdn.datatables.net/plug-ins/1.13.6/i18n/ar.json'
+                },
+                order: [[5, 'asc']],
+                columnDefs: [
+                    {
+                        targets: [1],
+                        searchable: true
+                    }
+                ]
+            });
+
+            @if (isImageAlbum)
+            {
+                    <text>
+                    let selectedImageFile = null;
+
+                    $('#MediaFile').on('change', function (e) {
+                        const file = e.target.files[0];
+                        if (!file) return;
+
+                        if (file.size > 10 * 1024 * 1024) {
+                            alert('@_localizer["FileSizeError"]');
+                            $(this).val('');
+                            return;
+                        }
+
+                        const allowedTypes = ['image/jpeg', 'image/jpg', 'image/png', 'image/gif', 'image/webp'];
+                        if (!allowedTypes.includes(file.type)) {
+                            alert('@_localizer["FileTypeError"]');
+                            $(this).val('');
+                            return;
+                        }
+
+                        const reader = new FileReader();
+                        reader.onload = function (e) {
+                            $('#previewImage').attr('src', e.target.result);
+                            $('#newImagePreview').show();
+                            $('#imagePreview').html(`<img src="${e.target.result}" class="img-fluid rounded" style="max-height: 200px;" alt="معاينة الصورة">`);
+                        }
+                        reader.readAsDataURL(file);
+
+                        selectedImageFile = file;
+                    });
+
+                    $('#removeImage').on('click', function () {
+                        $('#MediaFile').val('');
+                        $('#newImagePreview').hide();
+                        $('#imagePreview').html('<div class="no-image"><p class="text-muted">@_localizer["ImagePreviewHint"]</p></div>');
+                        selectedImageFile = null;
+                    });
+                    </text>
+            }
+
+            $('#addMediaForm').submit(function (e) {
+                e.preventDefault();
+
+                const formData = new FormData(this);
+                const submitBtn = $('#btnAddMedia');
+
+                submitBtn.prop('disabled', true).html('<i class="fa fa-spinner fa-spin"></i> @_localizer["Adding"]');
+
+                $.ajax({
+                    url: $(this).attr('action'),
+                    type: 'POST',
+                    data: formData,
+                    processData: false,
+                    contentType: false,
+                    success: function (response) {
+                        if (response.success) {
+                            $('#addMediaModal').modal('hide');
+                            setTimeout(function() {
+                                location.reload();
+                            }, 500);
+                        } else {
+                            alert('خطأ: ' + response.message);
+                            submitBtn.prop('disabled', false).html('<i class="fa fa-plus"></i> @_localizer["AddMedia"]');
+                        }
+                    },
+                    error: function (xhr, status, error) {
+                        alert('@_localizer["AddMediaError"]: ' + error);
+                        submitBtn.prop('disabled', false).html('<i class="fa fa-plus"></i> @_localizer["AddMedia"]');
+                    }
+                });
+            });
+
+            $('#addMediaModal').on('hidden.bs.modal', function () {
+                $('#addMediaForm')[0].reset();
+                @if (isImageAlbum)
+                {
+                        <text>
+                        $('#newImagePreview').hide();
+                        $('#imagePreview').html('<div class="no-image"><p class="text-muted">@_localizer["ImagePreviewHint"]</p></div>');
+                        selectedImageFile = null;
+                        </text>
+                }
+            });
+        });
+    </script>
+}

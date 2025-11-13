@@ -1,0 +1,206 @@
+﻿@using FClub.Application.Common
+@using FClub.Domain.DTOS.User.Request
+@model RegisterRequest
+
+@inject IAppLocalizer _localizer
+
+@{
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+<section class="content">
+    <div class="row">
+        <div class="col-12">
+            <div class="box-head">
+                <div class="box-body-head">
+                    <ul class="bubbles">
+                        <li class="bubble"></li>
+                        <li class="bubble"></li>
+                        <li class="bubble"></li>
+                        <li class="bubble"></li>
+                        <li class="bubble"></li>
+                        <li class="bubble"></li>
+                        <li class="bubble"></li>
+                        <li class="bubble"></li>
+                        <li class="bubble"></li>
+                        <li class="bubble"></li>
+                        <li class="bubble"></li>
+                        <li class="bubble"></li>
+                        <li class="bubble"></li>
+                        <li class="bubble"></li>
+                        <li class="bubble"></li>
+                        <li class="bubble"></li>
+                        <li class="bubble"></li>
+                        <li class="bubble"></li>
+                        <li class="bubble"></li>
+                        <li class="bubble"></li>
+                    </ul>
+                    <div class="clearfix">
+                        <div class="row">
+                            <div class="col-sm-6 col-12 d-flex align-items-center">
+                                <h4 class="text-capitalize">
+                                    <b><span class="quick-link">@_localizer["CreateNewAccount"]</span></b> 
+                                </h4>
+                            </div>
+                            <div class="col-sm-6 col-12 d-flex justify-content-end">
+                                <a href="@Url.Action("Login")" class="btn btn-rss float-end">@_localizer["AlreadyHaveAccount"]</a>
+                            </div>
+                        </div>
+                    </div>
+              
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-xl-12 col-12">
+            <div class="box">
+                <div class="box-header">
+                    <h4 class="box-title text-capitalize">
+                </div>
+                <div class="row box-body">
+                    <div class="col-12">
+                        <form asp-action="Register" method="POST" enctype="multipart/form-data">
+                            @Html.AntiForgeryToken()
+
+                            <div class="tab-content" id="ex1-content">
+                                <div class="tab-pane fade show active" id="en-tabs-2" role="tabpanel" aria-labelledby="ex1-tab-1">
+                                    <div class="row">
+                                        <div class="col-sm-6 col-12 mb-3">
+                                            <label asp-for="UserName" class="col-form-label">@_localizer["Username"]</label>
+                                            <input type="text" asp-for="UserName" class="form-control" placeholder="@_localizer["EnterUserName"]">
+                                            <span asp-validation-for="UserName" class="text-danger"></span>
+                                        </div>
+
+                                        <div class="col-sm-6 col-12 mb-3">
+                                            <label asp-for="Email" class="col-form-label">@_localizer["Email"]</label>
+                                            <input type="email" asp-for="Email" class="form-control" placeholder="@_localizer["EnterEmail"]">
+                                            <span asp-validation-for="Email" class="text-danger"></span>
+                                        </div>
+
+                                        <div class="col-sm-6 col-12 mb-3">
+                                            <label asp-for="FirstName" class="col-form-label">@_localizer["FirstName"]</label>
+                                            <input type="text" asp-for="FirstName" class="form-control" placeholder="@_localizer["EnterFirstName"]">
+                                            <span asp-validation-for="FirstName" class="text-danger"></span>
+                                        </div>
+
+                                        <div class="col-sm-6 col-12 mb-3">
+                                            <label asp-for="LastName" class="col-form-label">@_localizer["LastName"]</label>
+                                            <input type="text" asp-for="LastName" class="form-control" placeholder="@_localizer["EnterLastName"]">
+                                            <span asp-validation-for="LastName" class="text-danger"></span>
+                                        </div>
+
+                                        <div class="col-sm-6 col-12 mb-3">
+                                            <label asp-for="Password" class="col-form-label">@_localizer["Password"]</label>
+                                            <input type="password" asp-for="Password" class="form-control" placeholder="@_localizer["EnterPassword"]">
+                                            <span asp-validation-for="Password" class="text-danger"></span>
+                                            <div class="password-strength mt-2">
+                                                <div class="progress" style="height: 5px;">
+                                                    <div class="progress-bar" id="passwordStrengthBar" role="progressbar" style="width: 0%;"></div>
+                                                </div>
+                                                <small class="text-muted" id="passwordStrengthText">@_localizer["PasswordStrength"]</small>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-sm-6 col-12 mb-3">
+                                            <label asp-for="ConfirmPassword" class="col-form-label">@_localizer["ConfirmPassword"]</label>
+                                            <input type="password" asp-for="ConfirmPassword" class="form-control" placeholder="@_localizer["ReEnterPassword"]">
+                                            <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+                                            <div class="mt-2">
+                                                <div id="passwordMatch" class="d-none">
+                                                    <i class="fas fa-check text-success me-2"></i>
+                                                    <span class="text-success">@_localizer["PasswordMatch"]</span>
+                                                </div>
+                                                <div id="passwordNotMatch" class="d-none">
+                                                    <i class="fas fa-times text-danger me-2"></i>
+                                                    <span class="text-danger">@_localizer["PasswordNotMatch"]</span>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        @* <div class="col-12 mb-3">
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" id="agreeTerms" required>
+                                                <label class="form-check-label" for="agreeTerms">
+                                                    @_localizer["AgreeToTerms"]
+                                                </label>
+                                            </div>
+                                        </div> *@
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-12 d-flex justify-content-end">
+                                <button type="submit" class="btn btn-rss mt-10">
+                                   @_localizer["CreateAccount"]
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Password Strength Checker
+            document.getElementById('Password')?.addEventListener('input', function(e) {
+                const password = e.target.value;
+                const strengthBar = document.getElementById('passwordStrengthBar');
+                const strengthText = document.getElementById('passwordStrengthText');
+
+                if (strengthBar && strengthText) {
+                    let strength = 0;
+                    let text = '@_localizer["Weak"]';
+                    let color = 'danger';
+
+                    if (password.length >= 8) strength += 25;
+                    if (/[A-Z]/.test(password)) strength += 25;
+                    if (/[0-9]/.test(password)) strength += 25;
+                    if (/[^A-Za-z0-9]/.test(password)) strength += 25;
+
+                    if (strength >= 75) {
+                        text = '@_localizer["Strong"]';
+                        color = 'success';
+                    } else if (strength >= 50) {
+                        text = '@_localizer["Medium"]';
+                        color = 'warning';
+                    }
+
+                    strengthBar.style.width = strength + '%';
+                    strengthBar.className = `progress-bar bg-${color}`;
+                    strengthText.textContent = `@_localizer["PasswordStrength"]: ${text}`;
+                    strengthText.className = `text-${color}`;
+                }
+            });
+
+            // Password Confirmation Check
+            const passwordField = document.getElementById('Password');
+            const confirmPasswordField = document.getElementById('ConfirmPassword');
+            const matchDiv = document.getElementById('passwordMatch');
+            const notMatchDiv = document.getElementById('passwordNotMatch');
+
+            function checkPasswordMatch() {
+                if (passwordField && confirmPasswordField && matchDiv && notMatchDiv) {
+                    if (confirmPasswordField.value === '') {
+                        matchDiv.classList.add('d-none');
+                        notMatchDiv.classList.add('d-none');
+                    } else if (passwordField.value === confirmPasswordField.value) {
+                        matchDiv.classList.remove('d-none');
+                        notMatchDiv.classList.add('d-none');
+                    } else {
+                        matchDiv.classList.add('d-none');
+                        notMatchDiv.classList.remove('d-none');
+                    }
+                }
+            }
+
+            passwordField?.addEventListener('input', checkPasswordMatch);
+            confirmPasswordField?.addEventListener('input', checkPasswordMatch);
+        });
+    </script>
+}

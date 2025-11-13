@@ -1,0 +1,338 @@
+﻿@using FClub.Application.Common
+@using FClub.Areas.Public.VM
+@using Microsoft.AspNetCore.Http.Extensions
+@using Microsoft.AspNetCore.Localization
+@inject IAppLocalizer Localizer
+@model CoursesViewModel
+
+@{
+    Layout = "_layout_Client";
+    ViewData["Title"] = Localizer["Courses"];
+    ViewData["Description"] = "Learn more about Course";
+
+    // var breadcrumbs = new List<Breadcrumb>
+    // {
+    //     new Breadcrumb { Text = Localizer["Courses"], IsActive = true , Url= Url.Action("Index", "Course" )??"" },
+
+    // };
+    // ViewData["Breadcrumbs"] = breadcrumbs;
+
+    ViewData["LayoutData"] = new LayoutViewModel
+    {
+        TopBarInfo = Model.TopBarInfo,
+        ContactSection = Model.ContactSection
+    };
+
+    var requestCulture = Context.Features.Get<IRequestCultureFeature>();
+    var currentCulture = requestCulture?.RequestCulture.Culture.Name ?? "en";
+    var isArabic = currentCulture.StartsWith("ar");
+    // var courseTranslation = isArabic
+    //   ? Model.Course.Translations?.FirstOrDefault(t => t.LanguageCode == "ar")
+    //   : Model.Course.Translations?.FirstOrDefault(t => t.LanguageCode == "en");
+
+    // var courseTitle = courseTranslation?.Title ?? (isArabic ? "لا يوجد عنوان" : "No title available");
+    // var pageTitle = Model.Course.Translations?.FirstOrDefault()?.Title ?? Localizer["CourseDetails"];
+    // var startDate = Model.Course.StartDate.ToString("MMMM dd, yyyy");
+    // var endDate = Model.Course.EndDate.ToString("MMMM dd, yyyy");
+
+}
+
+
+
+
+
+
+                <!-- Courses Section -->
+                <section class="p-relative">
+                    <div class="pd_top_50"></div>
+                    <div class="container">
+                        <div class="row" id="courses-container">
+                            @if (Model.Courses?.Items != null && Model.Courses.Items.Any())
+                            {
+                                foreach (var course in Model.Courses.Items)
+                                {
+                                    // اختيار الترجمة بناءً على اللغة الحالية
+                                    var courseTranslation = isArabic
+                                    ? course.Translations?.FirstOrDefault(t => t.LanguageCode == "ar")
+                                    : course.Translations?.FirstOrDefault(t => t.LanguageCode == "en");
+
+                                    // إعداد الصورة (Cover أو أول ميديا متاحة أو صورة افتراضية)
+                                    var coverImage = course.CoverImageUrl
+                                    ?? "/assets/images/projects/project-4-img.jpg";
+
+                                    // تنظيف المسار
+                                    if (coverImage.StartsWith("~"))
+                                        coverImage = coverImage.Substring(1);
+
+                                    if (!coverImage.StartsWith("/"))
+                                        coverImage = "/" + coverImage;
+
+                                    // نصوص الترجمة
+                                    var courseTitle = courseTranslation?.Title ?? (isArabic ? "لا يوجد عنوان" : "Untitled Course");
+                                    var courseDescription = courseTranslation?.Description ?? (isArabic ? "لا يوجد وصف" : "No description available");
+                                    var courseLocation = courseTranslation?.Location ?? (isArabic ? "غير محدد" : "Not specified");
+                                    var courseSpecialization = courseTranslation?.Specialization ?? string.Empty;
+
+                                    <div class="col-xl-6 col-lg-6 col-md-12 mb-4">
+                                        <div class="blog-card">
+                                            <div class="blog-card__image">
+                                                <div class="blog-card__image__inner">
+                                                    <img src="@coverImage" class="img-fluid" alt="@courseTitle" loading="lazy">
+                                                    <a href="@Url.Action("Details", "Courses", new { area = "Public", id = course.Id })" aria-label="@courseTitle" class="blog-card__image__link">
+                                                        <span class="sr-only">@courseTitle</span>
+                                                    </a>
+                                                </div>
+                                            </div>
+                                            <div class="list-unstyled blog-card__meta">
+                                                @if (!string.IsNullOrEmpty(courseSpecialization))
+                                                {
+                                                    <p class="blog-card__category">@courseSpecialization</p>
+                                                }
+                                                <ul class="blog-card__meta__list list-unstyled">
+                                                    <li>
+                                                        <span class="blog-card__meta__icon">
+                                                            <i class="icon-calendar1"></i>
+                                                        </span>
+                                        @if (isArabic)
+                                        {
+                                            <span>@course.StartDate.ToString("dd-MM-yyyy") @Localizer["To"] @course.EndDate.ToString("dd-MM-yyyy")</span>
+                                        }
+                                        else
+                                        {
+                                            <span>@course.StartDate.ToString("MM/dd/yyyy") @Localizer["To"] @course.EndDate.ToString("MM/dd/yyyy")</span>
+                                        }
+                                    </li>
+                                                    @if (!string.IsNullOrEmpty(courseLocation))
+                                                    {
+                                                        <li>
+                                                            <span class="blog-card__meta__icon">
+                                                                <i class="icon-map-pin"></i>
+                                                            </span>
+                                                            @courseLocation
+                                                        </li>
+                                                    }
+                                                </ul>
+                                            </div>
+                                            <div class="blog-card__content">
+                                                <h3 class="blog-card__title">
+                                                    <a href="@Url.Action("Details", "Courses", new { area = "Public", id = course.Id })">
+                                                        @courseTitle
+                                                    </a>
+                                                </h3>
+                                                <div class="blog-card__border"></div>
+                                                <div class="blog-card__text">
+                                                    @{
+                                                        var plainText = System.Text.RegularExpressions.Regex.Replace(courseDescription, "<.*?>", string.Empty);
+                                                        var shortDescription = plainText.Length > 120
+                                                        ? plainText.Substring(0, 120) + "..."
+                                                        : plainText;
+                                                    }
+                                                    <text>@shortDescription</text>
+                                                </div>
+                                                <a href="@Url.Action("Details", "Courses", new { area = "Public", id = course.Id })" class="eolexi-btn eolexi-btn--border">
+                                                    @Localizer["ReadMore"] <i class="icon-right-arrow-long"></i>
+                                                </a>
+                                            </div>
+                                            <div class="blog-card__shape"></div>
+                                        </div>
+                                    </div>
+                                }
+                            }
+                            else
+                            {
+                                <div class="col-12">
+                                    <div class="no-courses text-center">
+                                        <p>@Localizer["NoCoursesAvailable"]</p>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                    <div class="pd_bottom_25"></div>
+                </section>
+
+                <!-- Pagination Section -->
+                @if (Model?.Courses?.TotalPages > 1)
+                {
+                    <section class="bg_op_1" style="background-image: url(@Url.Content("~/assets/images/bg-footer-01.webp"));">
+                        <div class="container">
+                            <div class="row">
+                                <div id="pag-cover">
+                                    <div id="pg-links">
+                                        <!-- السهم الأيسر -->
+                                        <div class="td arr-cover">
+                                            @if (Model?.Courses?.PageNumber > 1)
+                                            {
+                                                <a href="@Url.Action("Index", "Courses", new { area = "Public", pageNumber = Model.Courses.PageNumber - 1 })" class="arrow" id="l-arrow">
+                                                    <i class="icon-left-arrow"></i>
+                                                </a>
+                                            }
+                                            else
+                                            {
+                                                <div class="arrow disabled" id="l-arrow">
+                                                    <i class="icon-left-arrow"></i>
+                                                </div>
+                                            }
+                                        </div>
+
+                                        <!-- أرقام الصفحات -->
+                                        <div class="td">
+                                            <div id="links">
+                                                @{
+                                                    int startPage = Math.Max(1, Model.Courses.PageNumber - 2);
+                                                    int endPage = Math.Min(Model.Courses.TotalPages, Model.Courses.PageNumber + 2);
+
+                                                    if (startPage > 1)
+                                                    {
+                                                        <div class="pg-link">
+                                                            <a href="@Url.Action("Index", "Courses", new { area = "Public", pageNumber = 1 })">1</a>
+                                                        </div>
+                                                        if (startPage > 2)
+                                                        {
+                                                            <div class="pg-link dots">
+                                                                <span>...</span>
+                                                            </div>
+                                                        }
+                                                    }
+
+                                                    for (int i = startPage; i <= endPage; i++)
+                                                    {
+                                                        <div class="pg-link @(i == Model.Courses.PageNumber ? "active" : "")">
+                                                            @if (i == Model.Courses.PageNumber)
+                                                            {
+                                                                <span class="current-page">@i</span>
+                                                            }
+                                                            else
+                                                            {
+                                                                <a href="@Url.Action("Index", "Courses", new { area = "Public", pageNumber = i })">@i</a>
+                                                            }
+                                                        </div>
+                                                    }
+
+                                                    if (endPage < Model.Courses.TotalPages)
+                                                    {
+                                                        if (endPage < Model.Courses.TotalPages - 1)
+                                                        {
+                                                            <div class="pg-link dots">
+                                                                <span>...</span>
+                                                            </div>
+                                                        }
+                                                        <div class="pg-link">
+                                                            <a href="@Url.Action("Index", "Courses", new { area = "Public", pageNumber = Model.Courses.TotalPages })">@Model.Courses.TotalPages</a>
+                                                        </div>
+                                                    }
+                                                }
+                                            </div>
+                                        </div>
+
+                                        <!-- السهم الأيمن -->
+                                        <div class="td arr-cover">
+                                            @if (Model.Courses.PageNumber < Model.Courses.TotalPages)
+                                            {
+                                                <a href="@Url.Action("Index", "Courses", new { area = "Public", pageNumber = Model.Courses.PageNumber + 1 })" class="arrow" id="r-arrow">
+                                                    <i class="icon-right-arrow"></i>
+                                                </a>
+                                            }
+                                            else
+                                            {
+                                                <div class="arrow disabled" id="r-arrow">
+                                                    <i class="icon-right-arrow"></i>
+                                                </div>
+                                            }
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                }
+
+                <div class="pd_bottom_50"></div>
+
+@section Styles{
+    <style>
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            align-items: start;
+        }
+
+        .blog-card {
+            min-height: 450px;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .blog-card__content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            padding-bottom: 60px;
+        }
+
+        .blog-card__text {
+            flex: 1;
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 15px;
+            min-height: 80px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+        /* .blog-card__text {
+            flex: 1;
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 15px;
+            min-height: 80px;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        } */
+
+        .eolexi-btn {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            right: 20px;
+            margin-top: auto;
+        }
+
+        /* باقي الأنماط الحالية */
+        .blog-card__text-wrapper {
+            flex: 1;
+            margin-bottom: 20px;
+        }
+
+        .no-courses {
+            padding: 60px 20px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+            .no-courses p {
+                font-size: 18px;
+                color: #6c757d;
+                margin: 0;
+            }
+
+        .arrow.disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .arrow {
+            cursor: pointer;
+        }
+    </style>
+}

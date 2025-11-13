@@ -1,0 +1,294 @@
+﻿@using FClub.Domain.Enums
+@model List<FClub.Domain.DTOS.MediaCenter.MediaAlbumDto>
+
+@{
+    ViewData["Title"] = "إدارة ألبومات الوسائط";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+<section class="content">
+    <div class="row">
+        <div class="col-12">
+            <div class="box-head">
+                <div class="box-body-head">
+                    <ul class="bubbles">
+                        @for (int i = 1; i <= 20; i++)
+                        {
+                            <li class="bubble"></li>
+                        }
+                    </ul>
+                    <div class="clearfix">
+                        <div class="row">
+                            <div class="col-md-3 col-12 d-flex align-items-center">
+                                <h4 class="text-capitalize">
+                                    <span class="quick-link"><b>إدارة ألبومات الوسائط</b></span>
+                                </h4>
+                            </div>
+                            <div class="col-md-9 col-12 d-flex justify-content-md-end justify-content-start">
+                                <!-- فلتر نوع الوسائط -->
+                                <div class="dropdown me-2">
+                                    <button class="btn btn-outline-primary dropdown-toggle" type="button" id="mediaTypeFilter" data-bs-toggle="dropdown" aria-expanded="false">
+                                        <i class="fas fa-filter"></i>
+                                        @(ViewBag.SelectedMediaType?.ToString() ?? "جميع الأنواع")
+                                    </button>
+                                    <ul class="dropdown-menu" aria-labelledby="mediaTypeFilter">
+                                        <li><a class="dropdown-item" href="@Url.Action("Index", new { type = (MediaType?)null })">جميع الأنواع</a></li>
+                                        @foreach (var mediaType in ViewBag.MediaTypes)
+                                        {
+                                            <li><a class="dropdown-item" href="@Url.Action("Index", new { type = (MediaType)Enum.Parse(typeof(MediaType), mediaType.Value) })">@mediaType.Text</a></li>
+                                        }
+                                    </ul>
+                                </div>
+
+                                <a href="@Url.Action("CreateAlbum")" class="btn btn-primary me-2">
+                                    <i class="fa fa-plus"></i> إضافة ألبوم جديد
+                                </a>
+
+                                <a href="@Url.Action("Index")" class="btn3 btn-3 btn-primary me-2">
+                                    <span class="txt">عرض الكل</span>
+                                    <span class="round"><i class="fa fa-chevron-right"></i></span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- مؤشر الفلتر النشط -->
+    @if (ViewBag.SelectedMediaType != null)
+    {
+        <div class="row">
+            <div class="col-12">
+                <div class="alert alert-info alert-dismissible fade show" role="alert">
+                    <i class="fas fa-info-circle"></i>
+                    جاري عرض الألبومات من نوع: <strong>@ViewBag.SelectedMediaType</strong>
+                    <a href="@Url.Action("Index")" class="btn btn-sm btn-outline-info ms-2">إلغاء الفلتر</a>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            </div>
+        </div>
+    }
+
+    <div class="row">
+        <div class="col-xl-12 col-12">
+            <div class="box">
+                <div class="box-header">
+                    <div class="row">
+                        <div class="col-xl-6 col-12">
+                            <div class="guide">
+                                <div class="row">
+                                    <div class="col-lg-2 col-sm-3 col-12 d-flex align-items-center">
+                                        <h6>مفاتيح :</h6>
+                                    </div>
+                                    <div class="col-lg-10 col-sm-9 col-12">
+                                        <span class="type">
+                                            <i class="fa-solid fa-circle" style="color: #8aff77;"></i>
+                                            <span>مفعل</span>
+                                        </span>
+                                        <span class="type">
+                                            <i class="fa-solid fa-circle" style="color: #ff7171;"></i>
+                                            <span>غير مفعل</span>
+                                        </span>
+                                        <span class="type">
+                                            <i class="fa-solid fa-images" style="color: #007bff;"></i>
+                                            <span>ألبوم صور</span>
+                                        </span>
+                                        <span class="type">
+                                            <i class="fa-solid fa-video" style="color: #28a745;"></i>
+                                            <span>ألبوم فيديو</span>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="box-body px-0">
+                    <div class="table-responsive">
+                        <table id="example" class="table table dataTable mb-0 text-center table-striped no-footer">
+                            <thead>
+                                <tr>
+                                    <th scope="col" width="3%">الحالة</th>
+                                    <th scope="col">صورة الغلاف</th>
+                                    <th scope="col">نوع الألبوم</th>
+                                    <th scope="col">عدد الوسائط</th>
+                                    <th scope="col">تاريخ الألبوم</th>
+                                    <th scope="col">ترتيب العرض</th>
+                                    <th scope="col">أدوات التحكم</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var album in Model)
+                                {
+                                    <tr id="tr_@album.Id">
+                                        <td width="3%">
+                                            <i class="fa-solid fa-circle" style="color: @(album.IsActive ? "#8aff77" : "#ff7171");"></i>
+                                        </td>
+                                        <td width="15%">
+                                            @if (!string.IsNullOrEmpty(album.CoverImageUrl))
+                                            {
+                                                <a href="#" data-bs-toggle="modal" data-bs-target="#imageModal_@album.Id">
+                                                    <img class="img-thumbnail" style="height: 55px; width: 50%; object-fit: cover;" src="@album.CoverImageUrl" alt="Cover Image">
+                                                </a>
+                                            }
+                                            else
+                                            {
+                                                <span class="text-muted">لا توجد صورة</span>
+                                            }
+                                        </td>
+                                        <td width="10%">
+                                            @{
+                                                var badgeClass = album.Type == MediaType.Image ? "bg-primary" : "bg-success";
+                                                var iconClass = album.Type == MediaType.Image ? "fa-images" : "fa-video";
+                                            }
+                                            <span class="badge @badgeClass">
+                                                <i class="fas @iconClass me-1"></i>
+                                                @album.Type
+                                            </span>
+                                        </td>
+                                        <td width="10%">
+                                            <span class="badge bg-info">
+                                                @(album.MediaItems?.Count ?? 0)
+                                                <i class="fas fa-image ms-1"></i>
+                                            </span>
+                                        </td>
+                                        <td width="15%">
+                                            @(album.AlbumDate?.ToString("yyyy/MM/dd") ?? "لا يوجد تاريخ")
+                                        </td>
+                                        <td width="10%">
+                                            @album.DisplayOrder
+                                        </td>
+                                        <td style="text-align:center">
+                                            <ul class="control-menu">
+                                                <li>
+                                                    <a href="@Url.Action("Album", new { id = album.Id })" title="إدارة الوسائط">
+                                                        <div class="icon-bg">
+                                                            <i class="fa-solid fa-images"></i>
+                                                        </div>
+                                                    </a>
+                                                </li>
+                                                <li>
+                                                    <a href="@Url.Action("EditAlbum", new { id = album.Id })" title="تعديل الألبوم">
+                                                        <div class="icon-bg">
+                                                            <i class="fa-solid fa-pen-to-square"></i>
+                                                        </div>
+                                                    </a>
+                                                </li>
+                                                @if (album.IsActive)
+                                                {
+                                                    <li>
+                                                        <form method="post" action="@Url.Action("ToggleAlbumStatus", new { id = album.Id })" style="display: inline;">
+                                                            @Html.AntiForgeryToken()
+                                                            <button type="submit" class="btn btn-link p-0 border-0" title="إلغاء تفعيل" style="background: none; color: inherit;">
+                                                                <div class="icon-bg">
+                                                                    <i class="fa-solid fa-circle-check"></i>
+                                                                </div>
+                                                            </button>
+                                                        </form>
+                                                    </li>
+                                                }
+                                                else
+                                                {
+                                                    <li>
+                                                        <form method="post" action="@Url.Action("ToggleAlbumStatus", new { id = album.Id })" style="display: inline;">
+                                                            @Html.AntiForgeryToken()
+                                                            <button type="submit" class="btn btn-link p-0 border-0" title="تفعيل" style="background: none; color: inherit;">
+                                                                <div class="icon-bg">
+                                                                    <i class="fa-regular fa-circle"></i>
+                                                                </div>
+                                                            </button>
+                                                        </form>
+                                                    </li>
+                                                }
+                                                <li>
+                                                    <a href="#" data-bs-toggle="modal" data-bs-target="#deleteModal_@album.Id" title="حذف">
+                                                        <div class="icon-bg">
+                                                            <i class="fa-solid fa-trash"></i>
+                                                        </div>
+                                                    </a>
+                                                </li>
+                                            </ul>
+
+                                            <!-- Modal for Image Preview -->
+                                            <div class="modal fade" id="imageModal_@album.Id" tabindex="-1" aria-hidden="true" style="backdrop-filter: blur(1px); background-color: #00000094; align-items: center;">
+                                                <div class="modal-dialog">
+                                                    <div class="modal-content">
+                                                        <div class="modal-body">
+                                                            @if (!string.IsNullOrEmpty(album.CoverImageUrl))
+                                                            {
+                                                                <img class="img-fluid rounded" src="@album.CoverImageUrl" alt="Cover Image">
+                                                            }
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <!-- Modal for Delete Confirmation -->
+                                            <div class="modal fade" id="deleteModal_@album.Id" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true" style="backdrop-filter: blur(1px); background-color: #00000094; align-items: center;">
+                                                <div class="modal-dialog">
+                                                    <div class="modal-content">
+                                                        <div class="modal-header">
+                                                            <h5 class="modal-title" id="deleteModalLabel">حذف الألبوم</h5>
+                                                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                                        </div>
+                                                        <div class="modal-body">
+                                                            هل أنت متأكد أنك تريد حذف الألبوم؟ سيتم حذف جميع الوسائط المرتبطة به.
+                                                        </div>
+                                                        <div class="modal-footer text-end">
+                                                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إغلاق</button>
+                                                            <form method="post" action="@Url.Action("DeleteAlbum", new { id = album.Id })" style="display: inline;">
+                                                                @Html.AntiForgeryToken()
+                                                                <button type="submit" class="btn btn-danger">تأكيد الحذف</button>
+                                                            </form>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+
+                        @if (!Model.Any())
+                        {
+                            <div class="text-center py-5">
+                                <i class="fas fa-images fa-3x text-muted mb-3"></i>
+                                <p class="text-muted">لا توجد ألبومات لعرضها</p>
+                                <a href="@Url.Action("CreateAlbum")" class="btn btn-primary">إضافة أول ألبوم</a>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            // Initialize DataTable
+            $('#example').DataTable({
+                language: {
+                    url: '//cdn.datatables.net/plug-ins/1.13.6/i18n/ar.json'
+                },
+                order: [[5, 'asc']], // الترتيب حسب عمود DisplayOrder
+                columnDefs: [
+                    {
+                        targets: [2], // عمود نوع الألبوم
+                        searchable: true
+                    }
+                ]
+            });
+
+            // تحديث نص الفلتر النشط
+            var selectedMediaType = '@ViewBag.SelectedMediaType';
+            if (selectedMediaType) {
+                $('#mediaTypeFilter').html('<i class="fas fa-filter"></i> ' + selectedMediaType);
+            }
+        });
+    </script>
+}

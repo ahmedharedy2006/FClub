@@ -1,0 +1,251 @@
+﻿@using FClub.Application.Common
+@using FClub.Areas.Public.VM
+@using Microsoft.AspNetCore.Localization
+@inject IAppLocalizer Localizer
+@model AboutUsViewModel
+
+@{
+    Layout = "_layout_Client";
+    ViewData["Title"] = Localizer["AboutUs"];
+    ViewData["Description"] = "Learn more about Fujairah Science Club";
+
+
+
+    ViewData["LayoutData"] = new LayoutViewModel
+    {
+        TopBarInfo = Model.TopBarInfo,
+        ContactSection = Model.ContactSection
+    };
+
+    var requestCulture = Context.Features.Get<IRequestCultureFeature>();
+    var currentCulture = requestCulture?.RequestCulture.Culture.Name ?? "en";
+    var isArabic = currentCulture.StartsWith("ar");
+
+    // الحصول على الترجمات لكل قسم
+    var aboutUsTranslation = Model.AboutUs?.Translations?.FirstOrDefault(t => t.LanguageCode == currentCulture);
+    var strategyTranslation = Model.StrategyGoals?.Translations?.FirstOrDefault(t => t.LanguageCode == currentCulture);
+    var directorTranslation = Model.DirectorWord?.Translations?.FirstOrDefault(t => t.LanguageCode == currentCulture);
+}
+
+@section Styles {
+    <style>
+        .service_box.style_two {
+            height: 100%;
+            margin-bottom: 30px;
+        }
+
+        .service_content_two {
+            height: 450px;
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .content_inner {
+            height: 100%;
+            background-size: cover !important;
+            background-position: center !important;
+            background-repeat: no-repeat !important;
+            position: relative;
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .content_inner_in {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .service_content_two p {
+            flex: 1;
+            overflow: hidden;
+            display: -webkit-box;
+            -webkit-line-clamp: 4;
+            -webkit-box-orient: vertical;
+        }
+    </style>
+}
+
+
+
+<!-- About Us Sections -->
+<section class="p-relative">
+    <div class="pd_top_50"></div>
+    <div class="container">
+        <div class="row">
+            <!-- Strategy and Goals Section -->
+            <div class="col-xl-4 col-lg-6 col-md-12 col-sm-12 col-xs-12">
+                <div class="service_box style_two dark_color">
+                    <div class="service_content_two">
+                        <div class="content_inner" style="background-image:url(@(Model.StrategyGoals?.ImageUrl ?? "~/assets/images/projects/project-1-img.jpg"));">
+                            <div class="content_inner_in">
+                                <div class="icon_image">
+                                    <img src="~/assets/images/target-icon.webp" class="img-fluid" alt="Service Image">
+                                </div>
+                                <h2>
+                                    <a href="@Url.Action("StrategyGoals", "AboutUs")" target="_self">
+                                        @(strategyTranslation?.Title ?? Localizer["StrategyAndGoals"])
+                                    </a>
+                                </h2>
+                                <p>
+                                    @if (!string.IsNullOrEmpty(strategyTranslation?.Description))
+                                    {
+                                        @(strategyTranslation.Description.Length > 150 ?
+                                                                            strategyTranslation.Description.Substring(0, 150) + "..." :
+                                                                            strategyTranslation.Description)
+                                                                        }
+                                    else
+                                    {
+                                        @Localizer["DefaultStrategyDescription"]
+                                    }
+                                </p>
+                            </div>
+                        </div>
+                        <div class="ovarlay_link">
+                            <a href="@Url.Action("StrategyGoals", "AboutUs")" target="_self">
+                                <i class="icon-right-arrow"></i>
+                            </a>
+                        </div>
+                        <div class="overlay_content">
+                            <h2>
+                                <a href="@Url.Action("StrategyGoals", "AboutUs")" target="_self">
+                                    @(strategyTranslation?.Title ?? Localizer["StrategyAndGoals"])
+                                </a>
+                            </h2>
+                            <p>
+                                @if (!string.IsNullOrEmpty(strategyTranslation?.Description))
+                                {
+                                    @(strategyTranslation.Description.Length > 100 ?
+                                                                    strategyTranslation.Description.Substring(0, 100) + "..." :
+                                                                    strategyTranslation.Description)
+                                                                }
+                                else
+                                {
+                                    @Localizer["DefaultStrategyDescription"]
+                                }
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Manager's Word Section -->
+            <div class="col-xl-4 col-lg-6 col-md-12 col-sm-12 col-xs-12">
+                <div class="service_box style_two dark_color">
+                    <div class="service_content_two active_ser">
+                        <div class="content_inner" style="background-image:url(@(Model.DirectorWord?.ImageUrl ?? "~/assets/images/about/about-8.jpg"));">
+                            <div class="content_inner_in">
+                                <div class="icon_image">
+                                    <img src="~/assets/images/service-ico-1.png" class="img-fluid" alt="Service Image">
+                                </div>
+                                <h2>
+                                    <a href="@Url.Action("DirectorWord", "AboutUs")" target="_self">
+                                        @(directorTranslation?.Title ?? Localizer["ManagersWord"])
+                                    </a>
+                                </h2>
+                                <p>
+                                    @if (!string.IsNullOrEmpty(directorTranslation?.Description))
+                                    {
+                                        @(directorTranslation.Description.Length > 100 ?
+                                                                            directorTranslation.Description.Substring(0, 40) + "..." :
+                                                                            directorTranslation.Description)
+                                                                        }
+                                    else
+                                    {
+                                        @Localizer["DefaultDirectorDescription"]
+                                    }
+                                </p>
+                                <ul>
+                                    <li>@Localizer["ImprovingCommunication"]</li>
+                                    <li>@Localizer["EmployeeIssueResolution"]</li>
+                                    <li>@Localizer["ProperDocumentationProcess"]</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="overlay_content">
+                            <h2>
+                                <a href="@Url.Action("DirectorWord", "AboutUs")" target="_self">
+                                    @(directorTranslation?.Title ?? Localizer["ManagersWord"])
+                                </a>
+                            </h2>
+                            <p>
+                                @if (!string.IsNullOrEmpty(directorTranslation?.Description))
+                                {
+                                    @(directorTranslation.Description.Length > 50 ?
+                                                                    directorTranslation.Description.Substring(0, 50) + "..." :
+                                                                    directorTranslation.Description)
+                                                                }
+                                else
+                                {
+                                    @Localizer["DefaultDirectorDescription"]
+                                }
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- About Us Section -->
+            <div class="col-xl-4 col-lg-6 col-md-12 col-sm-12 col-xs-12">
+                <div class="service_box style_two dark_color">
+                    <div class="service_content_two">
+                        <div class="content_inner" style="background-image:url(@(Model.AboutUs?.ImageUrl ?? "~/assets/images/projects/project-2-img.jpg"));">
+                            <div class="content_inner_in">
+                                <div class="icon_image">
+                                    <img src="~/assets/images/about-icon.webp" class="img-fluid" alt="Service Image">
+                                </div>
+                                <h2>
+                                    <a href="@Url.Action("About", "AboutUs")" target="_self">
+                                        @(aboutUsTranslation?.Title ?? Localizer["AboutUs"])
+                                    </a>
+                                </h2>
+                                <p>
+                                    @if (!string.IsNullOrEmpty(aboutUsTranslation?.Description))
+                                    {
+                                        @(aboutUsTranslation.Description.Length > 150 ?
+                                                                            aboutUsTranslation.Description.Substring(0, 150) + "..." :
+                                                                            aboutUsTranslation.Description)
+                                                                        }
+                                    else
+                                    {
+                                        @Localizer["DefaultAboutDescription"]
+                                    }
+                                </p>
+                            </div>
+                        </div>
+                        <div class="ovarlay_link">
+                            <a href="@Url.Action("About", "AboutUs")" target="_self">
+                                <i class="icon-right-arrow"></i>
+                            </a>
+                        </div>
+                        <div class="overlay_content">
+                            <h2>
+                                <a href="@Url.Action("About", "AboutUs")" target="_self">
+                                    @(aboutUsTranslation?.Title ?? Localizer["AboutUs"])
+                                </a>
+                            </h2>
+                            <p>
+                                @if (!string.IsNullOrEmpty(aboutUsTranslation?.Description))
+                                {
+                                    @(aboutUsTranslation.Description.Length > 100 ?
+                                                                    aboutUsTranslation.Description.Substring(0, 100) + "..." :
+                                                                    aboutUsTranslation.Description)
+                                                                }
+                                else
+                                {
+                                    @Localizer["DefaultAboutDescription"]
+                                }
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="rts-client-feedback"></div>
+    <div class="pd_bottom_50"></div>
+</section>

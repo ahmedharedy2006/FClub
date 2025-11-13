@@ -1,0 +1,233 @@
+﻿@using FClub.Application.Common
+@using FClub.Domain.DTOS.ContactUs
+@model UpdateGoogleMapUrlDto
+@inject IAppLocalizer Localizer
+
+@{
+	Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+	var currentCulture = System.Threading.Thread.CurrentThread.CurrentCulture.Name;
+	var isRTL = currentCulture.StartsWith("ar");
+}
+
+<section class="content">
+	<div class="row">
+		<div class="col-12">
+			<div class="box-head">
+				<div class="box-body-head">
+					<ul class="bubbles">
+						<li class="bubble"></li>
+						<li class="bubble"></li>
+						<li class="bubble"></li>
+						<li class="bubble"></li>
+						<li class="bubble"></li>
+						<li class="bubble"></li>
+						<li class="bubble"></li>
+						<li class="bubble"></li>
+						<li class="bubble"></li>
+						<li class="bubble"></li>
+						<li class="bubble"></li>
+						<li class="bubble"></li>
+						<li class="bubble"></li>
+						<li class="bubble"></li>
+						<li class="bubble"></li>
+						<li class="bubble"></li>
+						<li class="bubble"></li>
+						<li class="bubble"></li>
+						<li class="bubble"></li>
+						<li class="bubble"></li>
+					</ul>
+					<div class="clearfix">
+						<div class="row">
+							<div class="col-sm-6 col-12 d-flex align-items-center">
+								<h4 class="text-capitalize">
+									<span class="quick-link"><b>@Localizer["StaticPage"]</b></span><b></b>
+									- @Localizer["UpdateGoogleMapLocation"]
+								</h4>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="row">
+		<div class="col-xl-12 col-12">
+			<div class="box">
+				<div class="box-header">
+					<h4 class="box-title text-capitalize">@Localizer["EditGoogleMapLocation"]</h4>
+				</div>
+				<div class="row box-body">
+					<div class="col-12">
+						<form asp-action="UpdateGoogleMapUrl" method="POST" enctype="multipart/form-data" id="mapForm">
+							<input type="hidden" asp-for="Id" />
+							@Html.AntiForgeryToken()
+
+							@if (ViewData["Success"] != null)
+							{
+								<div class="alert alert-success alert-dismissible fade show" role="alert">
+									@ViewData["Success"]
+									<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+								</div>
+							}
+
+							@if (ViewData["Error"] != null)
+							{
+								<div class="alert alert-danger alert-dismissible fade show" role="alert">
+									@ViewData["Error"]
+									<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+								</div>
+							}
+
+							<!-- Single English field and preview (no tabs) -->
+							<div class="mb-3 row">
+								<label for="googleMapUrl" class="col-sm-2 col-form-label">@Localizer["GoogleMapURL"]</label>
+								<div class="col-sm-10">
+									<input type="url" asp-for="GoogleMapUrl" class="form-control" placeholder="@Localizer["GoogleMapPlaceholder"]" id="googleMapUrl">
+									<span asp-validation-for="GoogleMapUrl" class="text-danger"></span>
+								</div>
+							</div>
+
+							<div class="mb-3 row">
+								<label class="col-sm-2 col-form-label">@Localizer["Preview"]</label>
+								<div class="col-sm-10">
+									<div id="mapPreview" class="border p-3 rounded bg-light" style="min-height:200px;">
+										@if (!string.IsNullOrEmpty(Model.GoogleMapUrl))
+										{
+											<iframe src="@Model.GoogleMapUrl"
+													width="100%"
+													height="300"
+													style="border:0;"
+													allowfullscreen=""
+													loading="lazy"
+													referrerpolicy="no-referrer-when-downgrade">
+											</iframe>
+										}
+										else
+										{
+											<p class="text-muted">@Localizer["EnterMapURLForPreview"]</p>
+										}
+									</div>
+								</div>
+							</div>
+
+							<div class="col-12 d-flex justify-content-end mt-4">
+								<button type="submit" class="btn btn-rss">@Localizer["Update"]</button>
+							</div>
+						</form>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+
+@section Scripts {
+	<script>
+		$(document).ready(function () {
+		// Keep console log for debugging
+		console.log('Document ready - Single map field mode');
+
+		function isValidGoogleMapUrl(url) {
+		if (!url) return false;
+
+		const googleMapPatterns = [
+		/https:\/\/www\.google\.com\/maps\/embed\?pb=.+/,
+		/https:\/\/maps\.app\.goo\.gl\/.+/,
+		/https:\/\/goo\.gl\/maps\/.+/,
+		/https:\/\/www\.google\.com\/maps\/d\/embed\?.+/
+		];
+
+		return googleMapPatterns.some(pattern => pattern.test(url));
+		}
+
+		function updateMapPreview(url) {
+		const previewElement = $('#mapPreview');
+
+		if (url && isValidGoogleMapUrl(url)) {
+		let embedUrl = url;
+		if (!url.includes('embed')) {
+		if (url.includes('/maps/')) {
+		embedUrl = url.replace('/maps/', '/maps/embed?pb=');
+		}
+		}
+
+		previewElement.html(`
+		<iframe
+		src="${embedUrl}"
+		width="100%"
+		height="300"
+		style="border:0;"
+		allowfullscreen=""
+		loading="lazy"
+		referrerpolicy="no-referrer-when-downgrade">
+		</iframe>
+		<div class="mt-2">
+		<small class="text-success">
+		<i class="fas fa-check-circle"></i> @Localizer["ValidMapURL"]
+		</small>
+		</div>
+		`);
+		} else {
+		previewElement.html(`
+		<div class="text-center py-4">
+		<i class="fas fa-map-marked-alt fa-3x text-muted mb-3"></i>
+		<p class="text-muted mb-2">@Localizer["EnterMapURLForPreview"]</p>
+		<small class="text-info">
+		@Localizer["ToGetCorrectURL"]:
+		<br>1. @Localizer["GoToGoogleMaps"]
+		<br>2. @Localizer["ClickShareEmbed"]
+		<br>3. @Localizer["ChooseEmbedMap"]
+		<br>4. @Localizer["CopyIframeSrcURL"]
+		</small>
+		</div>
+		`);
+		}
+		}
+
+		// Initialize preview
+		function initializePreview() {
+		const initialUrl = $('#googleMapUrl').val();
+		updateMapPreview(initialUrl);
+		}
+
+		let previewTimeout;
+		$('#googleMapUrl').on('input', function () {
+		clearTimeout(previewTimeout);
+		previewTimeout = setTimeout(() => {
+		updateMapPreview($(this).val());
+		},400);
+		});
+
+		$('#mapForm').on('submit', function (e) {
+		const url = $('#googleMapUrl').val();
+		const hasValid = url && isValidGoogleMapUrl(url);
+
+		if (!hasValid) {
+		e.preventDefault();
+
+		const message = @(isRTL ? "true" : "false") ?
+		"يرجى إدخال رابط خريطة Google صحيح" :
+		"Please enter a valid Google Map URL";
+
+		if (typeof Swal !== 'undefined') {
+		Swal.fire({
+		icon: 'error',
+		title: 'خطأ',
+		text: message,
+		confirmButtonText: 'موافق'
+		});
+		} else if (typeof toastr !== 'undefined') {
+		toastr.error(message);
+		} else {
+		alert(message);
+		}
+
+		return false;
+		}
+		});
+
+		initializePreview();
+		});
+	</script>
+}

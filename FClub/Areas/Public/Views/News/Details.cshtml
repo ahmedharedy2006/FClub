@@ -1,0 +1,256 @@
+﻿@using FClub.Application.Common
+@using FClub.Areas.Public.VM
+@using Microsoft.AspNetCore.Http.Extensions
+@using Microsoft.AspNetCore.Localization
+@inject IAppLocalizer Localizer
+@model NewsDetailsViewModel
+
+@{
+    Layout = "_layout_Client";
+    ViewData["Title"] = Model.CurrentNews?.Translations?.FirstOrDefault()?.Title ?? Localizer["NewsDetails"];
+    ViewData["Description"] = Localizer["VideoGalleryPageDescription"];
+    var breadcrumbs = new List<Breadcrumb>
+    {
+        new Breadcrumb { Text = Localizer["News"], IsActive=false, Url = Url.Action("Index", "News") },
+
+    };
+    ViewData["Breadcrumbs"] = breadcrumbs;
+
+    ViewData["LayoutData"] = new LayoutViewModel
+    {
+        TopBarInfo = Model.TopBarInfo,
+        ContactSection = Model.ContactSection
+    };
+
+    var requestCulture = Context.Features.Get<IRequestCultureFeature>();
+    var currentCulture = requestCulture?.RequestCulture.Culture.Name ?? "en";
+    var isArabic = currentCulture.StartsWith("ar");
+    var currentTranslation = Model.CurrentNews?.Translations?.FirstOrDefault();
+
+    // الحصول على URL الحالي باستخدام الطرق المدمجة
+    var currentUrl = Context.Request.GetDisplayUrl();
+    var encodedUrl = Uri.EscapeDataString(currentUrl);
+
+}
+
+            
+                <!-- News Content Section -->
+                <section class="p-relative">
+                    <div class="scientific-bg-right">
+                        <img width="861" src="~/assets/images/testimonial.png" alt="pattern">
+                    </div>
+                    <div class="pd_top_50"></div>
+                    <div class="container">
+                        <div class="row">
+                            <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                                <div class="equalizer-box">
+                                    <div class="equalizer">
+                                        <span></span>
+                                        <span></span>
+                                        <span></span>
+                                    </div>
+                    <h3>@ViewData["Title"]</h3>
+                                </div>
+                            </div>
+
+                            <!-- News Image and Date -->
+                            <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-xs-12 mr_top_25 mr_bottom_25">
+                                <div class="about-imgs">
+                                    <div class="pmt-blog-meta">
+                                        <ul class="all-meta">
+                                            <li class="date">
+                                                <span>@Model.CurrentNews?.CreatedAt.ToString("dd")</span>
+                                            </li>
+                                            <li class="month">
+                                                <span>@Model.CurrentNews?.CreatedAt.ToString("MMM").ToUpper()</span>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                    <div class="image-hover">
+                                        @if (!string.IsNullOrEmpty(Model.CurrentNews?.ImageUrl))
+                                        {
+                                            <img class="h-400" src="@Model.CurrentNews.ImageUrl" >
+                                        }
+                                        else
+                                        {
+                                            <img class="h-400" src="~/assets/images/sliders/slider-2-bg.jpg" >
+                                        }
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Social Share -->
+                            <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-xs-12 ">
+                                <div class="share_me border-radius-10 mr_bottom_25 bg_op_1  " style="background-image: url('@Url.Content("~/assets/images/bg-footer-01.webp")') !important;">
+                                    <div class="share_socail">
+                                        <button class="m_icon" title="facebook" data-sharer="facebook"  data-url="@Context.Request.GetEncodedUrl()">
+                                            <i class="fa fa-facebook"></i>
+                                        </button>
+                                        <button class="m_icon" title="twitter" data-sharer="twitter"  data-url="@Context.Request.GetEncodedUrl()">
+                                            <i class="fa fa-twitter"></i>
+                                        </button>
+                                        <button class="m_icon" title="Instagram" data-sharer="instagram"  data-url="@Context.Request.GetEncodedUrl()">
+                                            <i class="fa fa-instagram"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- News Content -->
+                            <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                                @if (!string.IsNullOrEmpty(currentTranslation?.Description))
+                                {
+                                    <div class="news-content fs-5 lh-base">
+                                        @Html.Raw(currentTranslation.Description)
+                                    </div>
+                                }
+                                else
+                                {
+                                    <div class="alert alert-info text-center">
+                                        <p>@Localizer["NoContentAvailable"]</p>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                    <div class="pd_bottom_50"></div>
+                </section>
+
+                <!-- Related News Section -->
+                @if (Model.RelatedNews != null && Model.RelatedNews.Any())
+                {
+                    <section class="contact-section pd_left_100 pd_right_100 md_pd_left_15 md_pd_right_15">
+                        <div class="inner_section ">
+                            <div class="container rounded_radius bg_op_1" style="background: url(/assets/images/bg-event.webp);">
+                                <div class="row">
+                                    <div class="pd_top_50"></div>
+                                    <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                                        <div class="title_all_box-white style_one dark_color">
+                                            <div class="title_sections ">
+                                                <div class="before_title before_title_white">
+                                                    <span>@Localizer["LastAdded"]</span>
+                                                </div>
+                                                <h3>@Localizer["News"]</h3>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6 hidden-lg"></div>
+                                    <div class="pd_top_30"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="contact-box-sections p-relative">
+                        <div class="scientific-bg-left">
+                            <img width="861" src="~/assets/images/testimonial-left.webp" alt="patern">
+                        </div>
+                        <div class="container">
+                            <div class="row">
+                                <div class="col-xl-2 col-lg-2 col-md-12 col-sm-12 col-xs-12">
+                                    <div class="funfacts">
+                                        <div class="pd_top_50"></div>
+                                    </div>
+                                </div>
+                                <div class="col-xl-10 col-lg-10 col-md-12 col-sm-12 col-xs-12">
+                                    <div class="contact_form_box_all type_four mr_top_minus_100 mr_md_top_zero">
+                                        <div class="contact_form_box_inner simple_form">
+                                            <div class="time_line_section style_two">
+                                                <div class="swiper-container" data-swiper='{
+                                        "autoplay": {
+                                            "delay": 3000
+                                        },
+                                        "freeMode": true,
+                                        "loop": true,
+                                        "speed": 1000,
+                                        "centeredSlides": false,
+                                        "slidesPerView": 1,
+                                        "spaceBetween": 30,
+                                        "pagination": {
+                                            "el": ".swiper-pagination",
+                                            "clickable": true
+                                        },
+                                        "navigation": {
+                                            "nextEl": ".next-single-one_three",
+                                            "prevEl": ".prev-single-one_three"
+                                        },
+                                        "breakpoints": {
+                                            "1200": {
+                                                "slidesPerView": 2
+                                            },
+                                            "1024": {
+                                                "slidesPerView": 2
+                                            },
+                                            "768": {
+                                                "slidesPerView": 2
+                                            },
+                                            "576": {
+                                                "slidesPerView": 1
+                                            },
+                                            "0": {
+                                                "slidesPerView": 1
+                                            }
+                                        }
+                                    }'>
+                                                    <div class="swiper-wrapper">
+                                                        @foreach (var relatedNews in Model.RelatedNews.Take(3))
+                                                        {
+                                                            var relatedTranslation = relatedNews.Translations?.FirstOrDefault();
+                                                            <div class="swiper-slide">
+                                                                <div class="event_box type_two">
+                                                                    <div class="date_box">
+                                                                        <h6>@relatedNews.CreatedAt.ToString("dd MMMM yyyy")</h6>
+                                                                    </div>
+                                                                    <div class="content_box">
+                                                                        <div class="image">
+                                                                            @if (!string.IsNullOrEmpty(relatedNews.ImageUrl))
+                                                                            {
+                                                                                <img src="@relatedNews.ImageUrl" alt="@relatedTranslation?.Title">
+                                                                            }
+                                                                            else
+                                                                            {
+                                                                                <img src="~/assets/images/sliders/event1.jpg" alt="@relatedTranslation?.Title">
+                                                                            }
+                                                                        </div>
+                                                                        <div class="c_box">
+                                                                            <h2>
+                                                                                <a href="@Url.Action("Details", "News", new { area = "Public", id = relatedNews.Id })" target="_self">
+                                                                                       @{
+                                                                                           var title = relatedTranslation?.Title ?? Localizer["Untitled"];
+                                                                                           var displayTitle = title.Length > 50 ? title.Substring(0, 50) + "..." : title;
+                                                                                       }
+                                                                                       @displayTitle
+                                                                                </a>
+                                                                            </h2>
+                                                                            <p>
+                                                                                @if (!string.IsNullOrEmpty(relatedTranslation?.Description))
+                                                                                {
+                                                                                    var shortDescription = relatedTranslation.Description.Length > 150
+                                                                                    ? relatedTranslation.Description.Substring(0, 150) + "..."
+                                                                                    : relatedTranslation.Description;
+                                                                                    @shortDescription
+                                                                                }
+                                                                            </p>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        }
+                                                    </div>
+                                                </div>
+                                                <div class="arrows">
+                                                    <div class="prev-single-one_three"></div>
+                                                    <div class="next-single-one_three"></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="pd_bottom_50"></div>
+                        </div>
+                    </section>
+                }
+
+                <div class="pd_top_50"></div>
+

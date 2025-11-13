@@ -1,0 +1,962 @@
+﻿@using FClub.Application.Common
+@using FClub.Domain.DTOS.Event
+@using FClub.Domain.DTOS.MediaCenter
+@using FClub.Domain.Enums
+@inject IAppLocalizer _localizer
+
+@model UpdateEventDto
+@{
+    ViewData["Title"] = _localizer["Edit Event"];
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+
+    var arabicTranslation = Model.Translations?.FirstOrDefault(t => t.LanguageCode == "ar");
+    var englishTranslation = Model.Translations?.FirstOrDefault(t => t.LanguageCode == "en");
+}
+
+<section class="content">
+    <div class="row">
+        <div class="col-12">
+            <div class="box-head">
+                <div class="box-body-head">
+                    <ul class="bubbles">
+                        @for (int i = 0; i < 20; i++)
+                        {
+                            <li class="bubble"></li>
+                        }
+                    </ul>
+                    <div class="clearfix">
+                        <div class="row">
+                            <div class="col-sm-6 col-12 d-flex align-items-center">
+                                <h4 class="text-capitalize">
+                                    <b><span class="quick-link">@_localizer["Events"]</span></b> - @_localizer["Edit"]
+                                </h4>
+                            </div>
+                            <div class="col-sm-6 col-12 d-flex justify-content-end">
+                                <a asp-action="Index" class="btn btn-rss float-end">@_localizer["ViewAll"]</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-xl-12 col-12">
+            <div class="box">
+                <div class="row box-body">
+                    <div class="col-12">
+                        <form asp-action="Edit" method="POST" enctype="multipart/form-data" id="editForm">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" asp-for="AttachmentPath" />
+
+                            <!-- Basic Information -->
+                            <div class="row mb-4">
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label asp-for="EventType" class="form-label">@_localizer["Event Type"]</label>
+                                        <select asp-for="EventType" class="form-select" required>
+                                            <option value="">@_localizer["Select Event Type"]</option>
+                                            @foreach (var eventType in Enum.GetValues(typeof(EventType)))
+                                            {
+                                                <option value="@eventType">@(((EventType)eventType).GetLocalizedName(_localizer))</option>
+                                            }
+                                        </select>
+                                        <span asp-validation-for="EventType" class="text-danger"></span>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label asp-for="StartDate" class="form-label">@_localizer["Start Date"]</label>
+                                        <input asp-for="StartDate" type="date" class="form-control" required>
+                                        <span asp-validation-for="StartDate" class="text-danger"></span>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label asp-for="EndDate" class="form-label">@_localizer["End Date"]</label>
+                                        <input asp-for="EndDate" type="date" class="form-control" required>
+                                        <span asp-validation-for="EndDate" class="text-danger"></span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Translations -->
+                            <ul class="nav nav-tabs mb-3" id="languageTabs" role="tablist">
+                                <li class="nav-item" role="presentation">
+                                    <a class="nav-link active rounded-top" id="ar-tab" data-bs-toggle="tab" href="#ar-tabs" role="tab" aria-controls="ar-tabs" aria-selected="true">@_localizer["Arabic"]</a>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <a class="nav-link rounded-top" id="en-tab" data-bs-toggle="tab" href="#en-tabs" role="tab" aria-controls="en-tabs" aria-selected="false">@_localizer["English"]</a>
+                                </li>
+                            </ul>
+
+                            <div class="tab-content" id="languageTabsContent">
+                                <!-- Arabic Tab -->
+                                <div class="tab-pane fade show active" id="ar-tabs" role="tabpanel" aria-labelledby="ar-tab">
+                                    <div class="mb-3">
+                                        <label class="form-label">@_localizer["Title"]</label>
+                                        <input type="text" name="Translations[0].Title" class="form-control" style="direction: rtl"
+                                               value="@arabicTranslation?.Title" required>
+                                        <input type="hidden" name="Translations[0].LanguageCode" value="ar">
+                                        <input type="hidden" name="Translations[0].Id" value="@arabicTranslation?.Id">
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label class="form-label">@_localizer["Description"]</label>
+                                        <textarea name="Translations[0].Description" class="form-control" rows="5" style="direction: rtl">@arabicTranslation?.Description</textarea>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label class="form-label">@_localizer["Location"]</label>
+                                        <input type="text" name="Translations[0].Location" class="form-control" style="direction: rtl"
+                                               value="@arabicTranslation?.Location" required>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label class="form-label">@_localizer["Age Group"]</label>
+                                        <input type="text" name="Translations[0].AgeGroup" class="form-control" style="direction: rtl"
+                                               value="@arabicTranslation?.AgeGroup" required>
+                                        <small class="form-text text-muted">@_localizer["Age Group Example"]</small>
+                                    </div>
+                                </div>
+
+                                <!-- English Tab -->
+                                <div class="tab-pane fade" id="en-tabs" role="tabpanel" aria-labelledby="en-tab">
+                                    <div class="mb-3">
+                                        <label class="form-label">@_localizer["Title"]</label>
+                                        <input type="text" name="Translations[1].Title" class="form-control"
+                                               value="@englishTranslation?.Title" required>
+                                        <input type="hidden" name="Translations[1].LanguageCode" value="en">
+                                        <input type="hidden" name="Translations[1].Id" value="@englishTranslation?.Id">
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label class="form-label">@_localizer["Description"]</label>
+                                        <textarea name="Translations[1].Description" class="form-control" rows="5">@englishTranslation?.Description</textarea>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label class="form-label">@_localizer["Location"]</label>
+                                        <input type="text" name="Translations[1].Location" class="form-control"
+                                               value="@englishTranslation?.Location" required>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label class="form-label">@_localizer["Age Group"]</label>
+                                        <input type="text" name="Translations[1].AgeGroup" class="form-control"
+                                               value="@englishTranslation?.AgeGroup" required>
+                                        <small class="form-text text-muted">@_localizer["Age Group Example English"]</small>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Attachment Upload -->
+                            <div class="row mt-3">
+                                <div class="col-12">
+                                    <div class="card">
+                                        <div class="card-header">
+                                            <h5 class="card-title mb-0">
+                                                <i class="fa-solid fa-file-pdf me-2"></i>
+                                                @_localizer["AttachmentFile"]
+                                            </h5>
+                                        </div>
+                                        <div class="card-body" id="attachmentSection">
+                                            @if (!string.IsNullOrEmpty(Model.AttachmentPath))
+                                            {
+                                                <!-- Checkbox لحذف الملف -->
+                                                <div class="form-check mb-3" id="removeAttachmentCheckboxContainer">
+                                                    <input class="form-check-input" type="checkbox" id="removeAttachment" name="removeAttachment" value="true">
+                                                    <label class="form-check-label" for="removeAttachment">
+                                                        @_localizer["RemoveCurrentFile"]
+                                                    </label>
+                                                </div>
+
+                                                <!-- الملف الحالي -->
+                                                <div id="currentAttachment" class="alert alert-info d-flex justify-content-between align-items-center" style="background-color: #fb6f14; color: white;">
+                                                    <div>
+                                                        <i class="fa-solid fa-file-pdf"></i>
+                                                        <a href="@Model.AttachmentPath" target="_blank" class="ms-2">@_localizer["ViewCurrentFile"]</a>
+                                                    </div>
+                                                </div>
+
+                                                <!-- حقل رفع الملف الجديد (مخفي في البداية) -->
+                                                <div class="mb-3" id="uploadAttachmentSection" style="display: none;">
+                                                    <label for="attachmentFile" class="form-label">@_localizer["UploadNewFile"]</label>
+                                                    <input type="file" id="attachmentFile" name="attachmentFile" class="form-control" accept=".pdf">
+                                                    <small class="form-text text-muted">@_localizer["FileRequirements"]</small>
+                                                </div>
+                                            }
+                                            else
+                                            {
+                                                <!-- لا يوجد مرفق، إظهار حقل الرفع مباشرة -->
+                                                <div class="mb-3" id="uploadAttachmentSection">
+                                                    <label for="attachmentFile" class="form-label">@_localizer["UploadNewFile"]</label>
+                                                    <input type="file" id="attachmentFile" name="attachmentFile" class="form-control" accept=".pdf">
+                                                    <small class="form-text text-muted">@_localizer["FileRequirements"]</small>
+                                                </div>
+                                            }
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Media Management Section -->
+                            <div class="row mt-4">
+                                <div class="col-12">
+                                    <div class="card">
+                                        <div class="card-header">
+                                            <h5 class="card-title mb-0">
+                                                <i class="fa-solid fa-images me-2"></i>
+                                                @_localizer["Event Images Management"]
+                                                <span class="badge ms-2" id="mediaCountBadge" style="background-color: #fb6f14; color: white;">
+                                                    @(ViewBag.EventMedia != null ? ((List<MediaDto>)ViewBag.EventMedia).Count : 0)/4
+                                                </span>
+                                            </h5>
+                                        </div>
+                                        <div class="card-body">
+                                            <!-- Current Media Items -->
+                                            <div id="currentMediaContainer" class="mb-4">
+                                                <h6 class="border-bottom pb-2">@_localizer["Current Images"]</h6>
+                                                <div class="row" id="mediaItemsList">
+                                                    @if (ViewBag.EventMedia != null && ((List<MediaDto>)ViewBag.EventMedia).Any())
+                                                    {
+                                                        foreach (var media in ViewBag.EventMedia)
+                                                        {
+                                                            <div class="col-md-3 mb-3 media-item" data-media-id="@media.Id">
+                                                                <div class="card">
+                                                                    <img src="@media.Url" class="card-img-top" style="height: 150px; object-fit: cover;">
+                                                                    <div class="card-body">
+                                                                        <button type="button" class="btn btn-danger btn-sm w-100 delete-media"
+                                                                                data-media-id="@media.Id"
+                                                                                data-event-id="@ViewContext.RouteData.Values["id"]">
+                                                                            <i class="fa-solid fa-trash"></i> @_localizer["Delete"]
+                                                                        </button>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        }
+                                                    }
+                                                    else
+                                                    {
+                                                        <div class="col-12">
+                                                            <div class="text-center">
+                                                                <i class="fa-solid fa-info-circle me-2"></i>
+                                                                @_localizer["No Images Uploaded"]
+                                                            </div>
+                                                        </div>
+                                                    }
+                                                </div>
+                                            </div>
+
+                                            <!-- Add New Media -->
+                                            @{
+                                                var currentMediaCount = ViewBag.EventMedia != null ? ((List<MediaDto>)ViewBag.EventMedia).Count : 0;
+                                                var remainingSlots = 4 - currentMediaCount;
+                                            }
+
+                                            <!-- New images upload section -->
+                                            <div class="border-top pt-3" id="addMediaSection" @(currentMediaCount >= 4 ? "style=display:none;" : "")>
+                                                <h6 class="border-bottom pb-2">@_localizer["Add New Images"]</h6>
+                                                <div class="mb-3">
+                                                    <label for="mediaFiles" class="form-label">@_localizer["Upload New Images"]</label>
+                                                    <input type="file" id="mediaFiles" name="mediaFiles" class="form-control"
+                                                           multiple accept="image/*"
+                                                           data-max-files="@remainingSlots">
+                                                    <small class="form-text text-muted">
+                                                        @_localizer["You can upload up to"] <span id="remainingSlotsText">@remainingSlots</span> @_localizer["additional images"].
+                                                        @_localizer["Allowed Formats"]
+                                                    </small>
+                                                </div>
+
+                                                <!-- Selected Files Preview -->
+                                                <div id="selectedFilesPreview" class="mt-3"></div>
+                                            </div>
+
+                                            <!-- Max limit message -->
+                                            <div id="maxMediaMessage" class="alert alert-warning text-center mt-3" style="background-color: #fb6f14; color: white;" @(currentMediaCount < 4 ? "style=display:none;" : "")>
+                                                <i class="fas fa-exclamation-triangle me-2"></i>
+                                                <strong>@_localizer["MaximumImagesReached"]</strong>
+                                                <p class="mb-0 mt-1 text-center">@_localizer["Cannotaddmorethan4images"]</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12 d-flex justify-content-end mt-4">
+                                <button type="submit" class="btn btn-rss me-2" id="submitBtn">@_localizer["SaveChanges"]</button>
+                                <a asp-action="Index" class="btn btn-secondary">@_localizer["Cancel"]</a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Delete Confirmation Modal for Images -->
+<div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="deleteModalLabel">@_localizer["ConfirmDelete"]</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>@_localizer["Are you sure you want to delete this image?"]</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@_localizer["Cancel"]</button>
+                <button type="button" class="btn btn-danger" id="confirmDeleteBtn">@_localizer["Delete"]</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Delete Attachment Confirmation Modal -->
+<div class="modal fade" id="deleteAttachmentModal" tabindex="-1" aria-labelledby="deleteAttachmentModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="deleteAttachmentModalLabel">@_localizer["ConfirmDelete"]</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>@_localizer["Are you sure you want to delete the attachment?"]</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@_localizer["Cancel"]</button>
+                <button type="button" class="btn btn-danger" id="confirmDeleteAttachmentBtn">@_localizer["Delete"]</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+
+        // Global variables for delete management
+        let currentMediaIdToDelete = null;
+        let currentEventIdToDelete = null;
+        let currentDeleteButton = null;
+        let deleteModalInstance = null;
+        let deleteAttachmentModalInstance = null;
+
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize event type selection
+            const eventTypeSelect = document.querySelector('#EventType');
+            if (eventTypeSelect && '@Model.EventType' !== '') {
+                eventTypeSelect.value = '@Model.EventType';
+            }
+
+            // Initialize modals
+            deleteModalInstance = new bootstrap.Modal(document.getElementById('deleteModal'));
+            deleteAttachmentModalInstance = new bootstrap.Modal(document.getElementById('deleteAttachmentModal'));
+
+            // Setup all functionality
+            setupDeleteButtons();
+            setupFilePreview();
+            setupAttachmentManagement();
+            setupDeleteModal();
+            setupAttachmentDeleteModal();
+
+            // Form submission handling
+            const form = document.getElementById('editForm');
+            const submitBtn = document.getElementById('submitBtn');
+
+            if (form && submitBtn) {
+                form.addEventListener('submit', function(e) {
+                    if (!validateForm()) {
+                        e.preventDefault();
+                        resetSubmitButton();
+                        return false;
+                    }
+
+                    submitBtn.disabled = true;
+                    submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> @_localizer["Saving..."]';
+                });
+            }
+        });
+
+        // Setup delete modal with proper event handling
+        function setupDeleteModal() {
+            const confirmDeleteBtn = document.getElementById('confirmDeleteBtn');
+
+            if (confirmDeleteBtn) {
+                // Remove any existing event listeners
+                confirmDeleteBtn.replaceWith(confirmDeleteBtn.cloneNode(true));
+                const newConfirmBtn = document.getElementById('confirmDeleteBtn');
+
+                newConfirmBtn.addEventListener('click', function() {
+                    if (currentMediaIdToDelete && currentEventIdToDelete && currentDeleteButton) {
+                        deleteMedia(currentMediaIdToDelete, currentEventIdToDelete, currentDeleteButton);
+                        closeDeleteModal();
+                    }
+
+                });
+            }
+
+            // Handle modal hidden event to reset state
+            const deleteModal = document.getElementById('deleteModal');
+            if (deleteModal) {
+                deleteModal.addEventListener('hidden.bs.modal', function() {
+                    resetDeleteState();
+                });
+            }
+        }
+
+        // Setup attachment delete modal
+        function setupAttachmentDeleteModal() {
+            const confirmDeleteAttachmentBtn = document.getElementById('confirmDeleteAttachmentBtn');
+
+            if (confirmDeleteAttachmentBtn) {
+                confirmDeleteAttachmentBtn.addEventListener('click', function() {
+                    removeAttachment();
+                    closeAttachmentDeleteModal();
+                });
+            }
+
+            // Handle modal hidden event
+            const deleteAttachmentModal = document.getElementById('deleteAttachmentModal');
+            if (deleteAttachmentModal) {
+                deleteAttachmentModal.addEventListener('hidden.bs.modal', function() {
+                    // Reset any state if needed
+                });
+            }
+        }
+
+        // Close delete modal properly
+        function closeDeleteModal() {
+            if (deleteModalInstance) {
+                deleteModalInstance.hide();
+            }
+        }
+
+        // Close attachment delete modal properly
+        function closeAttachmentDeleteModal() {
+            if (deleteAttachmentModalInstance) {
+                deleteAttachmentModalInstance.hide();
+            }
+
+        }
+
+        // Reset delete state
+        function resetDeleteState() {
+            currentMediaIdToDelete = null;
+            currentEventIdToDelete = null;
+            currentDeleteButton = null;
+        }
+
+        // Setup delete buttons with proper event delegation
+        function setupDeleteButtons() {
+            // Use event delegation for dynamic content
+            document.addEventListener('click', function(e) {
+                if (e.target.closest('.delete-media')) {
+                    e.preventDefault();
+                    const button = e.target.closest('.delete-media');
+                    const mediaId = button.getAttribute('data-media-id');
+                    const eventId = button.getAttribute('data-event-id');
+
+                    currentMediaIdToDelete = mediaId;
+                    currentEventIdToDelete = eventId;
+                    currentDeleteButton = button;
+
+                    // Show confirmation modal
+                    if (deleteModalInstance) {
+                        deleteModalInstance.show();
+                    }
+                }
+            });
+        }
+
+        // Enhanced delete media function without page reload
+        async function deleteMedia(mediaId, eventId, buttonElement) {
+            console.log('Starting deleteMedia function', { mediaId, eventId });
+
+            try {
+                const originalText = buttonElement.innerHTML;
+                buttonElement.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> @_localizer["Deleting..."]';
+                buttonElement.disabled = true;
+
+                const formData = new FormData();
+                formData.append('eventId', eventId);
+                formData.append('mediaId', mediaId);
+
+                const response = await fetch('/Admin/Events/DeleteMediaFromEvent', {
+                    method: 'POST',
+                    headers: {
+                        'RequestVerificationToken': document.querySelector('input[name="__RequestVerificationToken"]').value,
+                        'X-Requested-With': 'XMLHttpRequest',
+                        'Accept': 'application/json'
+                    },
+                    body: formData
+                });
+
+                if (response.ok) {
+                    const result = await response.json();
+                    console.log('Full response result:', result);
+
+                    if (result.success) {
+                        // تحديث الواجهة ديناميكياً بدون إعادة تحميل
+                        updateUIAfterDelete(mediaId, result.mediaCount, result.remainingSlots);
+                    } else {
+                        throw new Error(result.message || '@_localizer["Failed to delete image"]');
+                    }
+                } else {
+                    throw new Error('@_localizer["Server error"]: ' + response.status);
+                }
+            } catch (error) {
+                console.error('Error deleting media:', error);
+                showAlert(error.message || '@_localizer["Error deleting image"]', 'error');
+
+                // Reset button state only in case of error
+                if (buttonElement.parentElement) {
+                    buttonElement.innerHTML = originalText;
+                    buttonElement.disabled = false;
+                }
+            } finally {
+                resetDeleteState();
+            }
+        }
+
+        // دالة جديدة لتحديث الواجهة بعد الحذف
+        function updateUIAfterDelete(mediaId, mediaCount, remainingSlots) {
+            console.log('Updating UI after delete:', { mediaId, mediaCount, remainingSlots });
+
+            // 1. إزالة العنصر من الواجهة
+            const mediaItem = document.querySelector(`.media-item[data-media-id="${mediaId}"]`);
+            if (mediaItem) {
+                mediaItem.remove();
+            }
+
+            // 2. تحديث العداد
+            const badge = document.getElementById('mediaCountBadge');
+            if (badge) {
+                badge.textContent = `${mediaCount}/4`;
+            }
+
+            // 3. تحديث قسم الإضافة
+            updateAddMediaSection(remainingSlots);
+
+            // 4. إذا لم يعد هناك صور، إظهار رسالة "لا توجد صور"
+            const mediaItemsList = document.getElementById('mediaItemsList');
+            if (mediaItemsList && mediaItemsList.querySelectorAll('.media-item').length === 0) {
+                mediaItemsList.innerHTML = `
+                    <div class="col-12">
+                        <div class="alert alert-info text-center" style="background-color: #fb6f14; color: white;">
+                            <i class="fa-solid fa-info-circle me-2"></i>
+                            @_localizer["No Images Uploaded"]
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        // دالة محسنة لتحديث قسم إضافة الصور
+        function updateAddMediaSection(remainingSlots) {
+            console.log('Updating add media section, remaining slots:', remainingSlots);
+
+            const addMediaSection = document.getElementById('addMediaSection');
+            const maxMediaMessage = document.getElementById('maxMediaMessage');
+            const remainingSlotsText = document.getElementById('remainingSlotsText');
+            const mediaFilesInput = document.getElementById('mediaFiles');
+
+            if (remainingSlots > 0) {
+                // إظهار قسم الإضافة
+                if (addMediaSection) addMediaSection.style.display = 'block';
+                if (maxMediaMessage) maxMediaMessage.style.display = 'none';
+
+                // تحديث النص والسماح بالإضافة
+                if (remainingSlotsText) {
+                    remainingSlotsText.textContent = remainingSlots;
+                }
+                if (mediaFilesInput) {
+                    mediaFilesInput.setAttribute('data-max-files', remainingSlots);
+                    mediaFilesInput.disabled = false;
+                    mediaFilesInput.multiple = remainingSlots > 1;
+                }
+            } else {
+                // إخفاء قسم الإضافة
+                if (addMediaSection) addMediaSection.style.display = 'none';
+                if (maxMediaMessage) maxMediaMessage.style.display = 'block';
+                if (mediaFilesInput) {
+                    mediaFilesInput.disabled = true;
+                }
+            }
+
+            // إعادة تعيين معاينة الملفات المحددة
+            const selectedFilesPreview = document.getElementById('selectedFilesPreview');
+            if (selectedFilesPreview) {
+                selectedFilesPreview.innerHTML = '';
+            }
+            if (mediaFilesInput) {
+                mediaFilesInput.value = '';
+            }
+        }
+
+        // File preview setup
+        function setupFilePreview() {
+            const mediaFilesInput = document.getElementById('mediaFiles');
+
+            if (mediaFilesInput) {
+                mediaFilesInput.addEventListener('change', function(e) {
+                    handleFileSelection(this);
+                });
+            }
+        }
+
+        // function handleFileSelection(inputElement) {
+        //     const selectedFilesPreview = document.getElementById('selectedFilesPreview');
+        //     if (!selectedFilesPreview) return;
+
+        //     selectedFilesPreview.innerHTML = '';
+
+        //     const maxFiles = parseInt(inputElement.getAttribute('data-max-files')) || 4;
+        //     const currentFiles = inputElement.files;
+
+        //     if (currentFiles.length > maxFiles) {
+        //         alert('@_localizer["Cannot upload more than"] ' + maxFiles + ' @_localizer["images"]');
+        //         inputElement.value = '';
+        //         return;
+        //     }
+
+        //     if (currentFiles.length > 0) {
+        //         const fileList = document.createElement('div');
+        //         fileList.className = 'alert alert-success';
+
+        //         const fileCount = document.createElement('p');
+        //         fileCount.innerHTML = '<strong>@_localizer["Selected Files"]: ' + currentFiles.length + ' @_localizer["of"] ' + maxFiles + '</strong> ';
+
+        //         const fileNames = document.createElement('ul');
+        //         fileNames.className = 'mb-0 mt-2';
+
+        //         for (let i = 0; i < currentFiles.length; i++) {
+        //             const listItem = document.createElement('li');
+        //             listItem.textContent = currentFiles[i].name;
+        //             fileNames.appendChild(listItem);
+        //         }
+
+        //         fileList.appendChild(fileCount);
+        //         fileList.appendChild(fileNames);
+        //         selectedFilesPreview.appendChild(fileList);
+        //     }
+        // }
+                function handleFileSelection(inputElement) {
+            const selectedFilesPreview = document.getElementById('selectedFilesPreview');
+            if (!selectedFilesPreview) return;
+
+            // إزالة أي معاينة سابقة
+            selectedFilesPreview.innerHTML = '';
+
+            const maxFiles = parseInt(inputElement.getAttribute('data-max-files')) || 4;
+            const currentFiles = inputElement.files;
+
+            if (currentFiles.length > maxFiles) {
+                alert('@_localizer["Cannot upload more than"] ' + maxFiles + ' @_localizer["images"]');
+                inputElement.value = '';
+                return;
+            }
+
+            if (currentFiles.length > 0) {
+                // إنشاء عنصر المعاينة
+                const previewDiv = document.createElement('div');
+                previewDiv.id = 'selectedFilesContainer';
+                previewDiv.className = 'alert alert-success mt-2';
+
+                // رأس المعاينة (العنوان وزر الإغلاق)
+                const headerDiv = document.createElement('div');
+                headerDiv.className = 'd-flex justify-content-between align-items-center';
+
+                const infoDiv = document.createElement('div');
+                infoDiv.innerHTML = `
+                    <i class="fa-solid fa-file-image me-2"></i>
+                    <strong>@_localizer["Selected Files"]:</strong> ${currentFiles.length} @_localizer["of"] ${maxFiles}
+                `;
+
+                const closeButton = document.createElement('button');
+                closeButton.type = 'button';
+                closeButton.className = 'btn-close';
+                closeButton.onclick = function () {
+                    removeFileSelectionPreview(inputElement);
+                };
+
+                headerDiv.appendChild(infoDiv);
+                headerDiv.appendChild(closeButton);
+
+                // قائمة أسماء الملفات
+                const fileList = document.createElement('ul');
+                fileList.className = 'mb-0 mt-2';
+
+                for (let i = 0; i < currentFiles.length; i++) {
+                    const file = currentFiles[i];
+                    const listItem = document.createElement('li');
+                    listItem.innerHTML = `
+                        <i class="fa-solid fa-circle-check text-success me-2"></i>
+                        ${file.name}
+                        <small class="text-muted">(${(file.size / 1024).toFixed(1)} KB)</small>
+                    `;
+                    fileList.appendChild(listItem);
+                }
+
+                previewDiv.appendChild(headerDiv);
+                previewDiv.appendChild(fileList);
+                selectedFilesPreview.appendChild(previewDiv);
+            }
+        }
+
+        // دالة لإزالة المعاينة
+        function removeFileSelectionPreview(inputElement) {
+            const preview = document.getElementById('selectedFilesContainer');
+            if (preview) {
+                preview.remove();
+            }
+
+            if (inputElement) {
+                inputElement.value = '';
+            }
+        }
+
+
+        // Form validation
+        function validateForm() {
+            const arTitle = document.querySelector('input[name="Translations[0].Title"]')?.value.trim();
+            const enTitle = document.querySelector('input[name="Translations[1].Title"]')?.value.trim();
+            const arLocation = document.querySelector('input[name="Translations[0].Location"]')?.value.trim();
+            const enLocation = document.querySelector('input[name="Translations[1].Location"]')?.value.trim();
+            const arAgeGroup = document.querySelector('input[name="Translations[0].AgeGroup"]')?.value.trim();
+            const enAgeGroup = document.querySelector('input[name="Translations[1].AgeGroup"]')?.value.trim();
+            const startDate = document.getElementById('StartDate')?.value;
+            const endDate = document.getElementById('EndDate')?.value;
+            const eventType = document.getElementById('EventType')?.value;
+
+            // Required fields validation
+            if (!arTitle || !enTitle) {
+                alert('@_localizer["Please enter title in both Arabic and English"]');
+                return false;
+            }
+
+            if (!arLocation || !enLocation) {
+                alert('@_localizer["Please enter location in both Arabic and English"]');
+                return false;
+            }
+
+            if (!arAgeGroup || !enAgeGroup) {
+                alert('@_localizer["Please enter age group in both Arabic and English"]');
+                return false;
+            }
+
+            if (!startDate) {
+                alert('@_localizer["Please select start date"]');
+                return false;
+            }
+
+            if (!endDate) {
+                alert('@_localizer["Please select end date"]');
+                return false;
+            }
+
+            if (!eventType) {
+                alert('@_localizer["Please select event type"]');
+                return false;
+            }
+
+            // Date validation
+            const selectedStartDate = new Date(startDate);
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+
+            if (selectedStartDate < today) {
+                alert('@_localizer["Cannot select past start date"]');
+                return false;
+            }
+
+            const selectedEndDate = new Date(endDate);
+            if (selectedEndDate <= selectedStartDate) {
+                alert('@_localizer["End date must be after start date"]');
+                return false;
+            }
+
+            return true;
+        }
+
+        // Reset submit button
+        function resetSubmitButton() {
+            const submitBtn = document.getElementById('submitBtn');
+            if (submitBtn) {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = '@_localizer["Save Changes"]';
+            }
+        }
+
+        // Alert system
+        function showAlert(message, type) {
+            const alertClass = type === 'success' ? 'alert-success' : 'alert-danger';
+            const alertDiv = document.createElement('div');
+            alertDiv.className = `alert ${alertClass} alert-dismissible fade show`;
+            alertDiv.innerHTML = `
+                ${message}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            `;
+
+            const boxBody = document.querySelector('.box-body');
+            if (boxBody) {
+                // Remove existing alerts
+                const existingAlerts = boxBody.querySelectorAll('.alert');
+                existingAlerts.forEach(alert => {
+                    if (alert.parentElement && alert !== alertDiv) {
+                        alert.remove();
+                    }
+                });
+
+                boxBody.insertBefore(alertDiv, document.querySelector('form'));
+            }
+
+            // Reset submit button on error
+            if (type === 'error') {
+                resetSubmitButton();
+            }
+
+            // Auto remove after 5 seconds
+            setTimeout(() => {
+                if (alertDiv.parentElement) {
+                    alertDiv.remove();
+                }
+            }, 5000);
+        }
+                   function setupAttachmentManagement() {
+            const removeAttachmentCheckbox = document.getElementById('removeAttachment');
+            const currentAttachment = document.getElementById('currentAttachment');
+            const uploadAttachmentSection = document.getElementById('uploadAttachmentSection');
+
+            if (removeAttachmentCheckbox && currentAttachment && uploadAttachmentSection) {
+                removeAttachmentCheckbox.addEventListener('change', function () {
+                    if (this.checked) {
+                        // إخفاء المرفق الحالي وإظهار حقل الرفع
+                        currentAttachment.style.display = 'none';
+                        uploadAttachmentSection.style.display = 'block';
+
+                        // إضافة hidden field للإشارة للحذف عند إرسال الفورم
+                        addRemoveAttachmentHiddenField();
+                    } else {
+                        // إعادة المرفق الحالي وإخفاء حقل الرفع
+                        currentAttachment.style.display = 'flex'; // أو 'block' حسب الـ HTML
+                        uploadAttachmentSection.style.display = 'none';
+
+                        // إزالة hidden field
+                        const hiddenField = document.getElementById('removeAttachmentHidden');
+                        if (hiddenField) hiddenField.remove();
+                    }
+                });
+            }
+        }
+
+
+        // تعديل دالة removeAttachment لتفعيل checkbox أيضاً
+        function removeAttachment() {
+            const currentAttachment = document.getElementById('currentAttachment');
+            const uploadAttachmentSection = document.getElementById('uploadAttachmentSection');
+            const removeAttachmentCheckbox = document.getElementById('removeAttachment');
+
+            if (currentAttachment && uploadAttachmentSection) {
+                currentAttachment.style.display = 'none';
+                uploadAttachmentSection.style.display = 'block';
+                addRemoveAttachmentHiddenField();
+
+                // تأكد من إلغاء تحديد الـ checkbox بعد الحذف لتجنب مشاكل لاحقاً
+                if (removeAttachmentCheckbox) {
+                    removeAttachmentCheckbox.checked = false;
+                }
+
+                closeAttachmentDeleteModal();
+            }
+        }
+
+              function addRemoveAttachmentHiddenField() {
+            // إزالة أي hidden field سابق
+            const existingField = document.getElementById('removeAttachmentHidden');
+            if (existingField) existingField.remove();
+
+            const hiddenField = document.createElement('input');
+            hiddenField.type = 'hidden';
+            hiddenField.name = 'removeAttachment';
+            hiddenField.value = 'true';
+            hiddenField.id = 'removeAttachmentHidden';
+
+            const form = document.getElementById('editForm');
+            if (form) {
+                form.appendChild(hiddenField);
+            }
+        }
+
+
+        function handleAttachmentFileSelection(inputElement) {
+            const file = inputElement.files[0];
+            if (!file) return;
+
+            // File type validation
+            const allowedExtensions = ['.pdf'];
+            const fileExtension = file.name.toLowerCase().substring(file.name.lastIndexOf('.'));
+
+            if (!allowedExtensions.includes(fileExtension)) {
+                alert('@_localizer["Filetypenotallowed.OnlyPDFfilesareallowed."]');
+                inputElement.value = '';
+                return;
+            }
+
+            // File size validation (10MB)
+            const maxSize = 10 * 1024 * 1024;
+            if (file.size > maxSize) {
+                alert('@_localizer["File size must be less than 10MB"]');
+                inputElement.value = '';
+                return;
+            }
+
+            showAttachmentPreview(file);
+        }
+
+        function showAttachmentPreview(file) {
+            const existingPreview = document.getElementById('attachmentPreview');
+            if (existingPreview) {
+                existingPreview.remove();
+            }
+
+            const previewDiv = document.createElement('div');
+            previewDiv.id = 'attachmentPreview';
+            previewDiv.className = 'alert alert-success mt-2';
+            previewDiv.innerHTML = `
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <i class="fa-solid fa-file-pdf me-2"></i>
+                        <strong>@_localizer["File selected"]:</strong> ${file.name}
+                        <br>
+                        <small>@_localizer["Size"]: ${(file.size / (1024 * 1024)).toFixed(2)} MB</small>
+                    </div>
+                    <button type="button" class="btn-close" onclick="removeAttachmentPreview()"></button>
+                </div>
+            `;
+
+            const uploadSection = document.getElementById('uploadAttachmentSection');
+            if (uploadSection) {
+                uploadSection.appendChild(previewDiv);
+            }
+        }
+
+        // Global function for attachment preview removal
+        function removeAttachmentPreview() {
+            const preview = document.getElementById('attachmentPreview');
+            const fileInput = document.getElementById('attachmentFile');
+
+            if (preview) {
+                preview.remove();
+            }
+
+            if (fileInput) {
+                fileInput.value = '';
+            }
+        }
+
+        // Make function globally available
+        window.removeAttachmentPreview = removeAttachmentPreview;
+    </script>
+}

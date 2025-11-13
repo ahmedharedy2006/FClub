@@ -1,0 +1,308 @@
+﻿@using FClub.Domain.DTOS.Event
+@using FClub.Domain.Enums
+@using FClub.Application.Common;
+@inject IAppLocalizer _localizer
+@model CreateEventDto
+
+@{
+    ViewData["Title"] = _localizer["AddNewEvent"];
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+<section class="content">
+    <div class="row">
+        <div class="col-12">
+            <div class="box-head">
+                <div class="box-body-head">
+                    <ul class="bubbles">
+                        @for (int i = 0; i < 20; i++)
+                        {
+                            <li class="bubble"></li>
+                        }
+                    </ul>
+                    <div class="clearfix">
+                        <div class="row">
+                            <div class="col-sm-6 col-12 d-flex align-items-center">
+                                <h4 class="text-capitalize">
+                                    <b><span class="quick-link">@_localizer["Events"]</span></b> - @_localizer["AddNew"]
+                                </h4>
+                            </div>
+                            <div class="col-sm-6 col-12 d-flex justify-content-end">
+                                <a asp-action="Index" class="btn btn-rss float-end">@_localizer["ViewAll"]</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-xl-12 col-12">
+            <div class="box">
+                <div class="row box-body">
+                    <div class="col-12">
+                        <form asp-action="Create" method="POST" enctype="multipart/form-data">
+                            @Html.AntiForgeryToken()
+
+                            <!-- المعلومات الأساسية -->
+                            <div class="row mb-4">
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="EventType" class="form-label">@_localizer["EventType"]</label>
+                                        <select id="EventType" name="EventType" class="form-select" required>
+                                            <option value="">@_localizer["SelectEventType"]</option>
+                                            @foreach (var eventType in Enum.GetValues(typeof(EventType)))
+                                            {
+                                                <option value="@((int)eventType)">
+                                                    @(((EventType)eventType).GetLocalizedName(_localizer))
+                                                </option>
+                                            }
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="StartDate" class="form-label">@_localizer["StartDate"]</label>
+                                        <input type="date" id="StartDate" name="StartDate" class="form-control" required>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="EndDate" class="form-label">@_localizer["EndDate"]</label>
+                                        <input type="date" id="EndDate" name="EndDate" class="form-control" required>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                           
+                            <!-- الترجمات -->
+                            <ul class="nav nav-tabs mb-3" id="languageTabs" role="tablist">
+                                <li class="nav-item" role="presentation">
+                                    <a class="nav-link active rounded-top" id="ar-tab" data-bs-toggle="tab" href="#ar-tabs" role="tab" aria-controls="ar-tabs" aria-selected="true">@_localizer["ArabicLanguage"]</a>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <a class="nav-link rounded-top" id="en-tab" data-bs-toggle="tab" href="#en-tabs" role="tab" aria-controls="en-tabs" aria-selected="false">@_localizer["EnglishLanguage"]</a>
+                                </li>
+                            </ul>
+
+                            <div class="tab-content" id="languageTabsContent">
+                                <!-- Arabic Tab -->
+                                <div class="tab-pane fade show active" id="ar-tabs" role="tabpanel" aria-labelledby="ar-tab">
+                                    <div class="mb-3">
+                                        <label for="arTitle" class="form-label">@_localizer["Title"]</label>
+                                        <input type="text" id="arTitle" name="Translations[0].Title" class="form-control" style="direction: rtl" required>
+                                        <input type="hidden" name="Translations[0].LanguageCode" value="ar">
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="arDescription" class="form-label">@_localizer["Description"]</label>
+                                        <textarea id="arDescription" name="Translations[0].Description" class="form-control" rows="5" style="direction: rtl"></textarea>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="arLocation" class="form-label">@_localizer["Location"]</label>
+                                        <input type="text" id="arLocation" name="Translations[0].Location" class="form-control" style="direction: rtl" required>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="arAgeGroup" class="form-label">@_localizer["AgeGroup"]</label>
+                                        <input type="text" id="arAgeGroup" name="Translations[0].AgeGroup" class="form-control" style="direction: rtl" required>
+                                        <small class="form-text text-muted">@_localizer["AgeGroupExample"]</small>
+                                    </div>
+                                </div>
+
+                                <!-- English Tab -->
+                                <div class="tab-pane fade" id="en-tabs" role="tabpanel" aria-labelledby="en-tab">
+                                    <div class="mb-3">
+                                        <label for="enTitle" class="form-label">@_localizer["Title"]</label>
+                                        <input type="text" id="enTitle" name="Translations[1].Title" class="form-control" required>
+                                        <input type="hidden" name="Translations[1].LanguageCode" value="en">
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="enDescription" class="form-label">@_localizer["Description"]</label>
+                                        <textarea id="enDescription" name="Translations[1].Description" class="form-control" rows="5"></textarea>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="enLocation" class="form-label">@_localizer["Location"]</label>
+                                        <input type="text" id="enLocation" name="Translations[1].Location" class="form-control" required>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="enAgeGroup" class="form-label">@_localizer["AgeGroup"]</label>
+                                        <input type="text" id="enAgeGroup" name="Translations[1].AgeGroup" class="form-control" required>
+                                        <small class="form-text text-muted">@_localizer["AgeGroupExample"]</small>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Attachment Upload -->
+                            <div class="row mt-3">
+                                <div class="col-12">
+                                    <div class="card">
+                                        <div class="card-header">
+                                            <h5 class="card-title mb-0">
+                                                <i class="fa-solid fa-file-pdf me-2"></i>
+                                                @_localizer["AttachmentFile"]
+                                            </h5>
+                                        </div>
+                                        <div class="card-body">
+                                            <div class="mb-3">
+                                                <label for="attachmentFile" class="form-label">@_localizer["UploadAttachment"]</label>
+                                                <input type="file" id="attachmentFile" name="attachmentFile" class="form-control" accept=".pdf">
+                                                <small class="form-text text-muted">@_localizer["AttachmentHint"]</small>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-12 d-flex justify-content-end mt-4">
+                                <button type="submit" class="btn btn-rss me-2">@_localizer["Save"]</button>
+                                <a asp-action="Index" class="btn btn-secondary">@_localizer["Cancel"]</a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script>
+        // Form validation
+        document.querySelector('form').addEventListener('submit', function(e) {
+            const arTitle = document.getElementById('arTitle').value.trim();
+            const enTitle = document.getElementById('enTitle').value.trim();
+            const arLocation = document.getElementById('arLocation').value.trim();
+            const enLocation = document.getElementById('enLocation').value.trim();
+            const arAgeGroup = document.getElementById('arAgeGroup').value.trim();
+            const enAgeGroup = document.getElementById('enAgeGroup').value.trim();
+            const startDate = document.getElementById('StartDate').value;
+            const endDate = document.getElementById('EndDate').value;
+            const eventType = document.getElementById('EventType').value;
+
+            // التحقق من الحقول المطلوبة
+            if (!arTitle || !enTitle) {
+                e.preventDefault();
+                alert('@_localizer["EnterTitlesInBothLanguages"]');
+                return false;
+            }
+
+            if (!arLocation || !enLocation) {
+                e.preventDefault();
+                alert('@_localizer["EnterLocationInBothLanguages"]');
+                return false;
+            }
+
+            if (!arAgeGroup || !enAgeGroup) {
+                e.preventDefault();
+                alert('@_localizer["EnterAgeGroupInBothLanguages"]');
+                return false;
+            }
+
+            if (!startDate) {
+                e.preventDefault();
+                alert('@_localizer["SelectStartDate"]');
+                return false;
+            }
+
+            if (!endDate) {
+                e.preventDefault();
+                alert('@_localizer["SelectEndDate"]');
+                return false;
+            }
+
+            if (!eventType) {
+                e.preventDefault();
+                alert('@_localizer["SelectEventType"]');
+                return false;
+            }
+
+            // التحقق من أن تاريخ البداية ليس في الماضي
+            const selectedStartDate = new Date(startDate);
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+
+            if (selectedStartDate < today) {
+                e.preventDefault();
+                alert('@_localizer["CannotSelectPastStartDate"]');
+                return false;
+            }
+
+            // التحقق من أن تاريخ النهاية بعد تاريخ البداية
+            const selectedEndDate = new Date(endDate);
+            if (selectedEndDate <= selectedStartDate) {
+                e.preventDefault();
+                alert('@_localizer["EndDateMustBeAfterStartDate"]');
+                return false;
+            }
+        });
+
+        // Initialize tabs
+        var triggerTabList = [].slice.call(document.querySelectorAll('#languageTabs a'))
+        triggerTabList.forEach(function (triggerEl) {
+            var tabTrigger = new bootstrap.Tab(triggerEl)
+            triggerEl.addEventListener('click', function (event) {
+                event.preventDefault()
+                tabTrigger.show()
+            })
+        });
+
+        // Set minimum date to today
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('StartDate').min = today;
+        document.getElementById('EndDate').min = today;
+
+        // Attachment file preview
+        document.getElementById('attachmentFile').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                // التحقق من نوع الملف
+                const allowedExtensions = ['.pdf'];
+                const fileExtension = file.name.toLowerCase().substring(file.name.lastIndexOf('.'));
+
+                if (!allowedExtensions.includes(fileExtension)) {
+                    alert('@_localizer["InvalidFileTypePDFOnly"]');
+                    this.value = '';
+                    return;
+                }
+
+                // التحقق من حجم الملف (10MB)
+                const maxSize = 10 * 1024 * 1024; // 10MB
+                if (file.size > maxSize) {
+                    alert('@_localizer["FileSizeExceeded"]');
+                    this.value = '';
+                    return;
+                }
+
+                // إظهار معاينة للملف
+                const previewDiv = document.createElement('div');
+                previewDiv.className = 'alert alert-success mt-2';
+                previewDiv.innerHTML = `
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <i class="fa-solid fa-file-pdf me-2"></i>
+                            <strong>@_localizer["FileSelected"]:</strong> ${file.name}
+                            <br>
+                            <small>@_localizer["Size"]: ${(file.size / (1024 * 1024)).toFixed(2)} MB</small>
+                        </div>
+                        <button type="button" class="btn-close" onclick="this.parentElement.parentElement.remove()"></button>
+                    </div>
+                `;
+
+                // إزالة المعاينة السابقة إذا وجدت
+                const existingPreview = this.parentNode.querySelector('.alert');
+                if (existingPreview) {
+                    existingPreview.remove();
+                }
+
+                this.parentNode.appendChild(previewDiv);
+            }
+        });
+    </script>
+}

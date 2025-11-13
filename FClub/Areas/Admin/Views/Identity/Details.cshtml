@@ -1,0 +1,312 @@
+﻿@using FClub.Application.Common
+@using FClub.Domain.DTOS.User
+@inject IAppLocalizer _localizer
+@model UserResponse
+
+@{
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+<div class="row">
+    <div class="col-xl-12 col-12">
+        <div class="box">
+            <div class="box-header">
+                <h4 class="box-title text-capitalize">@_localizer["UserPreview"]</h4>
+            </div>
+            <div class="row box-body">
+                <div class="col-12">
+                    <!-- Tabs -->
+                    <ul class="nav nav-tabs mb-3" id="userTabs">
+                        <li class="nav-item">
+                            <a class="nav-link active" data-bs-toggle="tab" href="#basic-info">@_localizer["BasicInformation"]</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" data-bs-toggle="tab" href="#personal-info">@_localizer["PersonalInformation"]</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" data-bs-toggle="tab" href="#security">@_localizer["SecurityActivity"]</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" data-bs-toggle="tab" href="#roles">@_localizer["RolesPermissions"]</a>
+                        </li>
+                    </ul>
+
+                    <!-- Tab Content -->
+                    <div class="tab-content">
+                        <!-- Basic Information Tab -->
+                        <div class="tab-pane fade show active" id="basic-info">
+                            <div class="card">
+                                <div class="card-body">
+                                    <div class="row mb-4">
+                                        <div class="col-md-3 text-center">
+                                            @if (!string.IsNullOrEmpty(Model.ProfilePictureUrl))
+                                            {
+                                                <img src="@Model.ProfilePictureUrl" class="img-thumbnail rounded-circle" style="width: 150px; height: 150px; object-fit: cover;" alt="@_localizer["ProfilePicture"]" />
+                                            }
+                                            else
+                                            {
+                                                <div class="bg-light rounded-circle d-flex align-items-center justify-content-center" style="width: 150px; height: 150px; margin: 0 auto;">
+                                                    <i class="fas fa-user fa-3x text-secondary"></i>
+                                                </div>
+                                            }
+                                            <div class="mt-3">
+                                                <span class="badge bg-@(Model.IsActive ? "success" : "danger") fs-6">
+                                                    @(Model.IsActive? _localizer["Active"] : _localizer["Inactive"])
+                                                </span>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-9">
+                                            <h3 class="text-primary">@Model.FullName</h3>
+                                            <p class="text-muted fs-5">@Model.UserName</p>
+
+                                            <div class="row mt-4">
+                                                <div class="col-md-6">
+                                                    <div class="info-item">
+                                                        <strong><i class="fas fa-envelope me-2"></i>@_localizer["Email"]:</strong>
+                                                        <span>@Model.Email</span>
+                                                    </div>
+                                                    <div class="info-item mt-3">
+                                                        <strong><i class="fas fa-phone me-2"></i>@_localizer["PhoneNumber"]:</strong>
+                                                        <span>@(string.IsNullOrEmpty(Model.PhoneNumber) ? _localizer["NotSpecified"] : Model.PhoneNumber)</span>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <div class="info-item">
+                                                        <strong><i class="fas fa-calendar me-2"></i>@_localizer["CreationDate"]:</strong>
+                                                        <span>@Model.CreatedAt.ToString("yyyy/MM/dd HH:mm")</span>
+                                                    </div>
+                                                    <div class="info-item mt-3">
+                                                        <strong><i class="fas fa-sign-in-alt me-2"></i>@_localizer["LastLogin"]:</strong>
+                                                        <span>@(Model.LastLoginDate?.ToString("yyyy/MM/dd HH:mm") ?? _localizer["NeverLoggedIn"])</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Personal Information Tab -->
+                        <div class="tab-pane fade" id="personal-info">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5 class="card-title">@_localizer["PersonalInformation"]</h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="info-item mb-3">
+                                                <strong>@_localizer["FullName"]:</strong>
+                                                <span>@Model.FullName</span>
+                                            </div>
+                                            <div class="info-item mb-3">
+                                                <strong>@_localizer["FirstName"]:</strong>
+                                                <span>@(string.IsNullOrEmpty(Model.FirstName) ? _localizer["NotSpecified"] : Model.FirstName)</span>
+                                            </div>
+                                            <div class="info-item mb-3">
+                                                <strong>@_localizer["LastName"]:</strong>
+                                                <span>@(string.IsNullOrEmpty(Model.LastName) ? _localizer["NotSpecified"] : Model.LastName)</span>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="info-item mb-3">
+                                                <strong>@_localizer["BirthDate"]:</strong>
+                                                <span>@(Model.DateOfBirth?.ToString("yyyy/MM/dd") ?? _localizer["NotSpecified"])</span>
+                                            </div>
+                                            <div class="info-item mb-3">
+                                                <strong>@_localizer["Age"]:</strong>
+                                                <span>
+                                                    @if (Model.DateOfBirth.HasValue)
+                                                    {
+                                                        <text>@Model.Age @_localizer["Years"]</text>
+                                                    }
+                                                    else
+                                                    {
+                                                        <text>@_localizer["NotSpecified"]</text>
+                                                    }
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Security Tab -->
+                        <div class="tab-pane fade" id="security">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5 class="card-title">@_localizer["SecurityActivity"]</h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="info-item mb-3">
+                                                <strong>@_localizer["EmailConfirmed"]:</strong>
+                                                <span class="badge bg-@(Model.EmailConfirmed ? "success" : "warning")">
+                                                    @(Model.EmailConfirmed? _localizer["Confirmed"] : _localizer["NotConfirmed"])
+                                                </span>
+                                            </div>
+                                            <div class="info-item mb-3">
+                                                <strong>@_localizer["PhoneConfirmed"]:</strong>
+                                                <span class="badge bg-@(Model.PhoneNumberConfirmed ? "success" : "warning")">
+                                                    @(Model.PhoneNumberConfirmed? _localizer["Confirmed"] : _localizer["NotConfirmed"])
+                                                </span>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="info-item mb-3">
+                                                <strong>@_localizer["CreationDate"]:</strong>
+                                                <span>@Model.CreatedAt.ToString("yyyy/MM/dd HH:mm")</span>
+                                            </div>
+                                            <div class="info-item mb-3">
+                                                <strong>@_localizer["LastModified"]:</strong>
+                                                <span>@(Model.UpdatedAt?.ToString("yyyy/MM/dd HH:mm") ?? _localizer["NotModified"])</span>
+                                            </div>
+                                            <div class="info-item mb-3">
+                                                <strong>@_localizer["LastLogin"]:</strong>
+                                                <span>@(Model.LastLoginDate?.ToString("yyyy/MM/dd HH:mm") ?? _localizer["NeverLoggedIn"])</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Roles Tab -->
+                        <div class="tab-pane fade" id="roles">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5 class="card-title">@_localizer["RolesPermissions"]</h5>
+                                </div>
+                                <div class="card-body">
+                                    @if (Model.Roles != null && Model.Roles.Any())
+                                    {
+                                        <div class="row">
+                                            @foreach (var role in Model.Roles)
+                                            {
+                                                <div class="col-md-4 mb-3">
+                                                    <div class="card role-card">
+                                                        <div class="card-body text-center">
+                                                            <i class="fas fa-user-shield fa-2x text-primary mb-2"></i>
+                                                            <h6 class="card-title">@role</h6>
+                                                            <span class="badge bg-success">@_localizer["Active"]</span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            }
+                                        </div>
+                                    }
+                                    else
+                                    {
+                                        <div class="text-center py-4">
+                                            <i class="fas fa-user-slash fa-3x text-muted mb-3"></i>
+                                            <p class="text-muted">@_localizer["NoRoles"]</p>
+                                        </div>
+                                    }
+
+                                    <div class="mt-4">
+                                        <h6>@_localizer["RolesSummary"]:</h6>
+                                        <div class="alert alert-info">
+                                            <i class="fas fa-info-circle me-2"></i>
+                                            @string.Format(_localizer["UserHasRoles"], Model.Roles?.Count ?? 0)
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="mt-4 d-flex justify-content-between">
+                        <div>
+                            <a href="@Url.Action("Index")" class="btn btn-secondary">
+                                <i class="fas fa-arrow-right"></i> @_localizer["BackToList"]
+                            </a>
+                        </div>
+                        <div>
+                            <a href="@Url.Action("Edit", new { id = Model.Id })" class="btn btn-primary">
+                                <i class="fas fa-edit"></i> @_localizer["EditData"]
+                            </a>
+
+                            <a href="@Url.Action("Delete", new { id = Model.Id })" class="btn btn-danger" onclick="return confirm('@_localizer["DeleteConfirmation"]')">
+                                <i class="fas fa-trash"></i> @_localizer["Delete"]
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@* <style>
+    .info-item {
+        padding: 10px 0;
+        border-bottom: 1px solid #f0f0f0;
+    }
+
+        .info-item strong {
+            color: #495057;
+            min-width: 150px;
+            display: inline-block;
+        }
+
+        .info-item span {
+            color: #6c757d;
+        }
+
+    .role-card {
+        border: 1px solid #e3e6f0;
+        transition: all 0.3s ease;
+    }
+
+        .role-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+    .nav-tabs .nav-link {
+        color: #6c757d;
+        font-weight: 500;
+        border: none;
+        padding: 12px 20px;
+    }
+
+        .nav-tabs .nav-link.active {
+            color: #007bff;
+            font-weight: 600;
+            border-bottom: 3px solid #007bff;
+            background: transparent;
+        }
+
+        .nav-tabs .nav-link:hover {
+            border: none;
+            border-bottom: 3px solid #dee2e6;
+        }
+
+    .card {
+        border: 1px solid #e3e6f0;
+        box-shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.15);
+    }
+
+    .card-header {
+        background-color: #f8f9fc;
+        border-bottom: 1px solid #e3e6f0;
+    }
+</style> *@
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // تفعيل Tabs
+        const triggerTabList = [].slice.call(document.querySelectorAll('#userTabs a'));
+        triggerTabList.forEach(function (triggerEl) {
+            const tabTrigger = new bootstrap.Tab(triggerEl);
+            triggerEl.addEventListener('click', function (event) {
+                event.preventDefault();
+                tabTrigger.show();
+            });
+        });
+    });
+</script>

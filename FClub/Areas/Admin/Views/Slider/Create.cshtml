@@ -1,0 +1,562 @@
+﻿@using FClub.Domain.DTOS.Slider
+@model CreateSliderImageDto
+
+@{
+    ViewData["Title"] = "إضافة صورة للسلايدر";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .translation-section {
+        border: 1px solid #e9ecef;
+        border-radius: 5px;
+        padding: 15px;
+        margin-bottom: 20px;
+        background: #f8f9fa;
+    }
+
+    .media-item {
+        border: 1px solid #dee2e6;
+        border-radius: 5px;
+        padding: 15px;
+        margin-bottom: 15px;
+        background: white;
+    }
+
+    .remove-media {
+        color: #dc3545;
+        cursor: pointer;
+    }
+
+    .image-preview {
+        max-height: 200px;
+        border-radius: 5px;
+        margin-top: 10px;
+    }
+
+    .upload-section {
+        border: 2px dashed #dee2e6;
+        border-radius: 5px;
+        padding: 20px;
+        text-align: center;
+        background: #f8f9fa;
+        cursor: pointer;
+        transition: all 0.3s;
+    }
+
+        .upload-section:hover {
+            border-color: #007bff;
+            background: #e9ecef;
+        }
+
+        .upload-section.dragover {
+            border-color: #28a745;
+            background: #d4edda;
+        }
+
+    .upload-section-sm {
+        border: 2px dashed #dee2e6;
+        border-radius: 5px;
+        padding: 10px;
+        text-align: center;
+        background: #f8f9fa;
+        cursor: pointer;
+        transition: all 0.3s;
+        margin-bottom: 10px;
+    }
+
+        .upload-section-sm:hover {
+            border-color: #007bff;
+            background: #e9ecef;
+        }
+
+        .upload-section-sm.dragover {
+            border-color: #28a745;
+            background: #d4edda;
+        }
+
+    .media-preview-container img {
+        max-height: 100px;
+        border-radius: 5px;
+        margin-top: 10px;
+    }
+</style>
+
+<section class="content">
+    <div class="row">
+        <div class="col-12">
+            <div class="box">
+                <div class="box-header with-border">
+                    <h4 class="box-title">إضافة صورة جديدة للسلايدر</h4>
+                </div>
+                <div class="box-body">
+                    <form asp-action="Create" method="post" enctype="multipart/form-data" id="sliderForm">
+                        @Html.AntiForgeryToken()
+
+                        <!-- تم إزالة قسم صورة الغلاف كما طلبت -->
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label asp-for="AlbumDate" class="control-label">تاريخ الألبوم</label>
+                                    <input asp-for="AlbumDate" type="date" class="form-control" />
+                                    <span asp-validation-for="AlbumDate" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label asp-for="DisplayOrder" class="control-label">ترتيب العرض</label>
+                                    <input asp-for="DisplayOrder" type="number" class="form-control" />
+                                    <span asp-validation-for="DisplayOrder" class="text-danger"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- الترجمات -->
+                        <div class="translation-section">
+                            <h5>الترجمات</h5>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label>العنوان (الإنجليزية)</label>
+                                        <input name="Translations[0].Title" class="form-control" />
+                                        <input type="hidden" name="Translations[0].LanguageCode" value="en" />
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label>الوصف (الإنجليزية)</label>
+                                        <textarea name="Translations[0].Description" class="form-control" rows="3"></textarea>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row mt-3">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label>العنوان (العربية)</label>
+                                        <input name="Translations[1].Title" class="form-control" />
+                                        <input type="hidden" name="Translations[1].LanguageCode" value="ar" />
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label>الوصف (العربية)</label>
+                                        <textarea name="Translations[1].Description" class="form-control" rows="3"></textarea>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- عناصر الوسائط - صور فقط -->
+                        <div class="media-section">
+                            <h5>صور السلايدر</h5>
+                            <div id="mediaItems">
+                                <div class="media-item">
+                                    <div class="row">
+                                        <div class="col-md-4">
+                                            <div class="form-group">
+                                                <label>رفع الصورة</label>
+                                                <!-- طريقة مبسطة مشابهة للمثال -->
+                                                <div class="mb-3">
+                                                    <div id="preview-container-0" class="mb-2">
+                                                        <!-- سيظهر معاينة الصورة هنا -->
+                                                    </div>
+                                                    <input type="file" name="imageFile0" class="form-control media-file-simple" accept="image/*">
+                                                    <input type="hidden" name="MediaItems[0].Url" class="media-url" />
+                                                    <input type="hidden" name="MediaItems[0].ThumbnailUrl" class="media-thumbnail" />
+                                                    <small class="text-muted">الحجم الأقصى 10 ميجابايت</small>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <div class="form-group">
+                                                <label>التعليق (الإنجليزية)</label>
+                                                <input name="MediaItems[0].Caption" class="form-control" placeholder="Caption in English" />
+                                            </div>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <div class="form-group">
+                                                <label>التعليق (العربية)</label>
+                                                <input name="MediaItems[0].CaptionAr" class="form-control" placeholder="التعليق بالعربية" />
+                                            </div>
+                                        </div>
+                                        <div class="col-md-1">
+                                            <div class="form-group">
+                                                <label>الترتيب</label>
+                                                <input name="MediaItems[0].DisplayOrder" type="number" class="form-control" value="1" />
+                                            </div>
+                                        </div>
+                                        <div class="col-md-1">
+                                            <div class="form-group">
+                                                <label>&nbsp;</label>
+                                                <button type="button" class="btn btn-danger remove-media form-control">
+                                                    <i class="fas fa-times"></i>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <input type="hidden" name="MediaItems[0].Type" value="Image" />
+                                    <input type="hidden" name="MediaItems[0].FileSize" value="0" />
+                                    <input type="hidden" name="MediaItems[0].Dimensions" value="" />
+                                    <input type="hidden" name="MediaItems[0].Duration" value="0" />
+                                </div>
+                            </div>
+                            <button type="button" id="addMedia" class="btn btn-secondary">
+                                <i class="fas fa-plus"></i> إضافة صورة أخرى
+                            </button>
+                        </div>
+                        <div class="form-group mt-4">
+                            <button type="submit" class="btn btn-primary" id="submitBtn">حفظ</button>
+                            <a href="@Url.Action("Index")" class="btn btn-secondary">إلغاء</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+@* 
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            let mediaIndex = 1;
+
+            // إضافة وسائط جديدة
+            $('#addMedia').click(function () {
+                const mediaHtml = `
+                    <div class="media-item">
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label>رفع الصورة</label>
+                                    <div class="mb-3">
+                                        <div id="preview-container-${mediaIndex}" class="mb-2"></div>
+                                        <input type="file" name="MediaFiles" class="form-control media-file" accept="image/*">
+                                        <small class="text-muted">الحجم الأقصى 10 ميجابايت</small>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <label>التعليق (الإنجليزية)</label>
+                                    <input name="MediaItems[${mediaIndex}].Caption" class="form-control" placeholder="Caption in English" />
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <label>التعليق (العربية)</label>
+                                    <input name="MediaItems[${mediaIndex}].CaptionAr" class="form-control" placeholder="التعليق بالعربية" />
+                                </div>
+                            </div>
+                            <div class="col-md-1">
+                                <div class="form-group">
+                                    <label>الترتيب</label>
+                                    <input name="MediaItems[${mediaIndex}].DisplayOrder" type="number" class="form-control" value="${mediaIndex + 1}" />
+                                </div>
+                            </div>
+                            <div class="col-md-1">
+                                <div class="form-group">
+                                    <label>&nbsp;</label>
+                                    <button type="button" class="btn btn-danger remove-media form-control">
+                                        <i class="fas fa-times"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <input type="hidden" name="MediaItems[${mediaIndex}].Type" value="Image" />
+                    </div>
+                `;
+                $('#mediaItems').append(mediaHtml);
+                mediaIndex++;
+            });
+
+            // معاينة محلية للصورة
+            $(document).on('change', '.media-file', function (e) {
+                const file = e.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = function (e) {
+                        const previewContainer = $(this).closest('.media-item').find('[id^="preview-container-"]');
+                        previewContainer.html(`<img src="${e.target.result}" class="img-thumbnail" style="max-height: 100px; margin-top: 10px;">`);
+                    }.bind(this);
+                    reader.readAsDataURL(file);
+                }
+            });
+
+            // إزالة وسائط
+            $(document).on('click', '.remove-media', function () {
+                if ($('.media-item').length > 1) {
+                    $(this).closest('.media-item').remove();
+                    reindexMediaItems();
+                } else {
+                    toastr.warning('يجب أن يكون هناك صورة واحدة على الأقل.');
+                }
+            });
+
+            // إعادة ترقيم عناصر الوسائط
+            function reindexMediaItems() {
+                mediaIndex = 0;
+                $('.media-item').each(function () {
+                    const mediaItem = $(this);
+
+                    // تحديث جميع الحقول
+                    mediaItem.find('input, textarea, select').each(function () {
+                        const name = $(this).attr('name');
+                        if (name && name.includes('MediaItems')) {
+                            $(this).attr('name', name.replace(/MediaItems\[\d+\]/, `MediaItems[${mediaIndex}]`));
+                        }
+                    });
+
+                    // تحديث معرّف معاينة الصورة
+                    const previewContainer = mediaItem.find('[id^="preview-container-"]');
+                    previewContainer.attr('id', `preview-container-${mediaIndex}`);
+
+                    mediaIndex++;
+                });
+            }
+
+            // إرسال النموذج باستخدام FormData
+            $('#sliderForm').submit(function (e) {
+                e.preventDefault();
+
+                const formData = new FormData();
+
+                // إضافة بيانات النموذج الأساسية
+                formData.append('AlbumDate', $('#AlbumDate').val());
+                formData.append('DisplayOrder', $('#DisplayOrder').val());
+
+                // إضافة الترجمات
+                formData.append('Translations[0].Title', $('input[name="Translations[0].Title"]').val());
+                formData.append('Translations[0].Description', $('textarea[name="Translations[0].Description"]').val());
+                formData.append('Translations[0].LanguageCode', 'en');
+
+                formData.append('Translations[1].Title', $('input[name="Translations[1].Title"]').val());
+                formData.append('Translations[1].Description', $('textarea[name="Translations[1].Description"]').val());
+                formData.append('Translations[1].LanguageCode', 'ar');
+
+                // إضافة عناصر الوسائط والملفات
+                let mediaCount = 0;
+                $('.media-item').each(function(index) {
+                    const mediaItem = $(this);
+
+                    formData.append(`MediaItems[${index}].Caption`, mediaItem.find('input[name$=".Caption"]').val());
+                    formData.append(`MediaItems[${index}].CaptionAr`, mediaItem.find('input[name$=".CaptionAr"]').val());
+                    formData.append(`MediaItems[${index}].DisplayOrder`, mediaItem.find('input[name$=".DisplayOrder"]').val());
+                    formData.append(`MediaItems[${index}].Type`, 'Image');
+
+                    // إضافة ملف الصورة
+                    const fileInput = mediaItem.find('.media-file')[0];
+                    if (fileInput && fileInput.files.length > 0) {
+                        formData.append(`MediaFiles`, fileInput.files[0]);
+                        mediaCount++;
+                    }
+                });
+
+                if (mediaCount === 0) {
+                    toastr.error('يرجى اختيار صورة واحدة على الأقل.');
+                    return false;
+                }
+
+                // إضافة anti-forgery token
+                formData.append('__RequestVerificationToken', $('input[name="__RequestVerificationToken"]').val());
+
+                $('#submitBtn').prop('disabled', true).html('<i class="fas fa-spinner fa-spin"></i> جاري الحفظ...');
+
+                // إرسال البيانات
+                $.ajax({
+                    url: '@Url.Action("Create", "Slider")',
+                    type: 'POST',
+                    data: formData,
+                    processData: false,
+                    contentType: false,
+                    success: function (response) {
+                        if (response.redirect) {
+                            window.location.href = response.redirect;
+                        } else {
+                            // في حالة وجود أخطاء في النموذج
+                            toastr.error('حدث خطأ أثناء الحفظ');
+                            $('#submitBtn').prop('disabled', false).html('حفظ');
+                        }
+                    },
+                    error: function (xhr, status, error) {
+                        toastr.error('حدث خطأ أثناء الحفظ: ' + error);
+                        $('#submitBtn').prop('disabled', false).html('حفظ');
+                    }
+                });
+            });
+        });
+    </script>
+} *@
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            let mediaIndex = 1;
+
+            // إضافة وسائط جديدة
+            $('#addMedia').click(function () {
+                const mediaHtml = `
+                    <div class="media-item">
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label>رفع الصورة</label>
+                                    <div class="mb-3">
+                                        <div id="preview-container-${mediaIndex}" class="mb-2"></div>
+                                        <input type="file" name="MediaFiles" class="form-control media-file" accept="image/*">
+                                        <small class="text-muted">الحجم الأقصى 10 ميجابايت</small>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <label>التعليق (الإنجليزية)</label>
+                                    <input name="MediaItems[${mediaIndex}].Caption" class="form-control" placeholder="Caption in English" />
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <label>التعليق (العربية)</label>
+                                    <input name="MediaItems[${mediaIndex}].CaptionAr" class="form-control" placeholder="التعليق بالعربية" />
+                                </div>
+                            </div>
+                            <div class="col-md-1">
+                                <div class="form-group">
+                                    <label>الترتيب</label>
+                                    <input name="MediaItems[${mediaIndex}].DisplayOrder" type="number" class="form-control" value="${mediaIndex + 1}" />
+                                </div>
+                            </div>
+                            <div class="col-md-1">
+                                <div class="form-group">
+                                    <label>&nbsp;</label>
+                                    <button type="button" class="btn btn-danger remove-media form-control">
+                                        <i class="fas fa-times"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <input type="hidden" name="MediaItems[${mediaIndex}].Type" value="1" />
+                    </div>
+                `;
+                $('#mediaItems').append(mediaHtml);
+                mediaIndex++;
+            });
+
+            // معاينة محلية للصورة
+            $(document).on('change', '.media-file', function (e) {
+                const file = e.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = function (e) {
+                        const previewContainer = $(this).closest('.media-item').find('[id^="preview-container-"]');
+                        previewContainer.html(`<img src="${e.target.result}" class="img-thumbnail" style="max-height: 100px; margin-top: 10px;">`);
+                    }.bind(this);
+                    reader.readAsDataURL(file);
+                }
+            });
+
+            // إزالة وسائط
+            $(document).on('click', '.remove-media', function () {
+                if ($('.media-item').length > 1) {
+                    $(this).closest('.media-item').remove();
+                    reindexMediaItems();
+                } else {
+                    toastr.warning('يجب أن يكون هناك صورة واحدة على الأقل.');
+                }
+            });
+
+            // إعادة ترقيم عناصر الوسائط
+            function reindexMediaItems() {
+                mediaIndex = 0;
+                $('.media-item').each(function () {
+                    const mediaItem = $(this);
+
+                    // تحديث جميع الحقول
+                    mediaItem.find('input, textarea, select').each(function () {
+                        const name = $(this).attr('name');
+                        if (name && name.includes('MediaItems')) {
+                            $(this).attr('name', name.replace(/MediaItems\[\d+\]/, `MediaItems[${mediaIndex}]`));
+                        }
+                    });
+
+                    // تحديث معرّف معاينة الصورة
+                    const previewContainer = mediaItem.find('[id^="preview-container-"]');
+                    previewContainer.attr('id', `preview-container-${mediaIndex}`);
+
+                    mediaIndex++;
+                });
+            }
+
+            // إرسال النموذج - الطريقة الصحيحة
+            $('#sliderForm').submit(function (e) {
+                e.preventDefault();
+
+                const formData = new FormData();
+
+                // إضافة البيانات الأساسية
+                formData.append('CoverImageUrl', $('#CoverImageUrl').val() || '');
+                formData.append('AlbumDate', $('#AlbumDate').val() || '');
+                formData.append('DisplayOrder', $('#DisplayOrder').val() || '0');
+
+                // إضافة الترجمات
+                formData.append('Translations[0].Title', $('input[name="Translations[0].Title"]').val() || '');
+                formData.append('Translations[0].Description', $('textarea[name="Translations[0].Description"]').val() || '');
+                formData.append('Translations[0].LanguageCode', 'en');
+
+                formData.append('Translations[1].Title', $('input[name="Translations[1].Title"]').val() || '');
+                formData.append('Translations[1].Description', $('textarea[name="Translations[1].Description"]').val() || '');
+                formData.append('Translations[1].LanguageCode', 'ar');
+
+                // إضافة عناصر الوسائط
+                let fileIndex = 0;
+                $('.media-item').each(function(index) {
+                    const mediaItem = $(this);
+
+                    formData.append(`MediaItems[${index}].Caption`, mediaItem.find('input[name$=".Caption"]').val() || '');
+                    formData.append(`MediaItems[${index}].CaptionAr`, mediaItem.find('input[name$=".CaptionAr"]').val() || '');
+                    formData.append(`MediaItems[${index}].DisplayOrder`, mediaItem.find('input[name$=".DisplayOrder"]').val() || '0');
+                    formData.append(`MediaItems[${index}].Type`, '1'); // Image = 1
+
+                    // إضافة ملف الصورة
+                    const fileInput = mediaItem.find('.media-file')[0];
+                    if (fileInput && fileInput.files.length > 0) {
+                        formData.append(`MediaFiles`, fileInput.files[0]);
+                        fileIndex++;
+                    }
+                });
+
+                // إضافة token
+                formData.append('__RequestVerificationToken', $('input[name="__RequestVerificationToken"]').val());
+
+                $('#submitBtn').prop('disabled', true).html('<i class="fas fa-spinner fa-spin"></i> جاري الحفظ...');
+
+                // إرسال البيانات
+                fetch('@Url.Action("Create", "Slider")', {
+                    method: 'POST',
+                    body: formData,
+                    headers: {
+                        'RequestVerificationToken': $('input[name="__RequestVerificationToken"]').val()
+                    }
+                })
+                .then(response => {
+                    if (response.redirected) {
+                        window.location.href = response.url;
+                    } else {
+                        return response.text();
+                    }
+                })
+                .then(html => {
+                    if (html) {
+                        // إذا كان هناك خطأ، أعرض الصفحة مرة أخرى
+                        document.open();
+                        document.write(html);
+                        document.close();
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    toastr.error('حدث خطأ أثناء الحفظ');
+                    $('#submitBtn').prop('disabled', false).html('حفظ');
+                });
+            });
+        });
+    </script>
+}

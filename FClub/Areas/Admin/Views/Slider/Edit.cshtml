@@ -1,0 +1,498 @@
+﻿@* @using FClub.Domain.DTOS.Slider
+@model UpdateSliderImageDto
+
+@{
+    ViewData["Title"] = "تعديل صورة السلايدر";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    /* نفس الـ Styles السابقة */
+    .translation-section {
+        border: 1px solid #e9ecef;
+        border-radius: 5px;
+        padding: 15px;
+        margin-bottom: 20px;
+        background: #f8f9fa;
+    }
+
+    .media-item {
+        border: 1px solid #dee2e6;
+        border-radius: 5px;
+        padding: 15px;
+        margin-bottom: 15px;
+        background: white;
+        position: relative;
+    }
+
+    .remove-media {
+        color: #dc3545;
+        cursor: pointer;
+        position: absolute;
+        top: 10px;
+        left: 10px;
+        background: white;
+        border-radius: 50%;
+        width: 30px;
+        height: 30px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid #dc3545;
+    }
+
+    .image-preview {
+        max-height: 150px;
+        border-radius: 5px;
+        margin-top: 10px;
+        border: 1px solid #dee2e6;
+    }
+
+    .existing-media-item {
+        border: 2px solid #28a745;
+        background: #f8fff8;
+    }
+
+    .new-media-item {
+        border: 2px dashed #007bff;
+        background: #f0f8ff;
+    }
+
+    .status-badge {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        font-size: 12px;
+        padding: 2px 8px;
+        border-radius: 10px;
+    }
+
+    .badge-existing {
+        background: #28a745;
+        color: white;
+    }
+
+    .badge-new {
+        background: #007bff;
+        color: white;
+    }
+</style>
+
+<section class="content">
+    <div class="row">
+        <div class="col-12">
+            <div class="box">
+                <div class="box-header with-border">
+                    <h4 class="box-title">تعديل صورة السلايدر</h4>
+                </div>
+                <div class="box-body">
+                    <form asp-action="Edit" method="post" enctype="multipart/form-data" id="sliderForm">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="Id" value="@ViewBag.Id" />
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label asp-for="AlbumDate" class="control-label">تاريخ الألبوم</label>
+                                    <input asp-for="AlbumDate" type="date" class="form-control" />
+                                    <span asp-validation-for="AlbumDate" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label asp-for="DisplayOrder" class="control-label">ترتيب العرض</label>
+                                    <input asp-for="DisplayOrder" type="number" class="form-control" />
+                                    <span asp-validation-for="DisplayOrder" class="text-danger"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label asp-for="CoverImageUrl" class="control-label">صورة الغلاف (اختياري)</label>
+                                    <input asp-for="CoverImageUrl" class="form-control" placeholder="رابط صورة الغلاف" />
+                                    <span asp-validation-for="CoverImageUrl" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group form-check mt-4">
+                                    <input asp-for="IsActive" class="form-check-input" />
+                                    <label asp-for="IsActive" class="form-check-label">مفعل</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- الترجمات -->
+                        <div class="translation-section">
+                            <h5>الترجمات</h5>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label>العنوان (الإنجليزية)</label>
+                                        @{
+                                            var enTranslation = Model.Translations?.FirstOrDefault(t => t.LanguageCode == "en");
+                                        }
+                                        <input name="Translations[0].Title" class="form-control" value="@enTranslation?.Title" />
+                                        <input type="hidden" name="Translations[0].LanguageCode" value="en" />
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label>الوصف (الإنجليزية)</label>
+                                        <textarea name="Translations[0].Description" class="form-control" rows="3">@enTranslation?.Description</textarea>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row mt-3">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label>العنوان (العربية)</label>
+                                        @{
+                                            var arTranslation = Model.Translations?.FirstOrDefault(t => t.LanguageCode == "ar");
+                                        }
+                                        <input name="Translations[1].Title" class="form-control" value="@arTranslation?.Title" />
+                                        <input type="hidden" name="Translations[1].LanguageCode" value="ar" />
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label>الوصف (العربية)</label>
+                                        <textarea name="Translations[1].Description" class="form-control" rows="3">@arTranslation?.Description</textarea>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- الوسائط الحالية -->
+                        <div class="media-section">
+                            <h5>الصور الحالية</h5>
+                            <div id="existingMediaItems">
+                                @if (Model.MediaItems != null && Model.MediaItems.Any())
+                                {
+                                    for (int i = 0; i < Model.MediaItems.Count; i++)
+                                    {
+                                        var mediaItem = Model.MediaItems[i];
+                                        <div class="media-item existing-media-item" data-media-index="@i">
+                                            <span class="status-badge badge-existing">موجود</span>
+                                            <button type="button" class="remove-existing-media" data-media-index="@i" title="حذف الصورة">
+                                                <i class="fas fa-times"></i>
+                                            </button>
+                                            <div class="row">
+                                                <div class="col-md-4">
+                                                    <div class="form-group">
+                                                        <label>الصورة الحالية</label>
+                                                        <div class="mb-3">
+                                                            @if (!string.IsNullOrEmpty(mediaItem.Url))
+                                                            {
+                                                                <img src="@mediaItem.Url" class="image-preview" alt="Preview" />
+                                                            }
+                                                            else
+                                                            {
+                                                                <div class="text-muted">لا توجد صورة</div>
+                                                            }
+                                                            <input type="hidden" name="MediaItems[@i].Url" value="@mediaItem.Url" />
+                                                            <input type="hidden" name="MediaItems[@i].ThumbnailUrl" value="@mediaItem.ThumbnailUrl" />
+                                                            <input type="hidden" name="MediaItems[@i].Type" value="@((int)mediaItem.Type)" />
+                                                            <input type="hidden" name="MediaItems[@i].FileSize" value="@mediaItem.FileSize" />
+                                                            <input type="hidden" name="MediaItems[@i].Dimensions" value="@mediaItem.Dimensions" />
+                                                            <input type="hidden" name="MediaItems[@i].Duration" value="@mediaItem.Duration" />
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-3">
+                                                    <div class="form-group">
+                                                        <label>التعليق (الإنجليزية)</label>
+                                                        <input name="MediaItems[@i].Caption" class="form-control" value="@mediaItem.Caption" placeholder="Caption in English" />
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-3">
+                                                    <div class="form-group">
+                                                        <label>التعليق</label>
+                                                        <input name="MediaItems[@i].Caption" class="form-control" value="@mediaItem.Caption" placeholder="التعليق" />
+                                                        <small class="text-muted">(نفس الحقل للغتين)</small>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-2">
+                                                    <div class="form-group">
+                                                        <label>الترتيب</label>
+                                                        <input name="MediaItems[@i].DisplayOrder" type="number" class="form-control" value="@mediaItem.DisplayOrder" />
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    }
+                                }
+                                else
+                                {
+                                    <div class="alert alert-info text-center">
+                                        <i class="fas fa-info-circle"></i> لا توجد صور حالية
+                                    </div>
+                                }
+                            </div>
+                        </div>
+
+                        <!-- إضافة صور جديدة -->
+                        <div class="media-section mt-4">
+                            <h5>إضافة صور جديدة</h5>
+                            <div id="newMediaItems">
+                                <!-- سيتم إضافة الصور الجديدة هنا عبر JavaScript -->
+                            </div>
+                            <button type="button" id="addNewMedia" class="btn btn-success">
+                                <i class="fas fa-plus"></i> إضافة صورة جديدة
+                            </button>
+                        </div>
+
+                        <!-- الوسائط المحذوفة -->
+                        <input type="hidden" id="deletedMediaIndexes" name="DeletedMediaIndexes" value="" />
+
+                        <div class="form-group mt-4">
+                            <button type="submit" class="btn btn-primary" id="submitBtn">
+                                <i class="fas fa-save"></i> حفظ التعديلات
+                            </button>
+                            <a href="@Url.Action("Index")" class="btn btn-secondary">
+                                <i class="fas fa-times"></i> إلغاء
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            let newMediaIndex = @(Model.MediaItems?.Count ?? 0);
+            let deletedMediaIndexes = [];
+
+            // إضافة وسائط جديدة
+            $('#addNewMedia').click(function () {
+                const mediaHtml = `
+                    <div class="media-item new-media-item">
+                        <span class="status-badge badge-new">جديد</span>
+                        <button type="button" class="remove-new-media" title="حذف الصورة">
+                            <i class="fas fa-times"></i>
+                        </button>
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label>رفع صورة جديدة</label>
+                                    <div class="mb-3">
+                                        <div id="new-preview-container-${newMediaIndex}" class="mb-2"></div>
+                                        <input type="file" name="NewMediaFiles" class="form-control new-media-file" accept="image/*">
+                                        <input type="hidden" name="MediaItems[${newMediaIndex}].Url" class="new-media-url" />
+                                        <input type="hidden" name="MediaItems[${newMediaIndex}].ThumbnailUrl" class="new-media-thumbnail" />
+                                        <input type="hidden" name="MediaItems[${newMediaIndex}].Type" value="1" />
+                                        <input type="hidden" name="MediaItems[${newMediaIndex}].FileSize" value="0" />
+                                        <input type="hidden" name="MediaItems[${newMediaIndex}].Dimensions" value="" />
+                                        <input type="hidden" name="MediaItems[${newMediaIndex}].Duration" value="0" />
+                                        <small class="text-muted">الحجم الأقصى 10 ميجابايت</small>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label>التعليق (الإنجليزية)</label>
+                                    <input name="MediaItems[${newMediaIndex}].Caption" class="form-control" placeholder="Caption in English" />
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label>الترتيب</label>
+                                    <input name="MediaItems[${newMediaIndex}].DisplayOrder" type="number" class="form-control" value="${newMediaIndex + 1}" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                $('#newMediaItems').append(mediaHtml);
+                newMediaIndex++;
+            });
+
+            // معاينة محلية للصورة الجديدة
+            $(document).on('change', '.new-media-file', function (e) {
+                const file = e.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = function (e) {
+                        const previewContainer = $(this).closest('.media-item').find('[id^="new-preview-container-"]');
+                        previewContainer.html(`<img src="${e.target.result}" class="image-preview" alt="Preview">`);
+
+                        // رفع الصورة إلى السيرفر
+                        uploadNewImage(file, $(this));
+                    }.bind(this);
+                    reader.readAsDataURL(file);
+                }
+            });
+
+            // رفع الصورة الجديدة
+            function uploadNewImage(file, fileInput) {
+                const formData = new FormData();
+                formData.append("file", file);
+
+                const uploadToast = toastr.info('جاري رفع الصورة...', '', { timeOut: 0 });
+
+                $.ajax({
+                    url: '@Url.Action("UploadImage", "Upload", new { area = "Admin" })',
+                    type: 'POST',
+                    data: formData,
+                    processData: false,
+                    contentType: false,
+                    success: function (res) {
+                        toastr.clear(uploadToast);
+                        if (res.success) {
+                            const mediaItem = fileInput.closest('.media-item');
+                            mediaItem.find('.new-media-url').val(res.imageUrl);
+                            mediaItem.find('.new-media-thumbnail').val(res.imageUrl);
+                            toastr.success('تم رفع الصورة بنجاح.');
+                        } else {
+                            toastr.error(res.message || 'فشل في رفع الصورة.');
+                            fileInput.val('');
+                        }
+                    },
+                    error: function (xhr, status, error) {
+                        toastr.clear(uploadToast);
+                        console.error('Upload error:', error);
+                        let errorMessage = 'خطأ في رفع الصورة';
+
+                        if (xhr.status === 404) {
+                            errorMessage = 'مسار رفع الصور غير موجود. تأكد من إعدادات السيرفر.';
+                        } else if (xhr.status === 413) {
+                            errorMessage = 'حجم الملف كبير جداً.';
+                        } else if (xhr.responseJSON && xhr.responseJSON.message) {
+                            errorMessage = xhr.responseJSON.message;
+                        }
+
+                        toastr.error(errorMessage);
+                        fileInput.val('');
+                    }
+                });
+            }
+
+            // حذف وسائط جديدة
+            $(document).on('click', '.remove-new-media', function () {
+                $(this).closest('.media-item').remove();
+            });
+
+            // حذف وسائط موجودة
+            $(document).on('click', '.remove-existing-media', function () {
+                const mediaIndex = $(this).data('media-index');
+                const mediaItem = $(this).closest('.media-item');
+
+                // إضافة الفهرس إلى قائمة المحذوفات
+                if (mediaIndex !== undefined && !deletedMediaIndexes.includes(mediaIndex)) {
+                    deletedMediaIndexes.push(mediaIndex);
+                    $('#deletedMediaIndexes').val(deletedMediaIndexes.join(','));
+                }
+
+                // إخفاء العنصر مع تأثير
+                mediaItem.fadeOut(300, function() {
+                    $(this).remove();
+                });
+
+                toastr.info('تم وضع الصورة في قائمة المحذوفات. سيتم حذفها نهائياً عند الحفظ.');
+            });
+
+            // إرسال النموذج
+            $('#sliderForm').submit(function (e) {
+                e.preventDefault();
+
+                const formData = new FormData();
+
+                // إضافة البيانات الأساسية
+                formData.append('Id', '@ViewBag.Id');
+                formData.append('CoverImageUrl', $('#CoverImageUrl').val() || '');
+                formData.append('AlbumDate', $('#AlbumDate').val() || '');
+                formData.append('DisplayOrder', $('#DisplayOrder').val() || '0');
+                formData.append('IsActive', $('#IsActive').is(':checked'));
+
+                // إضافة الترجمات
+                formData.append('Translations[0].Title', $('input[name="Translations[0].Title"]').val() || '');
+                formData.append('Translations[0].Description', $('textarea[name="Translations[0].Description"]').val() || '');
+                formData.append('Translations[0].LanguageCode', 'en');
+
+                formData.append('Translations[1].Title', $('input[name="Translations[1].Title"]').val() || '');
+                formData.append('Translations[1].Description', $('textarea[name="Translations[1].Description"]').val() || '');
+                formData.append('Translations[1].LanguageCode', 'ar');
+
+                // إضافة الوسائط الحالية (فقط غير المحذوفة)
+                $('.existing-media-item').each(function() {
+                    const mediaItem = $(this);
+                    const index = mediaItem.data('media-index');
+
+                    if (!deletedMediaIndexes.includes(index)) {
+                        formData.append(`MediaItems[${index}].Url`, mediaItem.find('input[name$=".Url"]').val() || '');
+                        formData.append(`MediaItems[${index}].ThumbnailUrl`, mediaItem.find('input[name$=".ThumbnailUrl"]').val() || '');
+                        formData.append(`MediaItems[${index}].Caption`, mediaItem.find('input[name$=".Caption"]').val() || '');
+                        formData.append(`MediaItems[${index}].DisplayOrder`, mediaItem.find('input[name$=".DisplayOrder"]').val() || '0');
+                        formData.append(`MediaItems[${index}].Type`, mediaItem.find('input[name$=".Type"]').val() || '1');
+                        formData.append(`MediaItems[${index}].FileSize`, mediaItem.find('input[name$=".FileSize"]').val() || '0');
+                        formData.append(`MediaItems[${index}].Dimensions`, mediaItem.find('input[name$=".Dimensions"]').val() || '');
+                        formData.append(`MediaItems[${index}].Duration`, mediaItem.find('input[name$=".Duration"]').val() || '0');
+                    }
+                });
+
+                // إضافة الوسائط الجديدة
+                let newMediaStartIndex = @(Model.MediaItems?.Count ?? 0);
+                $('.new-media-item').each(function(index) {
+                    const mediaItem = $(this);
+                    const currentIndex = newMediaStartIndex + index;
+
+                    formData.append(`MediaItems[${currentIndex}].Url`, mediaItem.find('.new-media-url').val() || '');
+                    formData.append(`MediaItems[${currentIndex}].ThumbnailUrl`, mediaItem.find('.new-media-thumbnail').val() || '');
+                    formData.append(`MediaItems[${currentIndex}].Caption`, mediaItem.find('input[name$=".Caption"]').val() || '');
+                    formData.append(`MediaItems[${currentIndex}].DisplayOrder`, mediaItem.find('input[name$=".DisplayOrder"]').val() || '0');
+                    formData.append(`MediaItems[${currentIndex}].Type`, '1');
+                    formData.append(`MediaItems[${currentIndex}].FileSize`, '0');
+                    formData.append(`MediaItems[${currentIndex}].Dimensions`, '');
+                    formData.append(`MediaItems[${currentIndex}].Duration`, '0');
+                });
+
+                // إضافة فهارس الوسائط المحذوفة
+                formData.append('DeletedMediaIndexes', $('#deletedMediaIndexes').val() || '');
+
+                // إضافة token
+                formData.append('__RequestVerificationToken', $('input[name="__RequestVerificationToken"]').val());
+
+                $('#submitBtn').prop('disabled', true).html('<i class="fas fa-spinner fa-spin"></i> جاري الحفظ...');
+
+                // إرسال البيانات
+                fetch('@Url.Action("Edit", "Slider")', {
+                    method: 'POST',
+                    body: formData,
+                    headers: {
+                        'RequestVerificationToken': $('input[name="__RequestVerificationToken"]').val()
+                    }
+                })
+                .then(response => {
+                    if (response.redirected) {
+                        window.location.href = response.url;
+                    } else if (response.ok) {
+                        return response.json();
+                    } else {
+                        return response.text().then(html => {
+                            throw new Error('Server error');
+                        });
+                    }
+                })
+                .then(data => {
+                    if (data && data.success) {
+                        toastr.success(data.message || 'تم التحديث بنجاح');
+                        setTimeout(() => {
+                            window.location.href = '@Url.Action("Index")';
+                        }, 1500);
+                    } else {
+                        throw new Error(data?.message || 'حدث خطأ أثناء الحفظ');
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    toastr.error(error.message || 'حدث خطأ أثناء الحفظ');
+                    $('#submitBtn').prop('disabled', false).html('<i class="fas fa-save"></i> حفظ التعديلات');
+                });
+            });
+        });
+    </script>
+} *@

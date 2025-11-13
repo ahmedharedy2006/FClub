@@ -1,0 +1,216 @@
+﻿@using System.Globalization
+@using FClub.Application.Common
+@using FClub.Areas.Public.VM
+@using FClub.Extensions
+@using Microsoft.AspNetCore.Localization
+@inject LanguageHelper LanguageHelper
+
+@inject IAppLocalizer Localizer
+
+@{
+    var currentCulture = System.Globalization.CultureInfo.CurrentCulture.Name;
+    var isArabic = currentCulture.StartsWith("ar");
+}
+
+<div class="header_area" id="header_contents">
+    <div class="top_bar style_one">
+        <div class="auto-container">
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="top_inner">
+                        <div class="left_side common_css">
+                            <div class="contntent phone">
+                                <i class="icon-phone-call"></i>
+                                <div class="text">
+                                    <small>@Localizer["Phone"]</small>
+                                    <a class="dir-left" href="tel:@Model.TopBarInfo.Phone">@Model.TopBarInfo.Phone</a>
+                                </div>
+                            </div>
+                            <div class="contntent email">
+                                <i class="icon-email"></i>
+                                <div class="text">
+                                    <small>@Localizer["Email"]</small>
+                                    <a href="mailto:@Model.TopBarInfo.Email">@Model.TopBarInfo.Email</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="right_side common_css">
+                            <div class="contntent phone">
+                                <i class="icon-globe"></i>
+                                <div class="text">
+                                    <small>@Localizer["language"]</small>
+                                    @{
+                                        var oppositeCulture = currentCulture == "ar" ? "en" : "ar";
+                                        var oppositeCultureText = currentCulture == "ar" ? "العربية":"English";
+                                        var returnUrl = Context.Request.Path + Context.Request.QueryString;
+                                    }
+                                    <a class="ar" href="@Url.Action("SetLanguage", "Language", new { area = "Public", culture = oppositeCulture, returnUrl = returnUrl })" target="_self">@oppositeCultureText</a>
+                                </div>
+                            </div>
+                            <div class="contntent media">
+                                <i class="icon-share"></i>
+                                <div class="text">
+                                    <small>@Localizer["Share"]</small>
+                                    @if (!string.IsNullOrEmpty(Model.TopBarInfo.SocialMedia.FacebookUrl))
+                                    {
+                                        <a href="@Model.TopBarInfo.SocialMedia.FacebookUrl" target="_blank" aria-label="facebook">
+                                            <i class="fa fa-facebook"></i>
+                                        </a>
+                                    }
+                                    @if (!string.IsNullOrEmpty(Model.TopBarInfo.SocialMedia.TwitterUrl))
+                                    {
+                                        <a href="@Model.TopBarInfo.SocialMedia.TwitterUrl" target="_blank" aria-label="twitter">
+                                            <i class="fa fa-twitter"></i>
+                                        </a>
+                                    }
+                                    @if (!string.IsNullOrEmpty(Model.TopBarInfo.SocialMedia.YoutubeUrl))
+                                    {
+                                        <a href="@Model.TopBarInfo.SocialMedia.YoutubeUrl" target="_blank" aria-label="youtube">
+                                            <i class="fa fa-youtube"></i>
+                                        </a>
+                                    }
+                                    @if (!string.IsNullOrEmpty(Model.TopBarInfo.SocialMedia.InstagramUrl))
+                                    {
+                                        <a href="@Model.TopBarInfo.SocialMedia.InstagramUrl" target="_blank" aria-label="instagram">
+                                            <i class="fa fa-instagram"></i>
+                                        </a>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<header class="header header_default style_one style_two_remade get_sticky_header">
+    <div class="auto-container">
+        <div class="row align-items-center">
+            <div class="col-lg-3 col-md-9 col-sm-9 col-xs-9 logo_column">
+                <div class="header_logo_box">
+                    <a href="@Url.Action("Index", "Home", new { area = "Public" })" class="logo navbar-brand">
+                        <img src="~/assets/images-changeable/Fujairah-Science-Club-en.webp"
+                             alt="Fujairah Science Club" class="logo_default">
+                    </a>
+                </div>
+            </div>
+            <div class="col-lg-9 col-md-3 col-sm-3 col-xs-3 menu_column">
+                <div class="navbar_togglers hamburger_menu">
+                    <span class="line"></span>
+                    <span class="line"></span>
+                    <span class="line"></span>
+                </div>
+                <div class="header_content_collapse">
+                    <div class="header_menu_box">
+                        <div class="navigation_menu">
+                            <ul id="myNavbar" class="navbar_nav">
+                                <li class="menu-item">
+                                    <a href="@Url.Action("Index", "Home", new { area = "Public" })" class="nav-link" target="_self">
+                                        <span>@Localizer["Home"]</span>
+                                    </a>
+                                </li>
+                                <li class="menu-item menu-item-has-children dropdown nav-item">
+                                    <a href="@Url.Action("AboutUs", "AboutUs", new { area = "Public" })" class="dropdown-toggle nav-link" target="_self">
+                                        <span>@Localizer["AboutUs"]</span>
+                                    </a>
+                                    <ul class="dropdown-menu">
+                                        <li class="menu-item nav-item">
+                                            <a href="@Url.Action("AboutUs", "AboutUs", new { area = "Public" })" class="dropdown-item nav-link" target="_self">
+                                                <span><i class="fa fa-angle-double-right"></i> @Localizer["AboutUs"]</span>
+                                            </a>
+                                        </li>
+                                     
+                                        <li class="menu-item nav-item">
+                                            <a href="@Url.Action("StrategyGoals", "AboutUs", new { area = "Public" })" class="dropdown-item nav-link" target="_self">
+                                                <span><i class="fa fa-angle-double-right"></i> @Localizer["StrategyGoals"]</span>
+                                            </a>
+                                        </li>
+                                        <li class="menu-item nav-item">
+                                            <a href="@Url.Action("DirectorWord", "AboutUs", new { area = "Public" })" class="dropdown-item nav-link" target="_self">
+                                                <span><i class="fa fa-angle-double-right"></i> @Localizer["DirectorWord"]</span>
+                                            </a>
+                                        </li>
+                                     
+                                    </ul>
+                                </li>
+                                <li class="menu-item nav-item">
+                                    <a href="@Url.Action("Index", "Courses", new { area = "Public" })" class="nav-link" target="_self">
+                                        <span>@Localizer["Courses"]</span>
+                                    </a>
+                                </li>
+                                <li class="menu-item menu-item-has-children dropdown nav-item">
+                                    <a href="@Url.Action("Index", "Events", new { area = "Public" })" class="dropdown-toggle nav-link" target="_self">
+                                        <span>@Localizer["Events"]</span>
+                                    </a>
+                                    <ul class="dropdown-menu">
+                                        <li class="menu-item nav-item">
+                                            <a href="@Url.Action("Competitions", "Events", new { area = "Public" })" class="dropdown-item nav-link" target="_self">
+                                                <span><i class="fa fa-angle-double-right"></i> @Localizer["Competitions"]</span>
+                                            </a>
+                                        </li>
+                                        <li class="menu-item nav-item">
+                                            <a href="@Url.Action("VariousEvents", "Events", new { area = "Public" })" class="dropdown-item nav-link" target="_self">
+                                                <span><i class="fa fa-angle-double-right"></i> @Localizer["VariousEvents"]</span>
+                                            </a>
+                                        </li>
+                                    </ul>
+                                </li>
+                                <li class="menu-item menu-item-has-children dropdown nav-item">
+                                    <a href="@Url.Action("Index", "MediaCenter", new { area = "Public" })" class="dropdown-toggle nav-link active" target="_self">
+                                        <span>@Localizer["MediaCenter"]</span>
+                                    </a>
+                                    <ul class="dropdown-menu">
+                                        <li class="menu-item nav-item">
+                                            <a href="@Url.Action("Index", "News", new { area = "Public" })" class="dropdown-item nav-link" target="_self">
+                                                <span><i class="fa fa-angle-double-right"></i> @Localizer["OurNews"]</span>
+                                            </a>
+                                        </li>
+                                        <li class="menu-item nav-item">
+                                            <a href="@Url.Action("VideoGallery", "MediaCenter", new { area = "Public" })" class="dropdown-item nav-link" >
+                                                <span><i class="fa fa-angle-double-right"></i> @Localizer["VideoGallery"]</span>
+                                            </a>
+                                        </li>
+                                        <li class="menu-item nav-item">
+                                            <a href="@Url.Action("PhotoGallery", "MediaCenter", new { area = "Public" })" class="dropdown-item nav-link" target="_self">
+                                                <span><i class="fa fa-angle-double-right"></i> @Localizer["PhotoGallery"]</span>
+                                            </a>
+                                        </li>
+                                    </ul>
+                                </li>
+                                <li class="menu-item nav-item">
+                                    <a href="@Url.Action("Index", "ContactUs", new { area = "Public" })" class="nav-link" target="_self">
+                                        <span>@Localizer["ContactUs"]</span>
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="header_right_content">
+                        <ul>
+                            <li>
+                                <button type="button" class="search-toggler" aria-label="search">
+                                    <i class="icon-search"></i>
+                                </button>
+                            </li>
+                            <li class="mr_left_0">
+                                <div class="contact-toggler m-0 p-0 text-center">
+                                    <a asp-action="Index" asp-controller="Location">
+                                        <i class="icon-map-pin"></i>
+                                    </a>
+                                </div>
+                            
+                            </li>
+                            <li class="header-button">
+                                <a href="https://fougeraclub.runasp.net/Member/Account/Register"  class="theme-btn one">
+                                    <i class="icon-user"></i>@Localizer["Registration"]
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>

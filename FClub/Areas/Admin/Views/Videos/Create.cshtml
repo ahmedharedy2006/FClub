@@ -1,0 +1,435 @@
+﻿@using FClub.Application.Common
+@using FClub.Domain.DTOS.Videos
+@model CreateVideoDto
+@inject IAppLocalizer Localizer
+
+@{
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+    ViewData["Title"] = "إضافة فيديو جديد";
+}
+
+<section class="content">
+    <div class="row">
+        <div class="col-12">
+            <div class="box-head">
+                <div class="box-body-head">
+                    <ul class="bubbles">
+                        @for (int i = 1; i <= 20; i++)
+                        {
+                            <li class="bubble"></li>
+                        }
+                    </ul>
+                    <div class="clearfix">
+                        <div class="row">
+                            <div class="col-sm-6 col-12 d-flex align-items-center">
+                                <h4 class="text-capitalize">
+                                    <span class="quick-link"><b>@Localizer["VideosManagement"]</b></span><b></b>
+                                    - @Localizer["AddNewVideo"]
+                                </h4>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-xl-12 col-12">
+            <div class="box">
+                <div class="box-header">
+                    <h4 class="box-title text-capitalize">@Localizer["VideoDetails"]</h4>
+                </div>
+                <div class="row box-body">
+                    <div class="col-12">
+                        <form asp-action="Create" method="POST" enctype="multipart/form-data" id="videoForm">
+                            @Html.AntiForgeryToken()
+
+                            <ul class="nav nav-tabs mb-3" id="videoTabs" role="tablist">
+                                <li class="nav-item" role="presentation">
+                                    <a class="nav-link active rounded-top" id="arabic-tab" data-bs-toggle="tab" href="#arabic-content" role="tab" aria-controls="arabic-content" aria-selected="true">@Localizer["Arabic"]</a>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <a class="nav-link rounded-top" id="english-tab" data-bs-toggle="tab" href="#english-content" role="tab" aria-controls="english-content" aria-selected="false">@Localizer["English"]</a>
+                                </li>
+                            </ul>
+
+                            <div class="tab-content" id="videoTabsContent">
+                                <!-- Arabic Tab -->
+                                <div class="tab-pane fade show active" id="arabic-content" role="tabpanel" aria-labelledby="arabic-tab">
+                                    <div class="mb-3 row">
+                                        <label for="titleAr" class="col-sm-2 col-form-label">@Localizer["Title"] *</label>
+                                        <div class="col-sm-10">
+                                            <input asp-for="TitleAr" class="form-control" placeholder="@Localizer["ArabicTitlePlaceholder"]" id="titleAr" >
+                                            <span asp-validation-for="TitleAr" class="text-danger"></span>
+                                            <small class="form-text text-muted">@Localizer["TitleHelp"]</small>
+                                            <div class="form-text"><span id="titleArCounter">0/255</span></div>
+                                        </div>
+                                    </div>
+                                    <!-- Video Field - Common for both tabs -->
+                                    <div class="mb-3 row">
+                                        <label for="videoUrl" class="col-sm-2 col-form-label">@Localizer["VideoUrl"] *</label>
+                                        <div class="col-sm-10">
+                                            <input type="url" asp-for="Url" class="form-control" placeholder="@Localizer["VideoURLPlaceholder"]" id="videoUrl" >
+                                            <span asp-validation-for="Url" class="text-danger"></span>
+                                            <small class="form-text text-muted">@Localizer["VideoURLHelp"]</small>
+                                        </div>
+                                    </div>
+
+                                    <div class="mb-3 row">
+                                        <label class="col-sm-2 col-form-label">@Localizer["Preview"]</label>
+                                        <div class="col-sm-10">
+                                            <div id="videoPreview" class="border p-3 rounded bg-light" style="min-height: 150px;">
+                                                <p class="text-muted">@Localizer["EnterVideoURLForPreview"]</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- English Tab -->
+                                <div class="tab-pane fade" id="english-content" role="tabpanel" aria-labelledby="english-tab">
+                                    <!-- English Content -->
+                                    <div class="mb-3 row">
+                                        <label for="titleEn" class="col-sm-2 col-form-label">@Localizer["Title"] *</label>
+                                        <div class="col-sm-10">
+                                            <input asp-for="TitleEn" class="form-control" placeholder="@Localizer["EnglishTitlePlaceholder"]" id="titleEn" >
+                                            <span asp-validation-for="TitleEn" class="text-danger"></span>
+                                            <small class="form-text text-muted">@Localizer["TitleHelp"]</small>
+                                            <div class="form-text text-end"><span id="titleEnCounter">0/255</span></div>
+                                        </div>
+                                    </div>
+
+                                    <div class="mb-3 row">
+                                        <label for="videoUrlEn" class="col-sm-2 col-form-label">@Localizer["VideoUrl"] *</label>
+                                        <div class="col-sm-10">
+                                            <input type="url" asp-for="Url" class="form-control" placeholder="@Localizer["VideoURLPlaceholder"]" id="videoUrlEn" >
+                                            <span asp-validation-for="Url" class="text-danger"></span>
+                                            <small class="form-text text-muted">@Localizer["VideoURLHelp"]</small>
+                                        </div>
+                                    </div>
+
+                                    <div class="mb-3 row">
+                                        <label class="col-sm-2 col-form-label">@Localizer["Preview"]</label>
+                                        <div class="col-sm-10">
+                                            <div id="videoPreviewEn" class="border p-3 rounded bg-light" style="min-height: 150px;">
+                                                <p class="text-muted">@Localizer["EnterVideoURLForPreview"]</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-12 d-flex justify-content-end gap-2">
+                                <button type="submit" class="btn btn-rss mt-10" id="submitBtn">
+                                    <i class="fas fa-save"></i> @Localizer["CreateVideo"]
+                                </button>
+                                <a href="@Url.Action("Index")" class="btn btn-secondary mt-10">
+                                    <i class="fas fa-arrow-left"></i> @Localizer["BackToList"]
+                                </a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.5/jquery.validate.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validation-unobtrusive/4.0.0/jquery.validate.unobtrusive.min.js"></script>
+
+    <style>
+        .field-validation-error:not(:empty) ~ .form-text.text-muted {
+            display: none;
+        }
+
+        /* إخفاء الـ hint عندما يكون الحقل فيه خطأ */
+        .input-validation-error ~ .form-text.text-muted {
+            display: none;
+        }
+
+        /* تنسيق الأخطاء */
+        .field-validation-error {
+            display: block;
+            margin-top: 5px;
+        }
+
+        .input-validation-error {
+            border-color: #dc3545;
+        }
+    </style>
+
+    <script>
+        $(document).ready(function () {
+            // التحقق من تحميل مكتبات التحقق
+            $.validator.setDefaults({ ignore: [] });
+
+            if ($.validator) {
+                console.log('jQuery Validation loaded successfully');
+            }
+
+            if ($.validator.unobtrusive) {
+                console.log('jQuery Validation Unobtrusive loaded successfully');
+            }
+
+            $('#videoForm').on('submit', function (e) {
+            const form = $(this);
+            const submitBtn = $('#submitBtn');
+
+            // ضمان التحقق من جميع الحقول بما فيها المخفية
+            $.validator.setDefaults({ ignore: [] });
+
+            if (!form.valid()) {
+                e.preventDefault();
+                console.log('Form validation failed');
+                highlightErrors();
+                alert('هناك أخطاء في أحد التبويبات. الرجاء التصحيح.');
+                return false;
+            }
+
+            console.log('Form validation passed');
+
+            // تعطيل زر الحفظ وإظهار حالة التحميل
+            submitBtn.prop('disabled', true).html('<i class="fas fa-spinner fa-spin"></i> @Localizer["Creating"]');
+
+            // التحقق الإضافي من صحة URL الفيديو
+            const videoUrl = syncVideoUrls();
+            if (!isValidVideoUrl(videoUrl)) {
+                e.preventDefault();
+                submitBtn.prop('disabled', false).html('<i class="fas fa-save"></i> @Localizer["CreateVideo"]');
+                alert('@Localizer["PleaseProvideValidVideoURL"]');
+                return false;
+            }
+        });
+
+            // وظيفة لتسليط الضوء على الأخطاء
+            function highlightErrors() {
+                $('.field-validation-error').each(function() {
+                    const errorSpan = $(this);
+                    if (errorSpan.text().trim() !== '') {
+                        // إيجاد الحقل المرتبط وإضافة class الخطأ
+                        const fieldName = errorSpan.attr('data-valmsg-for');
+                        if (fieldName) {
+                            $(`[name="${fieldName}"]`).addClass('is-invalid');
+                        }
+                    }
+                });
+            }
+
+            // إزالة حالة الخطأ عند التعديل
+            $('input, textarea').on('input change', function () {
+                $(this).removeClass('is-invalid');
+
+                // إعادة إظهار الـ hint إذا لم يعد هناك خطأ
+                const field = $(this);
+                const errorSpan = $(`[data-valmsg-for="${field.attr('name')}"]`);
+                if (errorSpan.text().trim() === '') {
+                    field.nextAll('.form-text.text-muted').show();
+                }
+            });
+
+            // Function to update video preview
+            function updateVideoPreview(url, previewElement) {
+                if (url) {
+                    // Check if it's a YouTube URL
+                    if (url.includes('youtube.com') || url.includes('youtu.be')) {
+                        let videoId = '';
+
+                        if (url.includes('youtube.com/watch?v=')) {
+                            videoId = url.split('v=')[1];
+                            const ampersandPosition = videoId.indexOf('&');
+                            if (ampersandPosition !== -1) {
+                                videoId = videoId.substring(0, ampersandPosition);
+                            }
+                        } else if (url.includes('youtu.be/')) {
+                            videoId = url.split('youtu.be/')[1];
+                        }
+
+                        if (videoId) {
+                            previewElement.html(`
+                                <div class="text-center">
+                                    <h6>YouTube Preview</h6>
+                                    <iframe
+                                        width="100%"
+                                        height="200"
+                                        src="https://www.youtube.com/embed/${videoId}"
+                                        frameborder="0"
+                                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                                        allowfullscreen>
+                                    </iframe>
+                                    <p class="mt-2 text-success">✅ Valid YouTube URL</p>
+                                </div>
+                            `);
+                            return;
+                        }
+                    }
+
+                    // Check if it's a Vimeo URL
+                    if (url.includes('vimeo.com')) {
+                        const videoId = url.split('vimeo.com/')[1];
+                        if (videoId) {
+                            previewElement.html(`
+                                <div class="text-center">
+                                    <h6>Vimeo Preview</h6>
+                                    <iframe
+                                        src="https://player.vimeo.com/video/${videoId}"
+                                        width="100%"
+                                        height="200"
+                                        frameborder="0"
+                                        allow="autoplay; fullscreen; picture-in-picture"
+                                        allowfullscreen>
+                                    </iframe>
+                                    <p class="mt-2 text-success">✅ Valid Vimeo URL</p>
+                                </div>
+                            `);
+                            return;
+                        }
+                    }
+
+                    // Generic video URL preview
+                    previewElement.html(`
+                        <div class="text-center">
+                            <h6>Video Link Preview</h6>
+                            <div class="p-4 bg-white rounded border">
+                                <i class="fas fa-video fa-3x text-primary mb-3"></i>
+                                <p><strong>Video URL:</strong></p>
+                                <code class="d-block text-truncate">${url}</code>
+                                <a href="${url}" target="_blank" class="btn btn-rss btn-sm mt-2">
+                                    <i class="fas fa-external-link-alt"></i> Test Link
+                                </a>
+                            </div>
+                        </div>
+                    `);
+                } else {
+                    previewElement.html(`
+                        <p class="text-muted text-center">
+                            <i class="fas fa-video-slash fa-2x mb-2"></i><br>
+                            @Localizer["EnterVideoURLForPreview"]
+                        </p>
+                    `);
+                }
+            }
+
+            // URL validation function
+            function isValidVideoUrl(url) {
+                if (!url) return false;
+
+                // Basic URL validation
+                try {
+                    new URL(url);
+                } catch {
+                    return false;
+                }
+
+                // Check for common video platforms
+                const videoDomains = [
+                    'youtube.com',
+                    'youtu.be',
+                    'vimeo.com',
+                    'dailymotion.com',
+                    'wistia.com',
+                    'facebook.com',
+                    'twitch.tv'
+                ];
+
+                return videoDomains.some(domain => url.includes(domain));
+            }
+
+            // Real-time preview for both video URL inputs with synchronization
+            function syncVideoUrls() {
+                const arabicUrl = $('#videoUrl').val();
+                const englishUrl = $('#videoUrlEn').val();
+
+                // If one field has value and the other is empty, sync them
+                if (arabicUrl && !englishUrl) {
+                    $('#videoUrlEn').val(arabicUrl);
+                } else if (englishUrl && !arabicUrl) {
+                    $('#videoUrl').val(englishUrl);
+                }
+
+                // Always use the most recent value
+                const currentUrl = arabicUrl || englishUrl;
+                if (currentUrl) {
+                    $('#videoUrl').val(currentUrl);
+                    $('#videoUrlEn').val(currentUrl);
+                }
+
+                return currentUrl;
+            }
+
+            $('#videoUrl').on('input', function () {
+                const value = $(this).val();
+                $('#videoUrlEn').val(value); // Sync to English field
+                updateVideoPreview(value, $('#videoPreview'));
+                updateVideoPreview(value, $('#videoPreviewEn')); // Update both previews
+
+                // Real-time URL validation
+                if (value && !isValidVideoUrl(value)) {
+                    $(this).addClass('is-invalid');
+                } else {
+                    $(this).removeClass('is-invalid');
+                }
+            });
+
+            $('#videoUrlEn').on('input', function () {
+                const value = $(this).val();
+                $('#videoUrl').val(value); // Sync to Arabic field
+                updateVideoPreview(value, $('#videoPreviewEn'));
+                updateVideoPreview(value, $('#videoPreview')); // Update both previews
+
+                // Real-time URL validation
+                if (value && !isValidVideoUrl(value)) {
+                    $(this).addClass('is-invalid');
+                } else {
+                    $(this).removeClass('is-invalid');
+                }
+            });
+
+            // Update previews when switching tabs
+            $('a[data-bs-toggle="tab"]').on('shown.bs.tab', function (e) {
+                const currentUrl = syncVideoUrls();
+                if (currentUrl) {
+                    updateVideoPreview(currentUrl, $('#videoPreview'));
+                    updateVideoPreview(currentUrl, $('#videoPreviewEn'));
+                }
+            });
+
+            // Character counters for inputs
+            $('#titleAr').on('input', function() {
+                const length = $(this).val().length;
+                $('#titleArCounter').text(length + '/255');
+
+                // Real-time validation for max length
+                if (length > 255) {
+                    $(this).addClass('is-invalid');
+                } else {
+                    $(this).removeClass('is-invalid');
+                }
+            });
+
+            $('#titleEn').on('input', function() {
+                const length = $(this).val().length;
+                $('#titleEnCounter').text(length + '/255');
+
+                // Real-time validation for max length
+                if (length > 255) {
+                    $(this).addClass('is-invalid');
+                } else {
+                    $(this).removeClass('is-invalid');
+                }
+            });
+
+            // Initialize counters
+            $('#titleAr').trigger('input');
+            $('#titleEn').trigger('input');
+
+            // Initialize URL sync
+            syncVideoUrls();
+
+            // التحقق من صحة النموذج عند التحميل
+            // console.log('Form valid on load:', $('#videoForm').valid());
+        });
+    </script>
+}

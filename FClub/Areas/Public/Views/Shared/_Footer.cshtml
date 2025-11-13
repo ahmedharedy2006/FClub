@@ -1,0 +1,175 @@
+﻿@using FClub.Application.Common
+@using FClub.Domain.DTOS.ContactUs
+@using System.Globalization
+@model ContactUsDto
+@inject IAppLocalizer Localizer
+
+
+<footer class="footer_area footer_six">
+    <div class="pd_top_50"></div>
+    <div class="footer_widgets_wrap bg_op_1 pt-100">
+        <div class="auto-container">
+            <div class="row gutter_15px">
+                <div class="col-xl-4 col-lg-12 col-md-12 col-sm-12">
+                    <div class="footer_widgets wid_tit style_two">
+                        <div class="fo_wid_title">
+                            <h2 class="color_dark">@Localizer["AboutUs"]</h2>
+                            <img src="~/assets/images/footer-line-text.webp" alt="About Us">
+                        </div>
+                    </div>
+                    <div class="description_box">
+                        <p>
+                            @if (!string.IsNullOrEmpty(Model.DescriptionAr)&&!string.IsNullOrEmpty(Model.DescriptionEn))
+                            {
+
+                                @if (CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar")
+                                {
+                                  var shortDescriptionAr = Model.DescriptionAr.Length > 200
+                                    ? Model.DescriptionAr.Substring(0, 200) + "..."
+                                    : Model.DescriptionAr;
+                                @shortDescriptionAr
+                                }
+                                else
+                                {
+                                    var shortDescription = Model.DescriptionEn.Length > 200
+                                    ? Model.DescriptionEn.Substring(0, 200) + "..."
+                                    : Model.DescriptionEn;
+                                    @shortDescription
+                                }
+                              
+                            }
+                        </p>
+                        <a href="@Url.Action("AboutUs", "AboutUs")" target="_self" aria-label="Read More">
+                            <i class="icon-plus-1"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="col-xl-4 col-lg-6 col-md-6 col-sm-12">
+                    <div class="footer_widgets wid_tit style_two">
+                        <div class="fo_wid_title">
+                            <h2 class="color_dark">@Localizer["OurLinks0"]</h2>
+                            <img src="~/assets/images/footer-line-text.webp" alt="Our Links">
+                        </div>
+                    </div>
+                    <div class="footer_widgets clearfix navigation_foo light_color style_three pd_top_5">
+                        <div class="navigation_foo_box">
+                            <div class="navigation_foo_inner">
+                                <div class="left">
+                                    <div class="menu-information-container">
+                                        <ul>
+                                            <li><a href="@Url.Action("Index", "Home")">@Localizer["Home"]</a></li>
+                                            <li><a href="@Url.Action("AboutUs", "AboutUs")" target="_self">@Localizer["AboutUs"]</a></li>
+                                            <li><a href="@Url.Action("Index", "Courses")" target="_self">@Localizer["OurCourses"]</a></li>
+                                            <li><a href="@Url.Action("Index", "Events")" target="_self">@Localizer["Events"]</a></li>
+                                            <li><a href="@Url.Action("Index", "MediaCenter")" target="_self">@Localizer["MediaCenter"]</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="right">
+                                    <div class="menu-essentials-container">
+                                        <ul>
+                                            <li><a href="@Url.Action("Index", "ContactUs")" target="_self">@Localizer["ContactUs"]</a></li>
+                                            <li><a href="@Url.Action("Index", "Location")" target="_self">@Localizer["OurLocation"]</a></li>
+                                            <li><a href="@Url.Action("Quality", "Policies")" target="_self">@Localizer["Quality"]</a></li>
+                                            <li><a href="@Url.Action("Privacy", "Policies")" target="_self">@Localizer["PrivacyPolicy"]</a></li>
+                                            <li><a href="@Url.Action("Terms", "Policies")" target="_self">@Localizer["TermsOfUse"]</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-4 col-lg-6 col-md-6 col-sm-12">
+                    <div class="footer_widgets wid_tit style_two">
+                        <div class="fo_wid_title">
+                            <h2 class="color_dark">@Localizer["GetInTouch"]</h2>
+                            <img src="~/assets/images/footer-line-text.webp" alt="Get In Touch">
+                        </div>
+                    </div>
+                    <div class="footer_contact_list dark_color type_one">
+                        <div class="same_contact address">
+                            <span class="icon-location2"></span>
+                            <div class="content">
+                                <p>
+                                    @if (CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar")
+                                    {
+                                        @Model.AddressAr
+                                    }
+                                    else
+                                    {
+                                        @Model.AddressEn
+                                    }
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="footer_contact_list dark_color type_one">
+                        <div class="same_contact mail">
+                            <span class="icon-mail"></span>
+                            <div class="content">
+                                <a href="mailto:@Model.Email">@Model.Email</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="footer_contact_list dark_color type_one">
+                        <div class="same_contact phone">
+                            <span class="icon-telephone"></span>
+                            <div class="content">
+                                <a class="dir-left" href="tel:@Model.Phone1">@Model.Phone1</a>
+                            </div>
+                        </div>
+                    </div>
+                    @if (!string.IsNullOrEmpty(Model.Phone2))
+                    {
+                        <div class="footer_contact_list dark_color type_one">
+                            <div class="same_contact phone">
+                                <span class="icon-telephone"></span>
+                                <div class="content">
+                                    <a class="dir-left" href="tel:@Model.Phone2">@Model.Phone2</a>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+        <div class="footer-copyright text-center">
+            <div class="auto-container">
+                <div class="footer_copy_right style_two">
+                    <div class="row">
+                        <div class="col-lg-6 col-md-8 col-12">
+                            <div class="footer_copy_content color_white text-md-start">
+                                <p>
+                                    © 1998 <span id="year"></span> Fujairah Science Club All Rights Reserved.
+                                    <script>
+                                        window.onload = function () {
+                                            var yearSpan = document.getElementById("year");
+                                            var currentYear = new Date().getFullYear();
+                                            if (currentYear > 1998) {
+                                                yearSpan.textContent = " - " + currentYear;
+                                            }
+                                        }
+                                    </script>
+                                </p>
+                            </div>
+                        </div>
+                        <div class="col-lg-6 col-md-4">
+                            <div class="footer_copy_content_right text-md-end">
+                                <div class="nav_link_v_one">
+                                    <ul class="powerr">
+                                        <li class="color_white">
+                                            Powered By <a href="https://esmart-vision.com/" target="_blank">
+                                                <img src="https://fcma.gov.ae/front/assets/images/foter-logo-co.webp" alt="Smart Vision">
+                                            </a>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>

@@ -1,0 +1,379 @@
+﻿@using FClub.Domain.DTOS.Album
+@using FClub.Domain.Enums
+@model FClub.Domain.DTOS.Album.UpdateAlbumDto
+
+@{
+    ViewData["Title"] = "تعديل الألبوم";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+    var albumId = ViewBag.AlbumId;
+}
+
+<section class="content">
+    <div class="row">
+        <div class="col-12">
+            <div class="box-head">
+                <div class="box-body-head">
+                    <ul class="bubbles">
+                        @for (int i = 1; i <= 20; i++)
+                        {
+                            <li class="bubble"></li>
+                        }
+                    </ul>
+                    <div class="clearfix">
+                        <div class="row">
+                            <div class="col-md-6 col-12 d-flex align-items-center">
+                                <h4 class="text-capitalize">
+                                    <span class="quick-link"><b>تعديل الألبوم</b></span>
+                                </h4>
+                            </div>
+                            <div class="col-md-6 col-12 d-flex justify-content-md-end justify-content-start">
+                                <a href="@Url.Action("Index")" class="btn btn-secondary">
+                                    <i class="fa fa-arrow-right"></i> العودة إلى القائمة
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-12">
+            <div class="box">
+                <div class="box-body">
+                    <form asp-action="Edit" method="post" enctype="multipart/form-data" id="editAlbumForm">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="id" value="@albumId" />
+
+                        <div class="row">
+                            <!-- المعلومات الأساسية -->
+                            <div class="col-md-6">
+                                <div class="card mb-4">
+                                    <div class="card-header">
+                                        <h5 class="card-title">المعلومات الأساسية</h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="mb-3">
+                                            <label asp-for="EntityType" class="form-label">نوع الكيان</label>
+                                            <select asp-for="EntityType" asp-items="ViewBag.EntityTypes" class="form-select">
+                                                <option value="">-- اختر نوع الكيان --</option>
+                                            </select>
+                                            <span asp-validation-for="EntityType" class="text-danger"></span>
+                                        </div>
+
+                                        <div class="mb-3">
+                                            <label asp-for="EntityId" class="form-label">معرف الكيان (اختياري)</label>
+                                            <input asp-for="EntityId" class="form-control" />
+                                            <span asp-validation-for="EntityId" class="text-danger"></span>
+                                        </div>
+
+                                        <div class="mb-3">
+                                            <label asp-for="CoverImageUrl" class="form-label">رابط صورة الغلاف</label>
+                                            <input asp-for="CoverImageUrl" class="form-control" placeholder="https://example.com/image.jpg" />
+                                            @if (!string.IsNullOrEmpty(Model.CoverImageUrl))
+                                            {
+                                                <div class="mt-2">
+                                                    <img src="@Model.CoverImageUrl" alt="Cover" class="img-thumbnail" style="max-height: 100px;" />
+                                                </div>
+                                            }
+                                            <span asp-validation-for="CoverImageUrl" class="text-danger"></span>
+                                        </div>
+
+                                        <div class="mb-3">
+                                            <label asp-for="AlbumDate" class="form-label">تاريخ الألبوم</label>
+                                            <input asp-for="AlbumDate" type="date" class="form-control" />
+                                            <span asp-validation-for="AlbumDate" class="text-danger"></span>
+                                        </div>
+
+                                        <div class="mb-3">
+                                            <label asp-for="DisplayOrder" class="form-label">ترتيب العرض</label>
+                                            <input asp-for="DisplayOrder" class="form-control" min="0" />
+                                            <span asp-validation-for="DisplayOrder" class="text-danger"></span>
+                                        </div>
+
+                                        <div class="form-check form-switch mb-3">
+                                            <input asp-for="IsActive" class="form-check-input" />
+                                            <label asp-for="IsActive" class="form-check-label">مفعل</label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- الترجمات -->
+                            <div class="col-md-6">
+                                <div class="card mb-4">
+                                    <div class="card-header">
+                                        <h5 class="card-title">الترجمات</h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <!-- الترجمة العربية -->
+                                        <div class="translation-section mb-4 p-3 border rounded">
+                                            <h6 class="text-primary">اللغة العربية</h6>
+                                            @{
+                                                var arTranslation = Model.Translations?.FirstOrDefault(t => t.LanguageCode == "ar") ?? new AlbumTranslationDto { LanguageCode = "ar" };
+                                            }
+                                            <input type="hidden" name="Translations[0].LanguageCode" value="ar" />
+
+                                            <div class="mb-3">
+                                                <label class="form-label">العنوان (العربية)</label>
+                                                <input name="Translations[0].Title" value="@arTranslation.Title" class="form-control" required />
+                                                <span class="text-danger"></span>
+                                            </div>
+
+                                            <div class="mb-3">
+                                                <label class="form-label">الوصف (العربية)</label>
+                                                <textarea name="Translations[0].Description" class="form-control" rows="3">@arTranslation.Description</textarea>
+                                            </div>
+                                        </div>
+
+                                        <!-- الترجمة الإنجليزية -->
+                                        <div class="translation-section mb-4 p-3 border rounded">
+                                            <h6 class="text-primary">English</h6>
+                                            @{
+                                                var enTranslation = Model.Translations?.FirstOrDefault(t => t.LanguageCode == "en") ?? new AlbumTranslationDto { LanguageCode = "en" };
+                                            }
+                                            <input type="hidden" name="Translations[1].LanguageCode" value="en" />
+
+                                            <div class="mb-3">
+                                                <label class="form-label">Title (English)</label>
+                                                <input name="Translations[1].Title" value="@enTranslation.Title" class="form-control" required />
+                                                <span class="text-danger"></span>
+                                            </div>
+
+                                            <div class="mb-3">
+                                                <label class="form-label">Description (English)</label>
+                                                <textarea name="Translations[1].Description" class="form-control" rows="3">@enTranslation.Description</textarea>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- الوسائط -->
+                        <div class="row">
+                            <div class="col-12">
+                                <div class="card">
+                                    <div class="card-header d-flex justify-content-between align-items-center">
+                                        <h5 class="card-title">الوسائط (@(Model.MediaItems?.Count ?? 0))</h5>
+                                        <button type="button" class="btn btn-sm btn-primary" id="addMediaBtn">
+                                            <i class="fa fa-plus"></i> إضافة وسائط
+                                        </button>
+                                    </div>
+                                    <div class="card-body">
+                                        <div id="mediaItemsContainer">
+                                            @if (Model.MediaItems != null && Model.MediaItems.Any())
+                                            {
+                                                for (int i = 0; i < Model.MediaItems.Count; i++)
+                                                {
+                                                    var media = Model.MediaItems[i];
+                                                    <div class="media-item card mb-3">
+                                                        <div class="card-body">
+                                                            <input type="hidden" name="MediaItems[@i].Id" value="@media.Id" />
+                                                            <div class="row">
+                                                                <div class="col-md-4">
+                                                                    <div class="mb-3">
+                                                                        <label class="form-label">نوع الوسائط</label>
+                                                                        <select name="MediaItems[@i].Type" class="form-select media-type">
+                                                                            <option value="Image" selected="@(media.Type == MediaType.Image)">صورة</option>
+                                                                            <option value="Video" selected="@(media.Type == MediaType.Video)">فيديو</option>
+                                                                        </select>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="col-md-4">
+                                                                    <div class="mb-3">
+                                                                        <label class="form-label">رابط الوسائط</label>
+                                                                        <input name="MediaItems[@i].Url" value="@media.Url" class="form-control" placeholder="https://example.com/media.jpg" required />
+                                                                        @if (!string.IsNullOrEmpty(media.Url))
+                                                                        {
+                                                                            <div class="mt-2">
+                                                                                @if (media.Type == MediaType.Image)
+                                                                                {
+                                                                                    <img src="@media.Url" alt="Media" class="img-thumbnail" style="max-height: 80px;" />
+                                                                                }
+                                                                                else
+                                                                                {
+                                                                                    <span class="badge bg-info">فيديو</span>
+                                                                                }
+                                                                            </div>
+                                                                        }
+                                                                    </div>
+                                                                </div>
+                                                                <div class="col-md-2">
+                                                                    <div class="mb-3">
+                                                                        <label class="form-label">الترتيب</label>
+                                                                        <input name="MediaItems[@i].DisplayOrder" type="number" value="@media.DisplayOrder" class="form-control" min="1" />
+                                                                    </div>
+                                                                </div>
+                                                                <div class="col-md-2">
+                                                                    <div class="mb-3">
+                                                                        <label class="form-label">&nbsp;</label>
+                                                                        <button type="button" class="btn btn-danger btn-sm remove-media" style="margin-top: 8px;">
+                                                                            <i class="fa fa-trash"></i>
+                                                                        </button>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="row">
+                                                                <div class="col-md-6">
+                                                                    <div class="mb-3">
+                                                                        <label class="form-label">رابط الصورة المصغرة (للفيديو)</label>
+                                                                        <input name="MediaItems[@i].ThumbnailUrl" value="@media.ThumbnailUrl" class="form-control" placeholder="https://example.com/thumbnail.jpg" />
+                                                                        @if (!string.IsNullOrEmpty(media.ThumbnailUrl))
+                                                                        {
+                                                                            <div class="mt-2">
+                                                                                <img src="@media.ThumbnailUrl" alt="Thumbnail" class="img-thumbnail" style="max-height: 60px;" />
+                                                                            </div>
+                                                                        }
+                                                                    </div>
+                                                                </div>
+                                                                <div class="col-md-6">
+                                                                    <div class="mb-3">
+                                                                        <label class="form-label">التعليق</label>
+                                                                        <input name="MediaItems[@i].Caption" value="@media.Caption" class="form-control" placeholder="تعليق على الوسائط" />
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                }
+                                            }
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- أزرار الحفظ -->
+                        <div class="row mt-4">
+                            <div class="col-12">
+                                <div class="d-flex justify-content-end gap-2">
+                                    <a href="@Url.Action("Index")" class="btn btn-secondary">إلغاء</a>
+                                    <button type="submit" class="btn btn-success">
+                                        <i class="fa fa-save"></i> حفظ التعديلات
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            let mediaIndex = @(Model.MediaItems?.Count ?? 0);
+
+            // إضافة وسائط جديدة
+            $('#addMediaBtn').click(function () {
+                const mediaHtml = `
+                    <div class="media-item card mb-3">
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="mb-3">
+                                        <label class="form-label">نوع الوسائط</label>
+                                        <select name="MediaItems[${mediaIndex}].Type" class="form-select media-type">
+                                            <option value="Image">صورة</option>
+                                            <option value="Video">فيديو</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="mb-3">
+                                        <label class="form-label">رابط الوسائط</label>
+                                        <input name="MediaItems[${mediaIndex}].Url" class="form-control" placeholder="https://example.com/media.jpg" required />
+                                    </div>
+                                </div>
+                                <div class="col-md-2">
+                                    <div class="mb-3">
+                                        <label class="form-label">الترتيب</label>
+                                        <input name="MediaItems[${mediaIndex}].DisplayOrder" type="number" class="form-control" value="${mediaIndex + 1}" min="1" />
+                                    </div>
+                                </div>
+                                <div class="col-md-2">
+                                    <div class="mb-3">
+                                        <label class="form-label">&nbsp;</label>
+                                        <button type="button" class="btn btn-danger btn-sm remove-media" style="margin-top: 8px;">
+                                            <i class="fa fa-trash"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label class="form-label">رابط الصورة المصغرة (للفيديو)</label>
+                                        <input name="MediaItems[${mediaIndex}].ThumbnailUrl" class="form-control" placeholder="https://example.com/thumbnail.jpg" />
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label class="form-label">التعليق</label>
+                                        <input name="MediaItems[${mediaIndex}].Caption" class="form-control" placeholder="تعليق على الوسائط" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                $('#mediaItemsContainer').append(mediaHtml);
+                mediaIndex++;
+            });
+
+            // حذف وسائط
+            $(document).on('click', '.remove-media', function () {
+                $(this).closest('.media-item').remove();
+                reindexMediaItems();
+            });
+
+            // إعادة ترقيم الوسائط
+            function reindexMediaItems() {
+                mediaIndex = 0;
+                $('#mediaItemsContainer .media-item').each(function () {
+                    $(this).find('select, input').each(function () {
+                        const name = $(this).attr('name');
+                        if (name) {
+                            $(this).attr('name', name.replace(/MediaItems\[\d+\]/, `MediaItems[${mediaIndex}]`));
+                        }
+                    });
+                    mediaIndex++;
+                });
+            }
+
+            // التحقق من الصحة قبل الإرسال
+            $('#editAlbumForm').submit(function (e) {
+                let isValid = true;
+
+                // التحقق من العناوين
+                $('input[name*="Title"]').each(function () {
+                    if (!$(this).val().trim()) {
+                        $(this).addClass('is-invalid');
+                        isValid = false;
+                    } else {
+                        $(this).removeClass('is-invalid');
+                    }
+                });
+
+                // التحقق من روابط الوسائط
+                $('input[name*="Url"]').each(function () {
+                    if (!$(this).val().trim()) {
+                        $(this).addClass('is-invalid');
+                        isValid = false;
+                    } else {
+                        $(this).removeClass('is-invalid');
+                    }
+                });
+
+                if (!isValid) {
+                    e.preventDefault();
+                    alert('يرجى ملء جميع الحقول المطلوبة');
+                }
+            });
+        });
+    </script>
+}

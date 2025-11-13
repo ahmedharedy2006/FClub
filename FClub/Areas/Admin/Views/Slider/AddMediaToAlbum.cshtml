@@ -1,0 +1,325 @@
+﻿@using FClub.Application.Common
+@using FClub.Areas.Admin.VM
+@model AddSliderImageViewModel
+
+@inject IAppLocalizer Localizer
+@{
+    ViewData["Title"] = Localizer["page_title"];
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+<section class="content">
+    <div class="row">
+        <div class="col-12">
+            <div class="box-head">
+                <div class="box-body-head">
+                    <ul class="bubbles">
+                        @for (int i = 0; i < 20; i++)
+                        {
+                            <li class="bubble"></li>
+                        }
+                    </ul>
+                    <div class="clearfix">
+                        <div class="row">
+                            <div class="col-sm-6 col-12 d-flex align-items-center">
+                                <h4 class="text-capitalize">
+                                    <b><span class="quick-link">@Localizer["slider_title"]</span></b> - @Localizer["add_new_image"]
+                                </h4>
+                            </div>
+                            <div class="col-sm-6 col-12 d-flex justify-content-end">
+                                <a asp-action="Album" class="btn btn-rss float-end">@Localizer["view_all"]</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-xl-12 col-12">
+            <div class="box">
+                <div class="row box-body">
+                    <div class="col-12">
+                        <form id="addMediaForm" method="post" action="@Url.Action("AddMediaToAlbum", "Slider")" enctype="multipart/form-data">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" asp-for="AlbumId" />
+
+                            @if (ViewBag.MediaCount >= 4)
+                            {
+                                <div class="alert alert-info text-center">
+                                    <i class="fas fa-exclamation-triangle me-2"></i>
+                                    <strong>@Localizer["max_images_reached"]</strong>
+                                    <p class="mb-0 mt-1" style="background-color: #fb6f14; color: white;">@Localizer["max_images_warning"]</p>
+                                </div>
+                            }
+                            else
+                            {
+                                <!-- رفع الصور -->
+                                <div class="row mt-3">
+                                    <div class="col-sm-12">
+                                        <div class="row">
+                                            <div class="col-sm-2">
+                                                <label asp-for="MediaFile" class="mt-5 col-sm-2 col-form-label">@Localizer["media_file_label"]</label>
+                                            </div>
+                                            <div class="col-sm-10">
+                                                <input type="file" class="form-control" asp-for="MediaFile" accept="image/*" required />
+                                                <span asp-validation-for="MediaFile" class="text-danger"></span>
+                                                <font class="hint">@Localizer["file_hint"]</font>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- معاينة الصورة -->
+                                <div class="row mt-3" id="imagePreviewContainer" style="display: none;">
+                                    <div class="col-sm-12">
+                                        <div class="row">
+                                            <div class="col-sm-2"></div>
+                                            <div class="col-sm-10">
+                                                <div class="border rounded p-3 text-center">
+                                                    <img id="imagePreview" class="img-thumbnail" style="max-height: 200px; max-width: 100%;">
+                                                    <div class="mt-2">
+                                                        <button type="button" class="btn btn-sm btn-outline-danger ms-2" id="removeImageBtn">
+                                                            <i class="fas fa-times"></i> @Localizer["remove_image_button"]
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- رسالة عند عدم وجود معاينة -->
+                                <div class="row mt-3" id="noImageMessage">
+                                    <div class="col-sm-12">
+                                        <div class="row">
+                                            <div class="col-sm-2"></div>
+                                            <div class="col-sm-10">
+                                                <div class="text-center border rounded p-3">
+                                                    <p class="text-muted mb-0">@Localizer["no_image_selected"]</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <ul class="nav nav-tabs mb-3 mt-4" id="dataTabs" role="tablist">
+                                    <li class="nav-item" role="presentation">
+                                        <a class="nav-link active rounded-top" id="ar-tab" data-bs-toggle="tab" href="#ar-content" role="tab" aria-controls="ar-content" aria-selected="true">@Localizer["Arabic"]</a>
+                                    </li>
+                                    <li class="nav-item" role="presentation">
+                                        <a class="nav-link rounded-top" id="en-tab" data-bs-toggle="tab" href="#en-content" role="tab" aria-controls="en-content" aria-selected="false">@Localizer["English"]</a>
+                                    </li>
+                                </ul>
+
+                                <div class="tab-content" id="dataTabsContent">
+                                    <!-- المحتوى العربي -->
+                                    <div class="tab-pane fade show active" id="ar-content" role="tabpanel" aria-labelledby="ar-tab">
+                                        <!-- العنوان العربي -->
+                                        <div class="row mt-3">
+                                            <div class="col-sm-12">
+                                                <div class="row">
+                                                    <div class="col-sm-2">
+                                                        <label asp-for="TitleAr" class="mt-3 col-form-label">@Localizer["Title"]</label>
+                                                    </div>
+                                                    <div class="col-sm-10">
+                                                        <input type="text" class="form-control" asp-for="TitleAr" placeholder="@Localizer["title_ar_placeholder"]" style="direction: rtl" />
+                                                        <span asp-validation-for="TitleAr" class="text-danger"></span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- التعليق العربي -->
+                                        <div class="row mt-3">
+                                            <div class="col-sm-12">
+                                                <div class="row">
+                                                    <div class="col-sm-2">
+                                                        <label asp-for="CaptionAr" class="mt-3 col-form-label">@Localizer["caption_ar_label"]</label>
+                                                    </div>
+                                                    <div class="col-sm-10">
+                                                        <textarea class="form-control" asp-for="CaptionAr" rows="4" placeholder="@Localizer["caption_ar_placeholder"]" style="direction: rtl"></textarea>
+                                                        <span asp-validation-for="CaptionAr" class="text-danger"></span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- المحتوى الإنجليزي -->
+                                    <div class="tab-pane fade" id="en-content" role="tabpanel" aria-labelledby="en-tab">
+                                        <!-- العنوان الإنجليزي -->
+                                        <div class="row mt-3">
+                                            <div class="col-sm-12">
+                                                <div class="row">
+                                                    <div class="col-sm-2">
+                                                        <label asp-for="TitleEn" class="mt-3 col-form-label">@Localizer["Title"]</label>
+                                                    </div>
+                                                    <div class="col-sm-10">
+                                                        <input type="text" class="form-control" asp-for="TitleEn" placeholder="@Localizer["title_en_placeholder"]" />
+                                                        <span asp-validation-for="TitleEn" class="text-danger"></span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- التعليق الإنجليزي -->
+                                        <div class="row mt-3">
+                                            <div class="col-sm-12">
+                                                <div class="row">
+                                                    <div class="col-sm-2">
+                                                        <label asp-for="CaptionEn" class="mt-3 col-form-label">@Localizer["caption_en_label"]</label>
+                                                    </div>
+                                                    <div class="col-sm-10">
+                                                        <textarea class="form-control" asp-for="CaptionEn" rows="4" placeholder="@Localizer["caption_en_placeholder"]"></textarea>
+                                                        <span asp-validation-for="CaptionEn" class="text-danger"></span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- رفع الصور -->
+                                <div class="row mt-3">
+                                    <div class="col-sm-12">
+                                        <div class="row">
+                                            <div class="col-sm-2">
+                                                <label asp-for="MediaFile" class="mt-5 col-sm-2 col-form-label">@Localizer["media_file_label"]</label>
+                                            </div>
+                                            <div class="col-sm-10">
+                                                <input type="file" class="form-control" asp-for="MediaFile" accept="image/*" required />
+                                                <span asp-validation-for="MediaFile" class="text-danger"></span>
+                                                <font class="hint">@Localizer["file_hint"]</font>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- معاينة الصورة -->
+                                <div class="row mt-3" id="imagePreviewContainer" style="display: none;">
+                                    <div class="col-sm-12">
+                                        <div class="row">
+                                            <div class="col-sm-2"></div>
+                                            <div class="col-sm-10">
+                                                <div class="border rounded p-3 text-center">
+                                                    <img id="imagePreview" class="img-thumbnail" style="max-height: 200px; max-width: 100%;">
+                                                    <div class="mt-2">
+                                                        <button type="button" class="btn btn-sm btn-outline-danger ms-2" id="removeImageBtn">
+                                                            <i class="fas fa-times"></i> @Localizer["remove_image_button"]
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- رسالة عند عدم وجود معاينة -->
+                                <div class="row mt-3" id="noImageMessage">
+                                    <div class="col-sm-12">
+                                        <div class="row">
+                                            <div class="col-sm-2"></div>
+                                            <div class="col-sm-10">
+                                                <div class="text-center border rounded p-3">
+                                                    <p class="text-muted mb-0">@Localizer["no_image_selected"]</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-12 d-flex justify-content-end mt-4">
+                                    <a asp-action="Album" class="btn btn-secondary me-2">@Localizer["cancel_button"]</a>
+                                    <button type="submit" class="btn btn-rss" id="btnAddMedia">
+                                        <i class="fa fa-plus"></i> @Localizer["add_image_button"]
+                                    </button>
+                                </div>
+                            }
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script>
+        // Image preview functionality
+        document.getElementById('MediaFile').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            const preview = document.getElementById('imagePreview');
+            const previewContainer = document.getElementById('imagePreviewContainer');
+            const noImageMessage = document.getElementById('noImageMessage');
+
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    preview.src = e.target.result;
+                    previewContainer.style.display = 'block';
+                    noImageMessage.style.display = 'none';
+                }
+                reader.readAsDataURL(file);
+            } else {
+                previewContainer.style.display = 'none';
+                noImageMessage.style.display = 'block';
+            }
+        });
+
+        // Remove image button
+        document.getElementById('removeImageBtn').addEventListener('click', function() {
+            document.getElementById('MediaFile').value = '';
+            document.getElementById('imagePreviewContainer').style.display = 'none';
+            document.getElementById('noImageMessage').style.display = 'block';
+        });
+
+        // حفظ التبويب النشط
+        document.addEventListener('DOMContentLoaded', function() {
+            var activeTab = localStorage.getItem('activeDataTab');
+            if (activeTab) {
+                var tabTrigger = new bootstrap.Tab(document.querySelector(activeTab));
+                tabTrigger.show();
+            }
+
+            var tabEls = document.querySelectorAll('#dataTabs a[data-bs-toggle="tab"]');
+            tabEls.forEach(function(tab) {
+                tab.addEventListener('shown.bs.tab', function (e) {
+                    localStorage.setItem('activeDataTab', e.target.getAttribute('href'));
+                });
+            });
+        });
+
+        // Form validation
+        document.getElementById('addMediaForm').addEventListener('submit', function(e) {
+            const mediaFile = document.getElementById('MediaFile').files[0];
+
+            if (!mediaFile) {
+                e.preventDefault();
+                alert('@Localizer["file_required"]');
+                return false;
+            }
+
+            // Check file size (10MB)
+            const maxSize = 10 * 1024 * 1024; // 10MB in bytes
+            if (mediaFile.size > maxSize) {
+                e.preventDefault();
+                alert('@Localizer["file_size_exceeded"]');
+                return false;
+            }
+
+            // Check file type
+            const allowedTypes = ['image/jpeg', 'image/png', 'image/gif', 'image/webp'];
+            if (!allowedTypes.includes(mediaFile.type)) {
+                e.preventDefault();
+                alert('@Localizer["file_type_not_allowed"]');
+                return false;
+            }
+
+            // إضافة مؤشر التحميل
+            const submitBtn = document.getElementById('btnAddMedia');
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> @Localizer["Add"]';
+        });
+    </script>
+}

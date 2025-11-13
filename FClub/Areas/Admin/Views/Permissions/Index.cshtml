@@ -1,0 +1,212 @@
+﻿@using FClub.Application.Common
+@using FClub.Domain.DTOS.Roles.Permassion
+@model RolePermissionsViewModel
+@inject IAppLocalizer Localizer
+@{
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+<section class="content">
+    <div class="row">
+        <div class="col-12">
+            <div class="box-head">
+                <div class="box-body-head">
+                    <ul class="bubbles">
+                        <li class="bubble"></li>
+                        <li class="bubble"></li>
+                        <li class="bubble"></li>
+                        <li class="bubble"></li>
+                        <li class="bubble"></li>
+                        <li class="bubble"></li>
+                        <li class="bubble"></li>
+                        <li class="bubble"></li>
+                        <li class="bubble"></li>
+                        <li class="bubble"></li>
+                        <li class="bubble"></li>
+                        <li class="bubble"></li>
+                        <li class="bubble"></li>
+                        <li class="bubble"></li>
+                        <li class="bubble"></li>
+                        <li class="bubble"></li>
+                        <li class="bubble"></li>
+                        <li class="bubble"></li>
+                        <li class="bubble"></li>
+                        <li class="bubble"></li>
+                    </ul>
+
+                    <div class="clearfix">
+                        <div class="row">
+                            <div class="col-sm-6 col-12 d-flex align-items-center">
+                                <h4 class="text-capitalize">
+                                    <b><span class="quick-link">@string.Format(Localizer["RolePermissions"], Model.RoleName)</span></b>
+                                </h4>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-xl-12 col-12">
+            <div class="box">
+                <div class="box-body">
+                    <form asp-action="UpdatePermissions" method="POST" enctype="multipart/form-data" id="permissionsForm">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="RoleId" value="@Model.RoleId" />
+
+                        <div class="tab-content" id="ex1-content">
+                            <div class="mb-3 row">
+                                <label for="roleName" class="col-sm-2 col-form-label">@Localizer["RoleGroup"]</label>
+                                <div class="col-sm-10">
+                                    <input type="text" asp-for="RoleName" class="form-control" value="@Model.RoleName" id="roleName" placeholder="@Localizer["RoleGroupPlaceholder"]" readonly>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-2 col-12">
+                                    <label class="col-form-label">@Localizer["CanDo"]</label>
+                                </div>
+                                <div class="col-md-10 col-12">
+                                    <!-- التحكم في جميع الصلاحيات -->
+                                    <div class="mb-3">
+                                      
+                                        <button type="button" class="btn btn-rss" onclick="selectAllPermissions()">@Localizer["SelectAll"]</button>
+                                        <button type="button" class="btn btn-secondary" onclick="deselectAllPermissions()">@Localizer["DeselectAll"]</button>
+                                    </div>
+                                    @* <span id="permissionsCounter" class="badge" style="background-color: #fb6f14; color: white;"></span> *@
+
+                                    <!-- إضافة div.row هنا -->
+                                    <div class="row">
+                                        <!-- تجميع الصلاحيات حسب النوع -->
+                                        @foreach (var permission in Model.Permissions)
+                                        {
+                                            <div class="col-xl-4 col-md-6 col-6">
+                                                <div class="permission-item">
+                                                    <input name="SelectedPermissions"
+                                                           id="check_@permission.Value"
+                                                           value="@permission.Value"
+                                                           type="checkbox"
+                                                           class="custom-checkbox"
+                                                           @(permission.IsSelected ? "checked" : "")>
+                                                    <label for="check_@permission.Value" class="permission-label">
+                                                        @permission.DisplayName
+                                                    </label>
+                                                </div>
+                                            </div>
+                                        }
+                                    </div>
+                                    <!-- نهاية div.row -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-12 text-end mt-4">
+                            <button type="submit" class="btn btn-rss">
+                                <i class="fas fa-save"></i> @Localizer["SavePermissions"]
+                            </button>
+                            <a href="@Url.Action("Index", "Roles")" class="btn btn-secondary">
+                                <i class="fas fa-arrow-right"></i> @Localizer["Back"]
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+
+</style>
+
+@section Scripts {
+    <script>
+        // تحديد جميع الصلاحيات
+        function selectAllPermissions() {
+            const checkboxes = document.querySelectorAll('input[name="SelectedPermissions"]');
+            checkboxes.forEach(checkbox => {
+                checkbox.checked = true;
+            });
+            updatePermissionCounters();
+            updateVisualState();
+        }
+
+        // إلغاء تحديد جميع الصلاحيات
+        function deselectAllPermissions() {
+            const checkboxes = document.querySelectorAll('input[name="SelectedPermissions"]');
+            checkboxes.forEach(checkbox => {
+                checkbox.checked = false;
+            });
+            updatePermissionCounters();
+            updateVisualState();
+        }
+
+        // تحديث الحالة البصرية للـ checkboxes
+        function updateVisualState() {
+            // يتم تحديث الحالة البصرية تلقائياً عبر CSS
+            // هذه الدالة للحالات الخاصة إذا احتجنا لإضافة تأثيرات إضافية
+        }
+
+        // تحميل المؤشر عند الإرسال
+        document.getElementById('permissionsForm').addEventListener('submit', function(e) {
+            const submitBtn = this.querySelector('button[type="submit"]');
+            if (submitBtn) {
+                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> @Localizer["Saving"]';
+                submitBtn.disabled = true;
+            }
+        });
+
+        // عدادات الصلاحيات
+        function updatePermissionCounters() {
+            const totalPermissions = document.querySelectorAll('input[name="SelectedPermissions"]').length;
+            const selectedPermissions = document.querySelectorAll('input[name="SelectedPermissions"]:checked').length;
+
+            const counterElement = document.getElementById('permissionsCounter');
+            if (counterElement) {
+                counterElement.textContent = `${selectedPermissions}/${totalPermissions}`;
+            }
+
+            // تحديث title للعنصر لعرض المعلومات عند التمرير
+            if (counterElement) {
+                counterElement.title = `@Localizer["TotalPermissions"]: ${totalPermissions}, @Localizer["Selected"]: ${selectedPermissions}`;
+            }
+        }
+
+        // إضافة event listeners لجميع الـ checkboxes
+        document.addEventListener('DOMContentLoaded', function() {
+            // تحديث العدادات عند تحميل الصفحة
+            updatePermissionCounters();
+
+            // إضافة مستمعي الأحداث لكل checkbox
+            const checkboxes = document.querySelectorAll('input[name="SelectedPermissions"]');
+            checkboxes.forEach(checkbox => {
+                checkbox.addEventListener('change', function(e) {
+                    // منع أي تأثير متبادل - كل checkbox يعمل بشكل مستقل
+                    e.stopPropagation();
+                    updatePermissionCounters();
+                });
+
+                // إضافة تأثير للنقر (اختياري)
+                checkbox.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                });
+            });
+
+            // منع انتشار الأحداث من العناصر الأم
+            document.querySelectorAll('.permission-item').forEach(item => {
+                item.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                });
+            });
+        });
+
+        // تعطيل iCheck إذا كان محملاً لتجنب التعارض
+        $(document).ready(function() {
+            if ($.fn.iCheck) {
+                $('input[name="SelectedPermissions"]').iCheck('destroy');
+            }
+        });
+    </script>
+}

@@ -1,0 +1,277 @@
+﻿@model FClub.Domain.DTOS.ContactUs.UpdateContactUsDto
+@using FClub.Application.Common
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IAppLocalizer Localizer
+@{
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+    bool isEdit = ViewBag.IsEdit ?? false;
+    int contactId = ViewBag.ContactId ?? 0;
+}
+
+<section class="content">
+    <div class="row">
+        <div class="col-12">
+            <div class="box-head">
+                <div class="box-body-head">
+                    <ul class="bubbles">
+                        <li class="bubble"></li>
+                        <li class="bubble"></li>
+                        <li class="bubble"></li>
+                        <li class="bubble"></li>
+                        <li class="bubble"></li>
+                        <li class="bubble"></li>
+                        <li class="bubble"></li>
+                        <li class="bubble"></li>
+                        <li class="bubble"></li>
+                        <li class="bubble"></li>
+                        <li class="bubble"></li>
+                        <li class="bubble"></li>
+                        <li class="bubble"></li>
+                        <li class="bubble"></li>
+                        <li class="bubble"></li>
+                        <li class="bubble"></li>
+                        <li class="bubble"></li>
+                        <li class="bubble"></li>
+                        <li class="bubble"></li>
+                        <li class="bubble"></li>
+                    </ul>
+                    <div class="clearfix">
+                        <div class="row">
+                            <div class="col-12">
+                                <h4 class="text-capitalize">
+                                    <span class="quick-link">
+                                        <b>@Localizer["Settings"]</b>
+                                    </span>
+                                    @if (isEdit)
+                                    {
+                                        <small class="text-white">@Localizer["EditCurrentData"]</small>
+                                    }
+                                    else
+                                    {
+                                        <small class="text-white">@Localizer["AddNewData"]</small>
+                                    }
+                                </h4>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-xl-12 col-12">
+            <div class="box table-container">
+                <div class="box-header">
+                    <h4 class="box-title">@(isEdit ? Localizer["EditSettings"] : Localizer["AddContactData"])</h4>
+                </div>
+                <div class="box-body">
+                    <form asp-action="@(isEdit ? "Update" : "Create")" method="POST" enctype="multipart/form-data" id="contactForm">
+                        @Html.AntiForgeryToken()
+
+                        @if (isEdit)
+                        {
+                            <input type="hidden" name="id" value="@contactId" />
+                        }
+
+                        <div class="row">
+                            <!-- اسم الموقع باللغة الإنجليزية -->
+                            <div class="col-sm-6 col-12 mb-3">
+                                <label for="WebsitNameEn" class="col-form-label">@Localizer["WebsiteNameEN"]</label>
+                                <input type="text" asp-for="WebsitNameEn" class="form-control" placeholder="@Localizer["EnterWebsiteNameEN"]">
+                                <span asp-validation-for="WebsitNameEn" class="text-danger"></span>
+                            </div>
+
+                            <!-- اسم الموقع باللغة العربية -->
+                            <div class="col-sm-6 col-12 mb-3">
+                                <label for="WebsitNameAr" class="col-form-label">@Localizer["WebsiteNameAR"]</label>
+                                <input type="text" asp-for="WebsitNameAr" class="form-control" placeholder="@Localizer["EnterWebsiteNameAR"]">
+                                <span asp-validation-for="WebsitNameAr" class="text-danger"></span>
+                            </div>
+
+                            <!-- الهاتف 1 -->
+                            <div class="col-sm-6 col-12 mb-3">
+                                <label for="Phone1" class="col-form-label">@Localizer["MainPhone"]</label>
+                                <input type="tel" asp-for="Phone1" class="form-control" placeholder="@Localizer["EnterMainPhone"]">
+                                <span asp-validation-for="Phone1" class="text-danger"></span>
+                            </div>
+
+                            <!-- الهاتف 2 -->
+                            <div class="col-sm-6 col-12 mb-3">
+                                <label for="Phone2" class="col-form-label">@Localizer["AdditionalPhone"]</label>
+                                <input type="tel" asp-for="Phone2" class="form-control" placeholder="@Localizer["EnterAdditionalPhone"]">
+                                <span asp-validation-for="Phone2" class="text-danger"></span>
+                            </div>
+
+                            <!-- البريد الإلكتروني -->
+                            <div class="col-sm-12 col-12 mb-3">
+                                <label for="Email" class="col-form-label">@Localizer["Email"]</label>
+                                <input asp-for="Email" class="form-control" placeholder="@Localizer["EnterEmail"]">
+                                <span asp-validation-for="Email" class="text-danger"></span>
+                            </div>
+
+                            <!-- العنوان باللغة الإنجليزية -->
+                            <div class="col-sm-6 col-12 mb-3">
+                                <label for="AddressEn" class="col-form-label">@Localizer["AddressEN"]</label>
+                                <input type="text" asp-for="AddressEn" class="form-control" placeholder="@Localizer["EnterAddressEN"]">
+                                <span asp-validation-for="AddressEn" class="text-danger"></span>
+                            </div>
+
+                            <!-- العنوان باللغة العربية -->
+                            <div class="col-sm-6 col-12 mb-3">
+                                <label for="AddressAr" class="col-form-label">@Localizer["AddressAR"]</label>
+                                <input type="text" asp-for="AddressAr" class="form-control" placeholder="@Localizer["EnterAddressAR"]">
+                                <span asp-validation-for="AddressAr" class="text-danger"></span>
+                            </div>
+
+                            <!-- الكلمات الدلالية -->
+                            <div class="col-12 mb-3">
+                                <label for="Keywords" class="col-form-label">@Localizer["Keywords"]</label>
+                                <textarea asp-for="Keywords" class="form-control" rows="3" placeholder="@Localizer["EnterKeywords"]"></textarea>
+                                <span asp-validation-for="Keywords" class="text-danger"></span>
+                                <small class="text-muted">@Localizer["KeywordsHint"]</small>
+                            </div>
+
+                            <!--  الوصف عربي-->
+                            <div class="col-12 mb-3">
+                                <label for="Description" class="col-form-label">@Localizer["DescriptionAr"]</label>
+                                <textarea asp-for="DescriptionAr" class="form-control" rows="3" placeholder="@Localizer["EnterDescription"]"></textarea>
+                                <span asp-validation-for="DescriptionAr" class="text-danger"></span>
+                            </div>
+                            <!-- الوصف انجليزي -->
+                            <div class="col-12 mb-3">
+                                <label for="Description" class="col-form-label">@Localizer["DescriptionEn"]</label>
+                                <textarea asp-for="DescriptionEn" class="form-control" rows="3" placeholder="@Localizer["EnterDescription"]"></textarea>
+                                <span asp-validation-for="DescriptionEn" class="text-danger"></span>
+                            </div>
+
+                            <!-- وسائل التواصل الاجتماعي -->
+                            <div class="col-12">
+                                <div class="social-media-section">
+                                    <div class="row">
+                                        <!-- فيسبوك -->
+                                        <div class="col-lg-4 col-md-6 col-12 mb-3">
+                                            <label for="FacebookUrl" class="col-form-label">
+                                                @Localizer["FacebookUrl"]
+                                            </label>
+                                            <input  asp-for="FacebookUrl" class="form-control" placeholder="https://www.facebook.com/...">
+                                            <span asp-validation-for="FacebookUrl" class="text-danger"></span>
+                                        </div>
+
+                                        <!-- تويتر -->
+                                        <div class="col-lg-4 col-md-6 col-12 mb-3">
+                                            <label for="TwitterUrl" class="col-form-label">
+                                                @Localizer["TwitterUrl"]
+                                            </label>
+                                            <input  asp-for="TwitterUrl" class="form-control" placeholder="https://x.com/...">
+                                            <span asp-validation-for="TwitterUrl" class="text-danger"></span>
+                                        </div>
+
+                                        <!-- يوتيوب -->
+                                        <div class="col-lg-4 col-md-6 col-12 mb-3">
+                                            <label for="YoutubeUrl" class="col-form-label">
+                                                @Localizer["YoutubeUrl"]
+                                            </label>
+                                            <input asp-for="YoutubeUrl" class="form-control" placeholder="https://www.youtube.com/...">
+                                            <span asp-validation-for="YoutubeUrl" class="text-danger"></span>
+                                        </div>
+
+                                        <!-- انستجرام -->
+                                        <div class="col-lg-4 col-md-6 col-12 mb-3">
+                                            <label for="InstagramUrl" class="col-form-label">
+                                                @Localizer["InstagramUrl"]
+                                            </label>
+                                            <input asp-for="InstagramUrl" class="form-control" placeholder="https://www.instagram.com/...">
+                                            <span asp-validation-for="InstagramUrl" class="text-danger"></span>
+                                        </div>
+
+                                        <!-- تيك توك -->
+                                        <div class="col-lg-4 col-md-6 col-12 mb-3">
+                                            <label for="TikTokUrl" class="col-form-label">
+                                                @Localizer["TikTokUrl"]
+                                            </label>
+                                            <input  asp-for="TikTokUrl" class="form-control" placeholder="https://www.tiktok.com/...">
+                                            <span asp-validation-for="TikTokUrl" class="text-danger"></span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- أزرار الإجراء -->
+                        <div class="col-12 d-flex justify-content-between mt-4">
+                            <div>
+                            </div>
+                            <div>
+                                <button type="submit" class="btn btn-rss me-2">
+                                    <i class="fas fa-save"></i> @(isEdit ? Localizer["Update"] : Localizer["Save"])
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <!-- تأكد من تحميل مكتبات التحقق -->
+    <script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+    <script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+
+    <script>
+        $(document).ready(function () {
+            // 🔹 تفعيل التحقق من الصحة على العميل
+            $.validator.unobtrusive.parse('#contactForm');
+                        initializeToasts();
+
+            // 🔹 تحميل المؤشر عند الإرسال
+            $('#contactForm').on('submit', function () {
+                if ($(this).valid()) {
+                    const btn = $(this).find('button[type="submit"]');
+                    btn.prop('disabled', true).html('<i class="fas fa-spinner fa-spin"></i> @Localizer["Saving"]...');
+                    return true;
+                } else {
+                    // إظهار جميع رسائل الخطأ
+                    showAllValidationErrors();
+                    return false;
+                }
+            });
+
+            // 🔹 دالة لعرض جميع أخطاء التحقق
+            function showAllValidationErrors() {
+                $('.field-validation-error').each(function() {
+                    const errorElement = $(this);
+                    if (errorElement.text().trim() !== '') {
+                        const inputElement = $('#' + errorElement.attr('data-valmsg-for'));
+                        inputElement.addClass('is-invalid');
+                    }
+                });
+            }
+
+            // 🔹 إزالة رسائل الخطأ عند الكتابة
+            $('input, textarea').on('input', function () {
+                const $this = $(this);
+                $this.removeClass('is-invalid');
+
+                // إزالة رسالة الخطأ المرتبطة بهذا الحقل
+                const errorSpan = $this.next('.text-danger');
+                if (errorSpan.length) {
+                    errorSpan.text('');
+                }
+            });
+
+            // 🔹 التحقق الإضافي لأرقام الهاتف
+            $('#Phone1, #Phone2').on('blur', function () {
+                const value = $(this).val().trim();
+                if (value && !/^[\+]?[0-9\s\-\(\)]{8,}$/.test(value)) {
+                    $(this).addClass('is-invalid');
+                    $(this).next('.text-danger').text('@Localizer["InvalidPhone"]');
+                }
+            });
+
+      
+        });
+    </script>
+}

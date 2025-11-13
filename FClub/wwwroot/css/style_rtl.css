@@ -1,0 +1,415 @@
+﻿/* إصلاحات شاملة لـ RTL */
+.rtl {
+    direction: rtl;
+    text-align: right;
+}
+
+    /* ========== إصلاح الـ Sidebar ========== */
+    .rtl .main-sidebar {
+        right: 0;
+        left: auto;
+        box-shadow: -2px 2px 2px 1px rgb(0 0 0 / 20%);
+    }
+
+    .rtl .sidebar {
+        direction: rtl;
+        text-align: right;
+    }
+
+    .rtl .sidebar-menu {
+        padding-right: 0;
+    }
+
+        .rtl .sidebar-menu .treeview-menu {
+            padding-right: 20px;
+            padding-left: 0;
+            color: #4b4b4b;
+        }
+
+    /* ========== إصلاح تمدد الـ Navbar ========== */
+    .rtl .navbar {
+        direction: rtl;
+        margin-right: 283px !important;
+        width: calc(100% - 270x) !important;
+        right: -8px !important;
+    }
+
+    .rtl .main-header {
+        right: 0;
+        left: auto;
+        width: calc(100% - 90px) !important;
+    }
+
+        .rtl .main-header .navbar {
+            width: calc(100% - 240px) !important;
+        }
+
+    .rtl .navbar-custom-menu {
+        left: 10px;
+        right: auto;
+    }
+
+    .rtl .navbar-nav {
+        float: right;
+    }
+
+    .rtl .navbar .nav-item {
+        float: right;
+    }
+
+    /* ========== إصلاح المحتوى الرئيسي ========== */
+    .rtl .content-wrapper {
+        margin-right: 270px !important;
+        margin-left: 15px !important; /* إضافة margin من اليسار */
+        width: calc(100% - 285px) !important; /* تعديل العرض */
+    }
+
+    .rtl .main-footer {
+        margin-right: 270px !important;
+        margin-left: 15px !important; /* إضافة margin من اليسار */
+        width: calc(100% - 285px) !important; /* تعديل العرض */
+        direction: rtl;
+        text-align: right;
+    }
+
+    /* ========== إصلاح ترتيب الأيقونات ========== */
+    .rtl .sidebar-menu li > a {
+        display: flex !important;
+        align-items: center;
+        justify-content: flex-start;
+        flex-direction: row-reverse;
+        padding: 12px 15px 12px 5px !important;
+        text-align: right;
+        position: relative;
+        font-weight: 500;
+        opacity: 0.9;
+        white-space: nowrap;
+        line-height: 25px;
+        font-size: 13px;
+    }
+
+        .rtl .sidebar-menu li > a > i {
+            float: none !important;
+            order: 2;
+            margin-left: 0 !important;
+            margin-right: 8px !important;
+            padding: 0 !important;
+        }
+
+        .rtl .sidebar-menu li > a > span {
+            order: 1;
+            flex: 1;
+            text-align: right;
+        }
+
+    /* إصلاح القوائم الفرعية */
+    .rtl .treeview-menu > li > a {
+        display: flex !important;
+        align-items: center;
+        justify-content: flex-end;
+        flex-direction: row-reverse;
+        padding: 5px 5px 5px 10px !important;
+        text-align: right;
+        font-size: 13px;
+        position: relative;
+    }
+
+        .rtl .treeview-menu > li > a > i {
+            float: none !important;
+            order: 2;
+            margin-left: 8px !important;
+            margin-right: 8px !important;
+            padding: 0 !important;
+            width: auto !important;
+        }
+
+        .rtl .treeview-menu > li > a > span {
+            order: 1;
+            flex: 1;
+            text-align: right;
+        }
+
+    /* ========== إصلاح الأسهم ========== */
+    .rtl .pull-right-container {
+        float: left !important;
+        left: 10px;
+        right: auto !important;
+    }
+
+    .rtl .fa-angle-right:before {
+        content: "\f104" !important;
+    }
+
+    .rtl .treeview.menu-open > a > .pull-right-container > .fa-angle-right {
+        transform: rotate(-90deg);
+    }
+
+    /* ========== إصلاحات أخرى ========== */
+    .rtl .logo-box {
+        justify-content: right;
+    }
+
+    .rtl .left-sperater {
+        margin: 10px 15px 10px 0;
+    }
+
+    .rtl .dropdown-menu {
+        text-align: right;
+        left: auto !important;
+        right: 0 !important;
+    }
+
+    .rtl .app-menu {
+        right: auto;
+        left: 0;
+    }
+
+/* ========== إصلاح الـ Media Queries ========== */
+@media (max-width: 767px) {
+    .rtl .content-wrapper,
+    .rtl .main-footer,
+    .rtl .navbar,
+    .rtl .main-header .navbar {
+        margin-right: 0 !important;
+        width: 100% !important;
+    }
+
+    .rtl .main-sidebar {
+        transform: translateX(100%);
+    }
+
+    .rtl .sidebar-open .main-sidebar {
+        transform: translateX(0);
+    }
+
+    .rtl .sidebar-open .content-wrapper,
+    .rtl .sidebar-open .main-footer,
+    .rtl .sidebar-open .navbar {
+        transform: translateX(-250px);
+    }
+}
+
+
+
+
+/* ✅ تعديل Toastr في اللغة العربية (RTL) */
+.rtl .toast {
+    direction: rtl;
+    text-align: right;
+}
+
+.rtl .modal-header .btn-close {
+    margin-left: 0;
+    margin-right: auto;
+}
+
+.rtl .toast-message {
+    padding-right: 10px;
+    padding-left: 35px;
+}
+
+.rtl .toast-success::before,
+.rtl .toast-error::before,
+.rtl.toast-info::before,
+.rtl .toast-warning::before {
+    margin-left: 10px;
+    margin-right: 0;
+}
+
+
+
+
+
+/* ========== إصلاح الخط العمودي للـ treeview في RTL ========== */
+.rtl .sidebar-menu > li.treeview > .treeview-menu::before {
+    position: absolute;
+    content: "";
+    width: 2px;
+    height: 0;
+    background: #e1f4ff;
+    top: -10px;
+    right: 30px;
+    left: auto;
+    -webkit-transition: height 0.5s;
+    transition: height 0.5s;
+    height: calc(100% - 8px);
+    z-index: 1;
+}
+
+/* ========== إصلاح الخط المنحني للروابط في RTL ========== */
+.rtl .treeview-menu > li > a::after {
+    position: absolute;
+    content: "";
+    top: 12%;
+    width: 13px;
+    height: 15px;
+    border-bottom-right-radius: 8px; /* الزاوية من اليمين */
+    border-top-right-radius: 0;
+    border-right: 2px solid #e1f4ff; /* الخط العمودي من اليمين */
+    border-bottom: 2px solid #e1f4ff;
+    border-left: none;
+    border-top: none;
+    right: 10px; /* تداخل مع الخط العمودي: 20px - 7px = 13px */
+    left: auto;
+    z-index: 2;
+}
+
+/* ========== إضافة الدائرة على جهة اليسار في RTL ========== */
+.rtl .treeview-menu > li > a::before {
+    position: absolute;
+    content: "";
+    top: 12%;
+    width: 6px;
+    height: 6px;
+    background: #e1f4ff;
+    border-radius: 50%;
+    left: auto; /* الدائرة على جهة اليسار */
+    right:20px;
+    z-index: 3;
+    margin-top:4px;
+}
+
+/* ========== تحسينات إضافية للـ RTL ========== */
+.rtl .treeview-menu {
+    /*padding-right: 30px !important;
+    padding-left: 35px !important;*/ /* مساحة إضافية من اليسار للدائرة */
+}
+
+    .rtl .treeview-menu > li > a {
+        position: relative;
+        padding-right: 25px !important;
+        padding-left: 40px !important; /* مساحة أكبر من اليسار للدائرة */
+    }
+
+    /* ========== إصلاح للعناصر النشطة في RTL ========== */
+    .rtl .treeview-menu > li.active > a::after {
+        border-right-color: #e1f4ff;
+        border-bottom-color: #e1f4ff;
+    }
+
+    .rtl .treeview-menu > li.active > a::before {
+        background: #e1f4ff;
+    }
+
+/*========== تأثيرات hover للـ RTL ==========*/
+.rtl .sidebar-menu > li.treeview > .treeview-menu::before:hover {
+    color: #e1f4ff;
+}
+.rtl .treeview-menu > li > a:hover::after {
+    border-right-color: #e1f4ff;
+    border-bottom-color: #e1f4ff;
+    transition: all 0.3s ease;
+}
+
+.rtl .treeview-menu > li > a:hover::before {
+    background: #e1f4ff;
+    transition: all 0.3s ease;
+}
+
+    /* ========== تحسين التوسيط للدائرة ========== */
+    .rtl .treeview-menu > li > a::before {
+        top: 50%;
+        transform: translateY(-50%);
+    }
+
+    .rtl .treeview-menu > li > a::after {
+        top: 50%;
+        transform: translateY(-50%);
+    }
+
+/* ========== إصلاح للشاشات الصغيرة في RTL ========== */
+@media (max-width: 767px) {
+    .rtl .sidebar-menu > li.treeview > .treeview-menu::before {
+        right: 15px;
+    }
+
+    .rtl .treeview-menu > li > a::after {
+        right: 8px; /* تداخل أقل في الشاشات الصغيرة */
+        width: 11px;
+        height: 13px;
+    }
+
+    .rtl .treeview-menu > li > a::before {
+        left: 10px; /* تقليل المسافة في الشاشات الصغيرة */
+        width: 5px;
+        height: 5px;
+    }
+
+    .rtl .treeview-menu {
+        padding-right: 20px !important;
+        padding-left: 25px !important;
+    }
+
+        .rtl .treeview-menu > li > a {
+            padding-right: 20px !important;
+            padding-left: 30px !important;
+        }
+}
+.slider_content.text-right {
+    margin-right: 0;
+    margin-left: auto;
+    padding-right: 50px;
+    padding-left: 0;
+}
+
+.slider_content.text-left {
+    margin-left: 0;
+    margin-right: auto;
+    padding-left: 50px;
+    padding-right: 0;
+}
+
+.rtl .theme-btn.one svg {
+    transform: rotate(180deg);
+    margin-right: 8px;
+    margin-left: 0;
+}
+
+/* ضبط المسافات للزر */
+.theme-btn.one {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+.rtl .theme-btn.one {
+    flex-direction: row-reverse;
+}
+
+.footer-copyright {
+    width: calc(100% - 283x) !important;
+}
+/* تصميم custom checkboxes بدون iCheck */
+.custom-checkbox {
+    width: 18px;
+    height: 18px;
+    margin-right: 8px;
+    vertical-align: middle;
+    cursor: pointer;
+}
+
+.permission-item label {
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    padding: 8px;
+    border-radius: 4px;
+    transition: all 0.2s;
+}
+
+    .permission-item label:hover {
+        background-color: #e9ecef;
+    }
+
+.permission-item input:checked + label {
+    background-color: #e7f3ff;
+    font-weight: bold;
+}
+.content .dataTables_info {
+    padding-right: 0px;
+    display:flex;
+    align-items:start;
+
+}
+.dataTables_info{
+    margin-bottom:30px;
+}

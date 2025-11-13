@@ -1,0 +1,481 @@
+﻿@using FClub.Application.Common
+@using FClub.Domain.DTOS.User
+@model PagedResult<UserResponse>
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IAppLocalizer Localizer
+@{
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+@* 
+<style>
+    /* تنسيقات مخصصة للجدول والتخطيط */
+    .table-container {
+        background: #fff;
+        border-radius: 8px;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        overflow: hidden;
+    }
+
+    /* إصلاح عرض الجدول */
+    #userTable {
+        width: 100% !important;
+        table-layout: fixed;
+        margin: 0;
+        border-collapse: collapse;
+    }
+
+        /* تحديد عرض الأعمدة */
+        #userTable th:nth-child(1),
+        #userTable td:nth-child(1) {
+            width: 30% !important;
+            padding: 12px 8px;
+        }
+
+        #userTable th:nth-child(2),
+        #userTable td:nth-child(2) {
+            width: 40% !important;
+            padding: 12px 8px;
+        }
+
+        #userTable th:nth-child(3),
+        #userTable td:nth-child(3) {
+            width: 30% !important;
+            padding: 12px 8px;
+            text-align: center;
+        }
+
+    /* منع التمرير الأفقي */
+    .table-responsive-custom {
+        overflow-x: hidden !important;
+        width: 100%;
+    }
+
+    /* إصلاح تنسيق قائمة التحكم */
+    .control-menu {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        padding: 0;
+        margin: 0;
+        list-style: none;
+        flex-wrap: nowrap;
+    }
+
+        .control-menu li {
+            display: inline-block;
+        }
+
+        .control-menu a {
+            display: inline-block;
+            padding: 4px;
+        }
+
+    .icon-bg {
+        width: 32px;
+        height: 32px;
+        border-radius: 6px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #f8f9fa;
+        transition: all 0.3s ease;
+    }
+
+        .icon-bg:hover {
+            background: #007bff;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+    /* إصلاح الترقيم */
+    .pagination-container {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        padding: 15px;
+        background: #f8f9fa;
+        border-top: 1px solid #dee2e6;
+    }
+
+    @@media (min-width: 768px) {
+        .pagination-container {
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: center;
+        }
+    }
+
+    .pagination-info {
+        text-align: center;
+        font-size: 14px;
+        color: #6c757d;
+    }
+
+    @@media (min-width: 768px) {
+        .pagination-info {
+            text-align: left;
+        }
+    }
+
+    .pagination-custom {
+        margin: 0;
+        justify-content: center;
+    }
+
+    @@media (min-width: 768px) {
+        .pagination-custom {
+            justify-content: flex-end;
+        }
+    }
+
+    .page-link {
+        border: 1px solid #dee2e6;
+        color: #007bff;
+        padding: 6px 12px;
+        margin: 0 2px;
+        border-radius: 4px;
+    }
+
+    .page-item.active .page-link {
+        background-color: #007bff;
+        border-color: #007bff;
+    }
+
+    .page-item.disabled .page-link {
+        color: #6c757d;
+        pointer-events: none;
+    }
+
+    /* تحسين المظهر العام */
+    .box {
+        border: none;
+        border-radius: 8px;
+        overflow: hidden;
+    }
+
+    .box-head {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 20px 0;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .bubbles {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+    }
+
+    .bubble {
+        position: absolute;
+        background: rgba(255,255,255,0.1);
+        border-radius: 50%;
+        animation: float 15s infinite linear;
+    }
+
+    @@keyframes float {
+        0% {
+            transform: translateY(0) rotate(0deg);
+        }
+
+        100% {
+            transform: translateY(-1000%) rotate(360deg);
+        }
+    }
+
+    /* تنسيق الصفوف */
+    .table-striped tbody tr:nth-of-type(odd) {
+        background-color: rgba(0,0,0,0.02);
+    }
+
+    .table-hover tbody tr:hover {
+        background-color: rgba(0,123,255,0.1);
+    }
+
+    /* تحسين النصوص */
+    .fw-500 {
+        font-weight: 500;
+    }
+
+    .text-truncate {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    /* تحسين الشعارات */
+    .quick-link {
+        background: rgba(255,255,255,0.2);
+        padding: 8px 16px;
+        border-radius: 6px;
+        backdrop-filter: blur(10px);
+    }
+
+    /* زر الإضافة */
+    .btn-rss {
+        background: linear-gradient(45deg, #ff6b6b, #ee5a24);
+        border: none;
+        color: white;
+        padding: 10px 20px;
+        border-radius: 6px;
+        font-weight: 500;
+        transition: all 0.3s ease;
+    }
+
+        .btn-rss:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(238, 90, 36, 0.3);
+        }
+</style> *@
+
+<div class="row">
+    <div class="col-12">
+        <div class="box-head">
+            <div class="box-body-head">
+                <ul class="bubbles">
+                    <li class="bubble" style="left: 10%; width: 40px; height: 40px; animation-delay: 0s;"></li>
+                    <li class="bubble" style="left: 20%; width: 20px; height: 20px; animation-delay: 2s;"></li>
+                    <li class="bubble" style="left: 30%; width: 30px; height: 30px; animation-delay: 4s;"></li>
+                    <li class="bubble" style="left: 40%; width: 25px; height: 25px; animation-delay: 6s;"></li>
+                    <li class="bubble" style="left: 50%; width: 35px; height: 35px; animation-delay: 8s;"></li>
+                    <li class="bubble" style="left: 60%; width: 15px; height: 15px; animation-delay: 10s;"></li>
+                    <li class="bubble" style="left: 70%; width: 28px; height: 28px; animation-delay: 12s;"></li>
+                    <li class="bubble" style="left: 80%; width: 22px; height: 22px; animation-delay: 14s;"></li>
+                    <li class="bubble" style="left: 90%; width: 32px; height: 32px; animation-delay: 16s;"></li>
+                </ul>
+                <div class="clearfix">
+                    <div class="row">
+                        <div class="col-md-3 col-12 d-flex align-items-center">
+                            <h4 class="text-capitalize">
+                                <span class="quick-link">
+                                    <b><i class="fa-solid fa-users me-2"></i>@Localizer["UserManagement"]</b>
+                                </span>
+                            </h4>
+                        </div>
+
+                        <div class="col-md-9 col-12 d-flex justify-content-md-end justify-content-start">
+                            <a asp-action="Register" asp-controller="Account" asp-area="Admin" class="btn btn-rss">
+                                <i class="fa-solid fa-user-plus me-2"></i>@Localizer["AddNewUser"]
+                            </a>
+                        </div>
+                    </div>
+                </div>
+   
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="box table-container">
+            <form class="inline-form" method="post" action="@Url.Action("ChangeStatus")">
+                @Html.AntiForgeryToken()
+
+                <div class="box-body p-0">
+                    <div class="table-responsive-custom">
+                        <!-- Modal لحذف المحدد -->
+                        <div class="modal fade" id="deleteSelectedModal" tabindex="-1" aria-labelledby="deleteSelectedModalLabel" aria-hidden="true">
+                            <div class="modal-dialog">
+                                <div class="modal-content">
+                                    <div class="modal-header">
+                                        <h5 class="modal-title" id="deleteSelectedModalLabel">@Localizer["DeleteData"]</h5>
+                                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                    </div>
+                                    <div class="modal-body">
+                                        @Localizer["DeleteSelectedConfirmation"]
+                                    </div>
+                                    <div class="modal-footer text-end">
+                                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@Localizer["Cancel"]</button>
+                                        <input type="submit" name="del_all" value="@Localizer["ConfirmDelete"]" class="btn btn-danger">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="container-fluid p-0">
+                            <table id="userTable" class="table table-hover table-striped mb-0 text-center">
+                                <thead class="table-primary">
+                                    <tr>
+                                        <th scope="col" class="py-3">@Localizer["Name"]</th>
+                                        <th scope="col" class="py-3">@Localizer["Email"]</th>
+                                        <th scope="col" class="py-3">@Localizer["Actions"]</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @if (Model?.Items != null && Model.Items.Any())
+                                    {
+                                        foreach (var user in Model.Items)
+                                        {
+                                            <tr id="tr_@user.Id" class="align-middle">
+                                                <td>
+                                                    <div class="d-flex flex-column">
+                                                        <h6 class="fw-500 mb-1">@user.UserName</h6>
+                                                        <small class="text-muted">@user.FullName</small>
+                                                    </div>
+                                                </td>
+
+                                                <td>
+                                                    <span class="text-truncate d-inline-block" style="max-width: 100%;" title="@user.Email">
+                                                        @user.Email
+                                                    </span>
+                                                </td>
+
+                                                <td>
+                                                    <ul class="control-menu">
+                                                        <li>
+                                                            <a asp-action="Edit" asp-controller="Identity" asp-route-id="@user.Id" asp-area="Admin" title="@Localizer["Edit"]" class="text-primary">
+                                                                <div class="icon-bg">
+                                                                    <i class="fa-solid fa-pen-to-square"></i>
+                                                                </div>
+                                                            </a>
+                                                        </li>
+
+                                                        <li>
+                                                            <a data-bs-toggle="modal" data-bs-target="#deleteModal_@user.Id" title="@Localizer["Delete"]" class="text-danger">
+                                                                <div class="icon-bg">
+                                                                    <i class="fa-solid fa-trash-can"></i>
+                                                                </div>
+                                                            </a>
+                                                        </li>
+                                                    </ul>
+
+                                                    <!-- Modal لحذف مستخدم فردي -->
+                                                    <div class="modal fade" id="deleteModal_@user.Id" tabindex="-1" aria-labelledby="deleteModalLabel_@user.Id" aria-hidden="true">
+                                                        <div class="modal-dialog modal-dialog-centered">
+                                                            <div class="modal-content">
+                                                                <div class="modal-header">
+                                                                    <h5 class="modal-title" id="deleteModalLabel_@user.Id">@Localizer["DeleteUser"]</h5>
+                                                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                                                </div>
+                                                                <div class="modal-body text-center">
+                                                                    <p>@Localizer["DeleteUserConfirmation"]</p>
+                                                                    <p class="text-muted text-center"><strong>@user.UserName</strong> (@user.Email)</p>
+                                                                </div>
+                                                                <div class="modal-footer justify-content-center">
+                                                                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@Localizer["Cancel"]</button>
+                                                                    <form asp-action="Delete" asp-controller="Identity" asp-area="Admin" asp-route-id="@user.Id" method="post" class="d-inline">
+                                                                        @Html.AntiForgeryToken()
+                                                                        <button class="btn btn-danger" type="submit">
+                                                                            <i class="fa-solid fa-trash me-2 ms-2"></i>@Localizer["ConfirmDelete"]
+                                                                        </button>
+                                                                    </form>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        }
+                                    }
+                                    else
+                                    {
+                                        <tr>
+                                            <td colspan="3" class="text-center py-5">
+                                                <div class="text-muted">
+                                                    <i class="fa-solid fa-users-slash fa-3x mb-3"></i>
+                                                    <h5>@Localizer["NoUserData"]</h5>
+                                                    <p class="mb-0">@Localizer["AddNewUsersToGetStarted"]</p>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+
+                            <!-- الترقيم -->
+                            @if (Model != null && Model.TotalCount > 0)
+                            {
+                                <div class="row mt-3">
+                                    <div class="col-md-6">
+                                        <div class="dataTables_info m-0" id="example_info" role="status" aria-live="polite">
+                                            <div class="dataTables_info p-0" id="example_info" role="status" aria-live="polite">
+                                                @($"{Localizer["ShowingEntries"]} {(Model.PageNumber - 1) * Model.PageSize + 1} {Localizer["To"]} {Math.Min(Model.PageNumber * Model.PageSize, Model.TotalCount)} {Localizer["From"]} {Model.TotalCount} {Localizer["Entries"]}")
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="dataTables_paginate paging_simple_numbers" id="example_paginate">
+                                            <ul class="pagination justify-content-end ms-2 me-2">
+                                                <li class="paginate_button page-item @(Model.HasPrevious ? "" : "disabled")">
+                                                    <a href="@Url.Action("Index", new { pageNumber = Model.PageNumber - 1, pageSize = Model.PageSize, searchTerm = ViewBag.SearchTerm, isActive = ViewBag.IsActive, gender = ViewBag.Gender })"
+                                                       class="page-link">@Localizer["Previous"]</a>
+                                                </li>
+
+                                                @for (int i = 1; i <= Model.TotalPages; i++)
+                                                {
+                                                    <li class="paginate_button page-item @(i == Model.PageNumber ? "active" : "")">
+                                                        <a href="@Url.Action("Index", new { pageNumber = i, pageSize = Model.PageSize, searchTerm = ViewBag.SearchTerm, isActive = ViewBag.IsActive, gender = ViewBag.Gender })"
+                                                           class="page-link">@i</a>
+                                                    </li>
+                                                }
+
+                                                <li class="paginate_button page-item @(Model.HasNext ? "" : "disabled")">
+                                                    <a href="@Url.Action("Index", new { pageNumber = Model.PageNumber + 1, pageSize = Model.PageSize, searchTerm = ViewBag.SearchTerm, isActive = ViewBag.IsActive, gender = ViewBag.Gender })"
+                                                       class="page-link">@Localizer["Next"]</a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@* @section Scripts {
+    <script>
+        // تحسين تخطيط الجدول بعد التحميل
+        document.addEventListener('DOMContentLoaded', function() {
+            // إصلاح عرض الجدول
+            const table = document.getElementById('userTable');
+            if (table) {
+                table.style.width = '100%';
+                table.style.tableLayout = 'fixed';
+            }
+
+            // منع التمرير الأفقي غير الضروري
+            const tableResponsive = document.querySelector('.table-responsive-custom');
+            if (tableResponsive) {
+                tableResponsive.style.overflowX = 'hidden';
+            }
+
+            // تحسين عرض النصوص الطويلة
+            const emailCells = document.querySelectorAll('#userTable td:nth-child(2) span');
+            emailCells.forEach(cell => {
+                if (cell.scrollWidth > cell.clientWidth) {
+                    cell.setAttribute('title', cell.textContent);
+                }
+            });
+        });
+
+        // تحسين التخطيط عند تغيير حجم النافذة
+        window.addEventListener('resize', function() {
+            const tableResponsive = document.querySelector('.table-responsive-custom');
+            if (tableResponsive && tableResponsive.scrollWidth <= tableResponsive.clientWidth) {
+                tableResponsive.style.overflowX = 'hidden';
+            }
+        });
+
+        // تأثيرات تفاعلية للأيقونات
+        document.querySelectorAll('.icon-bg').forEach(icon => {
+            icon.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-2px) scale(1.1)';
+            });
+
+            icon.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+    </script>
+} *@

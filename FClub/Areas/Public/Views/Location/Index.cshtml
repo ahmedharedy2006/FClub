@@ -1,0 +1,61 @@
+﻿@using FClub.Application.Common
+@using FClub.Areas.Public.VM
+@using System.Globalization
+@using FClub.Domain.Enums
+@using Microsoft.AspNetCore.Localization
+@inject IAppLocalizer Localizer
+@model HomeViewModel
+
+@{
+    Layout = "_layout_Client";
+    ViewData["Title"] = Localizer["OurLocation"];
+    ViewData["Description"] = "Welcome to Fujairah Science Club - Empowering scientific creativity and innovation";
+
+    var requestCulture = Context.Features.Get<IRequestCultureFeature>();
+    var currentCulture = requestCulture?.RequestCulture.Culture.Name ?? "en";
+    var isArabic = currentCulture.StartsWith("ar");
+    var textDirection = isArabic ? "rtl" : "ltr";
+    var contentAlignment = isArabic ? "content_right" : "content_left";
+    var rowAlignment = isArabic ? "flex-row-reverse" : "";
+    var managersWordTranslation = Model.AboutUs?.Translations?
+      .FirstOrDefault(t => t.LanguageCode == currentCulture);
+    ViewData["LayoutData"] = new LayoutViewModel
+    {
+        TopBarInfo = Model.TopBarInfo,
+        ContactSection = Model.ContactSection
+    };
+}
+                <section class="p-relative">
+                    <div class="pd_top_50"></div>
+                    <div class="container">
+                        @* <div class="row">
+                            <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-xs-12 contact_form_box_all type_four">
+                                <div class="map-container">
+                                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3612.1818467419093!2d56.31178247595843!3d25.12954223443656!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ef4f8a27294264f%3A0x1c8d26912cb2c0b5!2sFujairah%20Science%20Club!5e0!3m2!1sen!2seg!4v1760184092315!5m2!1sen!2seg" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                                </div>
+                            </div>
+                        </div> *@
+                        <div class="row">
+                            <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-xs-12 contact_form_box_all type_four">
+                                <div class="map-container">
+                                    @{
+                                        var mapUrl = !string.IsNullOrEmpty(Model.ContactSection.GoogleMapUrl) &&
+                                        Model.ContactSection.GoogleMapUrl.Contains("google.com/maps/embed") ?
+                                        Model.ContactSection.GoogleMapUrl :
+                                        "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3612.1818467419093!2d56.31178247595843!3d25.12954223443656!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ef4f8a27294264f%3A0x1c8d26912cb2c0b5!2sFujairah%20Science%20Club!5e0!3m2!1sen!2seg!4v1760184092315!5m2!1sen!2seg";
+                                    }
+
+                                    <iframe src="@mapUrl"
+                                            width="600"
+                                            height="450"
+                                            style="border:0;"
+                                            allowfullscreen=""
+                                            loading="lazy"
+                                            referrerpolicy="no-referrer-when-downgrade">
+                                    </iframe>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="pd_bottom_50"></div>
+                </section>

@@ -1,0 +1,198 @@
+﻿@model IEnumerable<Microsoft.AspNetCore.Identity.IdentityRole>
+@using FClub.Application.Common
+@using Microsoft.AspNetCore.Identity
+@inject IAppLocalizer Localizer
+
+@{
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+<section class="content">
+    <div class="row">
+        <div class="col-12">
+            <div class="box-head">
+                <div class="box-body-head">
+                    <ul class="bubbles">
+                        <li class="bubble"></li>
+                        <li class="bubble"></li>
+                        <li class="bubble"></li>
+                        <li class="bubble"></li>
+                        <li class="bubble"></li>
+                        <li class="bubble"></li>
+                        <li class="bubble"></li>
+                        <li class="bubble"></li>
+                        <li class="bubble"></li>
+                        <li class="bubble"></li>
+                        <li class="bubble"></li>
+                        <li class="bubble"></li>
+                        <li class="bubble"></li>
+                        <li class="bubble"></li>
+                        <li class="bubble"></li>
+                        <li class="bubble"></li>
+                        <li class="bubble"></li>
+                        <li class="bubble"></li>
+                        <li class="bubble"></li>
+                        <li class="bubble"></li>
+                    </ul>
+
+                    <div class="clearfix">
+                        <div class="row">
+                            <div class="col-12">
+                                <h4 class="text-capitalize">
+                                    <span class="quick-link">
+                                        @Localizer["AdminGroups"]
+                                    </span>
+                                </h4>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-12">
+            <div class="box">
+                <div class="row box-body">
+                    <div class="col-12">
+                        <div class="row">
+                            <div class="col-12">
+                                <div class="box-headerx pb-1 pl-0">
+                                    <h4 class="box-title text-capitalize">
+                                        @Localizer["AddGroup"]
+                                    </h4>
+                                </div>
+                                <div class="form-content mb-20">
+                                    <div class="row box-bodyx">
+                                        <div class="col-12">
+                                            <form asp-action="Create" method="POST" enctype="multipart/form-data">
+                                                @Html.AntiForgeryToken()
+                                                <input type="hidden" name="Id" value="@ViewBag.RoleId" />
+                                                <div class="row">
+                                                    <div class="col-xl-11 col-md-10 col-9">
+                                                        <label for="role" class="col-form-label">@Localizer["Group"]</label>
+                                                        <input type="text" name="RoleName" class="form-control" value="@ViewBag.RoleName" id="role" required placeholder="@Localizer["GroupPlaceholder"]">
+                                                    </div>
+                                                    <div class="col-xl-1 col-md-2 col-3 d-flex align-items-end justify-content-end">
+                                                        <button type="submit" class="btn btn-rss">
+                                                            @(ViewBag.RoleId == null ? Localizer["Add"] : Localizer["Edit"])
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                            </form>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12">
+                        <div class="box-headerx pb-1">
+                            <h4 class="box-title">@Localizer["AdminGroupsList"]</h4>
+                        </div>
+                        <div class="table-responsive">
+                            <table id="rolesTable" class="table table mb-0 text-center table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>@Localizer["Number"]</th>
+                                        <th>@Localizer["Name"]</th>
+                                        <th>@Localizer["Controls"]</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @{
+                                        int counter = 1;
+                                    }
+                                    @foreach (var role in Model)
+                                    {
+                                        <tr id="tr_@role.Id">
+                                            <td>@counter</td>
+                                            <td>
+                                                <h5 class="fw-500 my-0">@role.Name</h5>
+                                            </td>
+                                            <td>
+                                                <ul class="control-menu">
+                                                    @if (role.Name != "SuperAdmin" || role.Name != "Admin")
+                                                    {
+                                                        <li>
+                                                            <a asp-action="Index" asp-route-id="@role.Id" title="@Localizer["Edit"]">
+                                                                <div class="icon-bg">
+                                                                    <i class="fa-solid fa-pen-to-square"></i>
+                                                                </div>
+                                                            </a>
+                                                        </li>
+                                                        <li>
+                                                            
+                                                            <a href="#" style="color: red" data-bs-toggle="modal" data-bs-target="#deleteModal_@role.Id" title="@Localizer["Delete"]">
+                                                                <div class="icon-bg">
+                                                                    <i class="fa-solid fa-trash-can"></i>
+                                                                </div>
+                                                            </a>
+                                                            
+                                                        </li>
+                                                    }
+                                                    <li>
+                                                        <a asp-controller="Permissions" asp-action="Index" asp-area="Admin" asp-route-id="@role.Id" style="color:#FFD43B" title="@Localizer["Permissions"]">
+                                                            <div class="icon-bg">
+                                                                <i class="fa-solid fa-key"></i>
+                                                            </div>
+                                                        </a>
+                                                    </li>
+                                                </ul>
+
+                                                <!-- Delete Modal -->
+                                                @if (role.Name != "super admin")
+                                                {
+                                                    <div class="modal fade" id="deleteModal_@role.Id" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
+                                                        <div class="modal-dialog">
+                                                            <div class="modal-content">
+                                                                <div class="modal-header">
+                                                                    <h5 class="modal-title" id="deleteModalLabel">@Localizer["DeleteData"]</h5>
+                                                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="@Localizer["Close"]"></button>
+                                                                </div>
+                                                                <div class="modal-body">
+                                                                    @string.Format(Localizer["ConfirmDeleteGroup"], role.Name)
+                                                                </div>
+                                                                <div class="modal-footer text-end">
+                                                                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@Localizer["Close"]</button>
+                                                                    <form asp-action="Delete" method="post" style="display: inline;">
+                                                                        @Html.AntiForgeryToken()
+                                                                        <input type="hidden" name="id" value="@role.Id" />
+                                                                        <button type="submit" class="btn btn-danger">@Localizer["ConfirmDelete"]</button>
+                                                                    </form>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                }
+                                            </td>
+                                        </tr>
+                                        counter++;
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            $('#rolesTable').DataTable({
+                language: {
+                    url: '//cdn.datatables.net/plug-ins/1.13.6/i18n/ar.json'
+                },
+                dom: 'Bfrtip',
+                buttons: [
+                    'copy', 'csv', 'excel', 'pdf', 'print'
+                ]
+            });
+        });
+    </script>
+}

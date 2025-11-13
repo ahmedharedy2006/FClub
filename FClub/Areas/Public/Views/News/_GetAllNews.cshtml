@@ -1,0 +1,118 @@
+﻿@* @using FClub.Application.Common
+@using FClub.Areas.Public.VM
+@using Microsoft.AspNetCore.Localization
+@inject IAppLocalizer Localizer
+@model NewsPartialViewModel
+
+@{
+    var requestCulture = Context.Features.Get<IRequestCultureFeature>();
+    var currentCulture = requestCulture?.RequestCulture.Culture.Name ?? "en";
+    var isArabic = currentCulture.StartsWith("ar");
+}
+
+<section class="p-relative">
+    <div class="container">
+        <div class="row">
+            <div class="service_section grid_all three_column news_wrapper_grid dark_color">
+                <div class="grid_show_case grid_layout clearfix">
+                    @if (Model.News?.Items != null && Model.News.Items.Any())
+                    {
+                        @foreach (var item in Model.News.Items)
+                        {
+                            var arabicTranslation = item.Translations?.FirstOrDefault(t => t.LanguageCode == "ar");
+                            var englishTranslation = item.Translations?.FirstOrDefault(t => t.LanguageCode == "en");
+
+                            var displayTitle = isArabic ?
+                            (arabicTranslation?.Title ?? "لا يوجد عنوان عربي") :
+                            (englishTranslation?.Title ?? "No English Title");
+
+                            var displayDescription = isArabic ?
+                            (arabicTranslation?.Description ?? "لا يوجد مقال مكتوبه ب الللغه العربيه") :
+                            (englishTranslation?.Description ?? "Not found");
+
+                            <div class="grid_box _card">
+                                <div class="service_post style_four">
+                                    <div class="image_box">
+                                        <div class="icon_box">
+                                            <div class="text-three">@item.CreatedAt.ToString("dd")</div>
+                                            <div class="text-five">@item.CreatedAt.ToString("MMM")</div>
+                                        </div>
+                                        @if (!string.IsNullOrEmpty(item.ImageUrl))
+                                        {
+                                            <img src="@item.ImageUrl" class="img-fluid" alt="@displayTitle" loading="lazy">
+                                        }
+                                        else
+                                        {
+                                            <img src="~/assets/images/news.jpg" class="img-fluid" alt="default image" loading="lazy">
+                                        }
+                                    </div>
+                                    <div class="content_in_box">
+                                        <div class="content_box">
+                                            <h2 class="title_service">
+                                                <a target="_self" href="@Url.Action("Details", "News", new { id = item.Id })">
+                                                    @(!string.IsNullOrEmpty(displayTitle) ? displayTitle : "No Title")
+                                                </a>
+                                            </h2>
+                                            <p class="short_desc">
+                                                @if (!string.IsNullOrEmpty(displayDescription))
+                                                {
+                                                    @if (displayDescription.Length > 100)
+                                                    {
+                                                        @displayDescription.Substring(0, 100)
+                                                        <text>...</text>
+                                                    }
+                                                    else
+                                                    {
+                                                        @displayDescription
+                                                    }
+                                                }
+                                                else
+                                                {
+                                                    <text>@Localizer["NoDescriptionAvailable"]</text>
+                                                }
+                                            </p>
+                                            <a target="_self" href="@Url.Action("Details", "News", new { id = item.Id })" class="read-more-link">
+                                                @Localizer["ReadMore"] <i class="icon-right-arrow-long"></i>
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    }
+                    else
+                    {
+                        <div class="col-12">
+                            <div class="no-results">
+                                <h3>@Localizer["NoNewsFound"]</h3>
+                                <p>@Localizer["TryDifferentSearch"]</p>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <!-- Pagination -->
+        @if (Model.News != null && Model.News.TotalPages > 1)
+        {
+            <div class="row">
+                <div class="col-12">
+                    <nav aria-label="News pagination">
+                        <ul class="pagination justify-content-center">
+                            @for (int i = 1; i <= Model.News.TotalPages; i++)
+                            {
+                                <li class="page-item @(i == Model.News.PageNumber ? "active" : "")">
+                                    <a class="page-link"
+                                       href="#"
+                                       data-page="@i">@i</a>
+                                </li>
+                            }
+                        </ul>
+                    </nav>
+                </div>
+            </div>
+        }
+    </div>
+    <div class="pd_top_35"></div>
+</section> *@

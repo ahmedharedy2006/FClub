@@ -1,0 +1,194 @@
+﻿@using FClub.Application.Common
+@using FClub.Areas.Public.VM
+@using Microsoft.AspNetCore.Http.Extensions
+@using Microsoft.AspNetCore.Localization
+@inject IAppLocalizer Localizer
+@model PhotoGalleryViewModel
+
+@{
+    Layout = "_layout_Client";
+    ViewData["Title"] = Localizer["PhotoGallery"];
+
+    var breadcrumbs = new List<Breadcrumb>
+    {
+        new Breadcrumb { Text = Localizer["MediaCenter"], IsActive=true, Url = Url.Action("Index", "MediaCenter") },
+    };
+    ViewData["Breadcrumbs"] = breadcrumbs;
+
+    ViewData["LayoutData"] = new LayoutViewModel
+    {
+        TopBarInfo = Model.TopBarInfo,
+        ContactSection = Model.ContactSection
+    };
+
+    var requestCulture = Context.Features.Get<IRequestCultureFeature>();
+    var currentCulture = requestCulture?.RequestCulture.Culture.Name ?? "en";
+    var isArabic = currentCulture.StartsWith("ar");
+
+
+}
+
+
+
+
+
+                    <div class="pd_top_50"></div>
+
+               
+                <section class="p-relative">
+                    <div class="container">
+                        <div class="row">
+                            @if (Model?.Albums?.Items != null && Model.Albums.Items.Any())
+                            {
+                                @foreach (var album in Model.Albums.Items)
+                                {
+                                   
+
+                                    var displayTitle = isArabic ?
+                                    (album.TitleAr ?? "لا يوجد عنوان عربي") :
+                                    (album.TitleAr?? "No English Title");
+
+                                  
+
+                                    <div class="project-wrapper grid-item col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                                        <div class="project_post style_eight">
+                                            <div class="inner_box">
+                                                <div class="image_box" style="background-image: url(/assets/images/bg-album.webp);">
+                                                    @if (!string.IsNullOrEmpty(album.CoverImageUrl))
+                                                    {
+                                                        <img width="746" height="497" src="@album.CoverImageUrl" class="img-fluid" alt="@displayTitle">
+                                                    }
+                                                    else
+                                                    {
+                                                        <img width="746" height="497" src="/assets/images/projects/project-2-img.jpg" class="img-fluid" alt="default album image">
+                                                    }
+                                                    @if (!string.IsNullOrEmpty(album.CoverImageUrl))
+                                                    {
+                                                        <a aria-label="zoom" data-fancybox="gallery" href="@album.CoverImageUrl">
+                                                            <span class="icon-plus zoom_icon"></span>
+                                                        </a>
+                                                    }
+                                                    else
+                                                    {
+                                                        <a aria-label="zoom" data-fancybox="gallery" href="/assets/images/projects/project-2-img.jpg">
+                                                            <span class="icon-plus zoom_icon"></span>
+                                                        </a>
+                                                    }
+                                                </div>
+                                                <div class="content_box">
+                                                    <h2 class="title_pro">
+                                                        <a href="@Url.Action("Details", "MediaCenter", new { id = album.Id })" rel="" target="_self">
+                                                            @(!string.IsNullOrEmpty(displayTitle) ? displayTitle : "No Title")
+                                                        </a>
+                                                    </h2>
+                                                    <a class="arrow_btn" target="_self" aria-label="View Album" href="@Url.Action("Details", "MediaCenter", new { id = album.Id })">
+                                                        <span class="icon-folder"></span>
+                                                    </a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                }
+                            }
+                            else
+                            {
+                                <div class="col-12">
+                                    <div class="no-results text-center">
+                                        <h3>@Localizer["NoAlbumsFound"]</h3>
+                                        <p>@Localizer["NoPhotoAlbumsAvailable"]</p>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                    <div class="pd_bottom_25"></div>
+                </section>
+
+                <!-- Pagination -->
+                @if (Model.Albums != null && Model.Albums.TotalPages > 1)
+                {
+                    <section class="bg_op_1" style="background-image: url(/assets/images/bg-footer-01.webp);">
+                        <div class="container">
+                            <div class="row">
+                                <div id="pag-cover">
+                                    <div id="pg-links">
+                                        <!-- السهم الأيسر -->
+                                        <div class="td arr-cover">
+                                            @if (Model.Albums.PageNumber > 1)
+                                            {
+                                                <div class="arrow" id="l-arrow" data-page="@(Model.Albums.PageNumber - 1)">
+                                                    <i class="icon-left-arrow"></i>
+                                                </div>
+                                            }
+                                            else
+                                            {
+                                                <div class="arrow" style="opacity:0.5; cursor:not-allowed;">
+                                                    <i class="icon-left-arrow"></i>
+                                                </div>
+                                            }
+                                        </div>
+
+                                        <!-- أرقام الصفحات -->
+                                        <div class="td">
+                                            <div id="links">
+                                                @{
+                                                    int startPage = Math.Max(1, Model.Albums.PageNumber - 2);
+                                                    int endPage = Math.Min(Model.Albums.TotalPages, Model.Albums.PageNumber + 2);
+
+                                                    if (startPage > 1)
+                                                    {
+                                                        <div class="pg-link" data-page="1">
+                                                            <span>1</span>
+                                                        </div>
+                                                        if (startPage > 2)
+                                                        {
+                                                            <div class="pg-link" style="cursor:default;">
+                                                                <span>...</span>
+                                                            </div>
+                                                        }
+                                                    }
+
+                                                    for (int i = startPage; i <= endPage; i++)
+                                                    {
+                                                        <div class="pg-link @(i == Model.Albums.PageNumber ? "active" : "")" data-page="@i">
+                                                            <span>@i</span>
+                                                        </div>
+                                                    }
+
+                                                    if (endPage < Model.Albums.TotalPages)
+                                                    {
+                                                        if (endPage < Model.Albums.TotalPages - 1)
+                                                        {
+                                                            <div class="pg-link" style="cursor:default;">
+                                                                <span>...</span>
+                                                            </div>
+                                                        }
+                                                        <div class="pg-link" data-page="@Model.Albums.TotalPages">
+                                                            <span>@Model.Albums.TotalPages</span>
+                                                        </div>
+                                                    }
+                                                }
+                                            </div>
+                                        </div>
+
+                                        <!-- السهم الأيمن -->
+                                        <div class="td arr-cover">
+                                            @if (Model.Albums.PageNumber < Model.Albums.TotalPages)
+                                            {
+                                                <div class="arrow" id="r-arrow" data-page="@(Model.Albums.PageNumber + 1)">
+                                                    <i class="icon-right-arrow"></i>
+                                                </div>
+                                            }
+                                            else
+                                            {
+                                                <div class="arrow" style="opacity:0.5; cursor:not-allowed;">
+                                                    <i class="icon-right-arrow"></i>
+                                                </div>
+                                            }
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                }

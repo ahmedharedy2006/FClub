@@ -1,0 +1,456 @@
+﻿@using FClub.Application.Common
+@using FClub.Areas.Public.VM
+@using FClub.Domain.DTOS.MediaCenter
+@using FClub.Domain.Enums
+@using Microsoft.AspNetCore.Http.Extensions
+@using Microsoft.AspNetCore.Localization
+@inject IAppLocalizer Localizer
+@model EventDetailsViewModel
+
+@{
+    Layout = "_layout_Client";
+
+    ViewData["Title"] = Model.Event.Translations?.FirstOrDefault()?.Title ?? Localizer["EventDetailsTitle"];
+    ViewData["Description"] = Model.Event.Translations?.FirstOrDefault()?.Description?.Length > 150
+        ? Model.Event.Translations.First().Description.Substring(0, 150) + "..."
+        : Model.Event.Translations?.FirstOrDefault()?.Description;
+
+    var eventTypeText = Model.Event.EventType switch
+    {
+        EventType.Competition => Localizer["Competitions"],
+        EventType.workshops => Localizer["Workshops"],
+        EventType.Other => Localizer["VariousEvents"],
+        _ => Localizer["Events"]
+    };
+
+    var breadcrumbs = new List<Breadcrumb>
+    {
+        new Breadcrumb { Text = Localizer["Events"], Url = Url.Action("Index", "Events") },
+        new Breadcrumb { Text = eventTypeText, Url = Url.Action(Model.Event.EventType.ToString(), "Events") },
+        new Breadcrumb { Text = Model.Event.Translations?.FirstOrDefault()?.Title ?? "Event Details", IsActive = true }
+    };
+    ViewData["Breadcrumbs"] = breadcrumbs;
+
+    ViewData["LayoutData"] = new LayoutViewModel
+    {
+        TopBarInfo = Model.TopBarInfo,
+        ContactSection = Model.ContactSection
+    };
+    var isArabic = Thread.CurrentThread.CurrentUICulture.TwoLetterISOLanguageName == "ar";
+
+    var eventTranslation = Model.Event.Translations?.FirstOrDefault();
+    var eventImages = Model.Event.MediaAlbums?.FirstOrDefault()?.MediaItems?.ToList() ?? new List<MediaDto>();
+    var eventAgeGroup = eventTranslation?.AgeGroup ?? (isArabic ? "غير محدد" : "Not specified");
+    var eventLocation = eventTranslation?.Location ?? (isArabic ? "غير محدد" : "Not specified");
+
+}
+
+@section Styles {
+    @* <style>
+        .xc-portfolio-banner__wrap {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .xc-portfolio-banner__info {
+            flex: 1;
+            min-width: 200px;
+            text-align: center;
+            padding: 15px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+        }
+
+        .xc-portfolio-banner__icon {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            color: #007bff;
+        }
+
+        .h-400 {
+            height: 400px;
+            object-fit: cover;
+            width: 100%;
+        }
+
+        .service_box.style_four {
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+
+            .service_box.style_four:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            }
+
+        .image_box img {
+            height: 250px;
+            object-fit: cover;
+            width: 100%;
+        }
+
+        .service_btn {
+            margin-top: 15px;
+        }
+
+        .btn-link {
+            color: #007bff;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+            .btn-link:hover {
+                color: #0056b3;
+            }
+    </style> *@
+}
+
+<!-- محتوى صفحة تفاصيل الحدث -->
+<section class="p-relative">
+    <div class="pd_top_50"></div>
+    <div class="container">
+        <div class="row">
+            <div class="xc-portfolio-banner">
+                <div class="container">
+                    <div class="col-lg-12 col-xl-12 col-md-12">
+                        <div class="xc-portfolio-banner__content">
+                            <div class="xc-portfolio-banner__wrap">
+                                <!-- Start Date -->
+                                <div class="xc-portfolio-banner__info">
+                                    <div class="xc-portfolio-banner__icon">
+                                        <span>
+                                            <i class="icon-calendar1"></i>
+                                        </span>
+                                    </div>
+                                    <div class="xc-portfolio-banner__bio">
+                                        <span class="xc-portfolio-banner__subtitle">@Localizer["StartDate"]</span>
+                                        <h3 class="xc-portfolio-banner__title">@Model.Event.StartDate.ToString("MM-dd-yyyy")</h3>
+                                    </div>
+                                </div>
+
+                                <!-- End Date -->
+                                <div class="xc-portfolio-banner__info">
+                                    <div class="xc-portfolio-banner__icon">
+                                        <span>
+                                            <i class="icon-calendar1"></i>
+                                        </span>
+                                    </div>
+                                    <div class="xc-portfolio-banner__bio">
+                                        <span class="xc-portfolio-banner__subtitle">@Localizer["Duration"]</span>
+                                        <h3 class="xc-portfolio-banner__title">@Model.Event.TotalDays</h3>
+                                    </div>
+                                </div>
+
+                                <!-- Age Group -->
+                                @if (!string.IsNullOrEmpty(eventAgeGroup))
+                                {
+                                    <div class="xc-portfolio-banner__info">
+                                        <div class="xc-portfolio-banner__icon">
+                                            <span>
+                                                <i class="icon-user"></i>
+                                            </span>
+                                        </div>
+                                        <div class="xc-portfolio-banner__bio">
+                                            <span class="xc-portfolio-banner__subtitle">@Localizer["Age"]</span>
+                                            <h3 class="xc-portfolio-banner__title">@eventAgeGroup</h3>
+                                        </div>
+                                    </div>
+                                }
+
+                                <!-- Location -->
+                                @if (!string.IsNullOrEmpty(eventLocation))
+                                {
+                                    <div class="xc-portfolio-banner__info">
+                                        <div class="xc-portfolio-banner__icon">
+                                            <span>
+                                                <i class="icon-map-pin"></i>
+                                            </span>
+                                        </div>
+                                        <div class="xc-portfolio-banner__bio">
+                                            <span class="xc-portfolio-banner__subtitle">@Localizer["Location"]</span>
+                                            <h3 class="xc-portfolio-banner__title">@eventLocation</h3>
+                                        </div>
+                                    </div>
+                                }
+                                <!-- Attachment -->
+                                @if (!string.IsNullOrEmpty(Model.Event.AttachmentPath))
+                                {
+                                    <div class="xc-portfolio-banner__info">
+                                        <div class="xc-portfolio-banner__icon">
+                                            <span>
+                                                <i class="icon-download-symbol"></i>
+                                            </span>
+                                        </div>
+                                        <div class="xc-portfolio-banner__bio">
+                                            <span class="xc-portfolio-banner__subtitle">@Localizer["Download"]</span>
+                                            <h3 class="xc-portfolio-banner__title">
+                                                <a href="@Url.Content(Model.Event.AttachmentPath)" target="_blank" aria-label="Download More Details">
+                                                    @Localizer["MoreDetails"]
+                                                </a>
+                                            </h3>
+                                        </div>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Event Images Slider -->
+                    @if (eventImages.Any())
+                    {
+                        <div class="col-lg-12 col-xl-12 col-md-12">
+                            <div class="testimonial-section bg_op_1">
+                                <div class="testimonial_sec light_color style_four pd_right_20 pd_left_20">
+                                    <div class="swiper-container" data-swiper='{
+                                            "autoplay": {
+                                                "delay": 6000
+                                            },
+                                            "freeMode": true,
+                                            "loop": true,
+                                            "speed": 1000,
+                                            "centeredSlides": false,
+                                            "slidesPerView": 2,
+                                            "spaceBetween": 30,
+                                            "pagination": {
+                                                "el": ".swiper-pagination",
+                                                "clickable": true
+                                            },
+                                            "navigation": {
+                                                "nextEl": ".next-single-one_three",
+                                                "prevEl": ".prev-single-one_three"
+                                            },
+                                            "breakpoints": {
+                                                "1200": { "slidesPerView": 1 },
+                                                "1024": { "slidesPerView": 1 },
+                                                "768": { "slidesPerView": 1 },
+                                                "576": { "slidesPerView": 1 },
+                                                "0": { "slidesPerView": 1 }
+                                            }
+                                        }'>
+                                        <div class="swiper-wrapper">
+                                            @foreach (var image in eventImages)
+                                            {
+                                                <div class="swiper-slide">
+                                                    <div class="testimonial_box card-style05 border-0 border-radius-10 h-m height-500">
+                                                        <div class="image-hover">
+                                                            <img decoding="async" src="@Url.Content(image.Url)" alt="@eventTranslation?.Title" class="border-radius-10 h-400">
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            }
+                                        </div>
+                                    </div>
+                                    <div class="arrows">
+                                        <div class="prev-single-one_three"></div>
+                                        <div class="next-single-one_three"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    }
+
+                    <!-- Event Description -->
+                    <div class="col-lg-12 col-xl-12 col-md-12 order-list mr_top_20">
+                        @if (!string.IsNullOrEmpty(eventTranslation?.Description))
+                        {
+                            @Html.Raw(eventTranslation.Description)
+                        }
+                        else
+                        {
+                            <p class="text-muted">@Localizer["NoDescriptionAvailable"]</p>
+                        }
+                    </div>
+
+                    <!-- Social Share -->
+                    <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                        <div class="share_me border-radius-10 mr_top_30 bg_op_1 testimonial_sec border-0 p-0" style="background-image: url(/assets/images/01.cdc27848.svg);">
+                            <div class="share_socail">
+                                <button class="m_icon" title="facebook" data-sharer="facebook"
+                                        data-title="@eventTranslation?.Title"
+                                        data-url="@Context.Request.GetDisplayUrl()">
+                                    <i class="fa fa-facebook"></i>
+                                </button>
+                                <button class="m_icon" title="twitter" data-sharer="twitter"
+                                        data-title="@eventTranslation?.Title"
+                                        data-url="@Context.Request.GetDisplayUrl()">
+                                    <i class="fa fa-twitter"></i>
+                                </button>
+                                <button class="m_icon" title="Instagram" data-sharer="instagram"
+                                        data-title="@eventTranslation?.Title"
+                                        data-url="@Context.Request.GetDisplayUrl()">
+                                    <i class="fa fa-instagram"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Related Events Section -->
+@if (Model.RelatedEvents.Any())
+{
+    <section class="image_grid_content style_one image_covered bg_op_1" style="background-image: url(/assets/images/01.cdc27848.svg)">
+        <div class="pd_bottom_50"></div>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="title_all_box style_three dark_color text-center">
+                        <div class="title_sections">
+                            <div class="before_title">
+                                <span>@Localizer["Last Added"]</span>
+                            </div>
+                            <h2>@eventTypeText</h2>
+                        </div>
+                    </div>
+                </div>
+                <div class="pd_bottom_20"></div>
+            </div>
+
+            <div class="image_grid_content style_one image_covered">
+                <div class="row">
+                    @foreach (var relatedEvent in Model.RelatedEvents.Take(3))
+                    {
+                        var relatedEventTranslation = relatedEvent.Translations?.FirstOrDefault();
+                        var relatedEventImage = relatedEvent.MediaAlbums?.FirstOrDefault()?.CoverImageUrl
+                        ?? relatedEvent.MediaAlbums?.FirstOrDefault()?.MediaItems?.FirstOrDefault()?.Url
+                        ?? "~/assets/images/sliders/slider-2-bg.jpg";
+
+                        <div class="col-xl-4 col-lg-4 col-md-12 col-sm-12 col-xs-12 mb-4">
+                            <div class="service_box style_four dark_color">
+                                <div class="service_content">
+                                    <div class="image_box">
+                                        <img src="@Url.Content(relatedEventImage)" class="img-fluid" alt="@relatedEventTranslation?.Title">
+                                        <span class="icon-megaphone"></span>
+                                    </div>
+                                    <div class="content_inner">
+                                        <h2>
+                                            <a href="@Url.Action("Details", new { id = relatedEvent.Id })" target="_self" aria-label="@relatedEventTranslation?.Title">
+                                                @(relatedEventTranslation?.Title ?? "Event Name")
+                                            </a>
+                                        </h2>
+                                        <p>
+                                            <span></span>
+                                            @relatedEvent.StartDate.ToString("dd-MM-yyyy") 
+                                        </p>
+                                        @* <div class="xc-blog-one__btn">
+                                            <a class="xc-blog-one__readmore" href="@Url.Action("Details", new { id = relatedEvent.Id })" data-discover="true">
+                                                @Localizer["ReadMore"] <i class="icon-right-arrow"></i>
+                                            </a>
+                                        </div>
+                                     *@
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+        <div class="pd_bottom_30"></div>
+    </section>
+}
+
+<!-- Navigation Between Events -->
+@if (Model.PreviousEvent != null || Model.NextEvent != null)
+{
+    <section class="bg_op_1 d-flex align-items-center py-4 mb-3" style="background-image: url(@Url.Content("~/assets/images/bg-footer-01.webp"));">
+        <div class="pd_top_15"></div>
+        <div class="container">
+            <div class="row">
+                <div class="col-6 text-start">
+                    @if (Model.PreviousEvent != null)
+                    {
+                        <div class="theme_btn_all color_one">
+                            <a href="@Url.Action("Details", new { id = Model.PreviousEvent.Id })" class="theme-btn ten fw-bold">
+                                <i class="icon-left-arrow"></i> @Localizer["PreviousEvent"]
+                            </a>
+                        </div>
+                    }
+                </div>
+                <div class="col-6 text-end">
+                    @if (Model.NextEvent != null)
+                    {
+                        <div class="theme_btn_all color_one">
+                            <a href="@Url.Action("Details", new { id = Model.NextEvent.Id })" class="theme-btn four fw-bold">
+                                @Localizer["NextEvent"] <i class="icon-right-arrow"></i>
+                            </a>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+        <div class="pd_top_15"></div>
+
+    </section>
+}
+
+@section Scripts {
+    <script>
+        // تهيئة السلايدر
+        document.addEventListener('DOMContentLoaded', function() {
+            // التأكد من أن Swiper محمل
+            if (typeof Swiper !== 'undefined') {
+                const swiper = new Swiper('.swiper-container', {
+                    autoplay: {
+                        delay: 6000,
+                    },
+                    loop: true,
+                    speed: 1000,
+                    centeredSlides: false,
+                    slidesPerView: 2,
+                    spaceBetween: 30,
+                    pagination: {
+                        el: '.swiper-pagination',
+                        clickable: true
+                    },
+                    navigation: {
+                        nextEl: '.next-single-one_three',
+                        prevEl: '.prev-single-one_three'
+                    },
+                    breakpoints: {
+                        1200: { slidesPerView: 1 },
+                        1024: { slidesPerView: 1 },
+                        768: { slidesPerView: 1 },
+                        576: { slidesPerView: 1 },
+                        0: { slidesPerView: 1 }
+                    }
+                });
+            }
+
+            // مشاركة على وسائل التواصل الاجتماعي
+            document.querySelectorAll('.m_icon').forEach(button => {
+                button.addEventListener('click', function() {
+                    const platform = this.title.toLowerCase();
+                    const title = this.getAttribute('data-title');
+                    const url = this.getAttribute('data-url');
+
+                    let shareUrl = '';
+                    switch(platform) {
+                        case 'facebook':
+                            shareUrl = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`;
+                            break;
+                        case 'twitter':
+                            shareUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(title)}&url=${encodeURIComponent(url)}`;
+                            break;
+                        case 'instagram':
+                            // Instagram doesn't support direct sharing, open in new tab
+                            shareUrl = url;
+                            break;
+                    }
+
+                    if (shareUrl) {
+                        window.open(shareUrl, '_blank', 'width=600,height=400');
+                    }
+                });
+            });
+        });
+    </script>
+}

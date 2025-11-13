@@ -1,0 +1,73 @@
+﻿@using FClub.Application.Common
+@using FClub.Areas.Public.VM
+@using Microsoft.AspNetCore.Http.Extensions
+@using Microsoft.AspNetCore.Localization
+@inject IAppLocalizer Localizer
+@model PoliciesViewModel
+
+@{
+    Layout = "_layout_Client";
+
+    var requestCulture = Context.Features.Get<IRequestCultureFeature>();
+    var currentCulture = requestCulture?.RequestCulture.Culture.Name ?? "en";
+    var isArabic = currentCulture.StartsWith("ar");
+
+    // الحصول على URL الحالي باستخدام الطرق المدمجة
+    var currentUrl = Context.Request.GetDisplayUrl();
+    var encodedUrl = Uri.EscapeDataString(currentUrl);
+    var pageTitle = Model.CurrentSection?.Translations?
+        .FirstOrDefault(t => t.LanguageCode == currentCulture)?.Title
+        ?? Localizer["PrivacyPolicy"];
+
+    var pageDescription = Model.CurrentSection?.Translations?
+        .FirstOrDefault(t => t.LanguageCode == currentCulture)?.Description
+        ?? Localizer["DefaultPolicyContent"];
+
+    ViewData["Title"] = pageTitle;
+
+    ViewData["LayoutData"] = new LayoutViewModel
+    {
+        TopBarInfo = Model.TopBarInfo,
+        ContactSection = Model.ContactSection
+    };
+
+   
+
+}
+        <section class="p-relative">
+            <div class="pd_top_50"></div>
+            <div class="container">
+                <div class="row">
+                    <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-xs-12 policy">
+                        @if (!string.IsNullOrEmpty(pageDescription))
+                        {
+                            <div class="policy-content">
+                                @Html.Raw(pageDescription)
+                            </div>
+                        }
+                        else
+                        {
+                            <!-- محتوى افتراضي -->
+                            <p>@Localizer["DefaultPolicyContent"]</p>
+                            <ul>
+                                <li>@Localizer["PolicyPoint1"]</li>
+                                <li>@Localizer["PolicyPoint2"]</li>
+                                <li>
+                                    @Localizer["PolicyPoint3"]
+                                    <ul>
+                                        <li>@Localizer["SubPolicyPoint1"]</li>
+                                        <li>@Localizer["SubPolicyPoint2"]</li>
+                                    </ul>
+                                </li>
+                                <li>@Localizer["PolicyPoint4"]</li>
+                                <li>@Localizer["PolicyPoint5"]</li>
+                            </ul>
+                            <p>@Localizer["AdditionalPolicyContent"]</p>
+                            <hr />
+                            <p>@Localizer["FinalPolicyContent"]</p>
+                        }
+                    </div>
+                </div>
+            </div>
+            <div class="pd_bottom_35"></div>
+        </section>

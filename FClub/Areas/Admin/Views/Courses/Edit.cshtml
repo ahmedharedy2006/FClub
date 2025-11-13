@@ -1,0 +1,560 @@
+﻿ @using FClub.Application.Common
+@using FClub.Domain.DTOS.Course
+@using FClub.Domain.DTOS.MediaCenter
+@model UpdateCourseDto
+@inject IAppLocalizer Localizer
+@{
+    ViewData["Title"] = Localizer["EditCourse"];
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+
+    var arabicTranslation = Model.Translations?.FirstOrDefault(t => t.LanguageCode == "ar");
+    var englishTranslation = Model.Translations?.FirstOrDefault(t => t.LanguageCode == "en");
+}
+
+<section class="content">
+    <div class="row">
+        <div class="col-12">
+            <div class="box-head">
+                <div class="box-body-head">
+                    <ul class="bubbles">
+                        @for (int i = 0; i < 20; i++)
+                        {
+                            <li class="bubble"></li>
+                        }
+                    </ul>
+                    <div class="clearfix">
+                        <div class="row">
+                            <div class="col-sm-6 col-12 d-flex align-items-center">
+                                <h4 class="text-capitalize">
+                                    <b><span class="quick-link">@Localizer["Courses"]</span></b> - @Localizer["Edit"]
+                                </h4>
+                            </div>
+                            <div class="col-sm-6 col-12 d-flex justify-content-end">
+                                <a asp-action="Index" class="btn btn-rss float-end">@Localizer["ViewAll"]</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-xl-12 col-12">
+            <div class="box">
+                <div class="row box-body">
+                    <div class="col-12">
+                        <form asp-action="Edit" method="POST" enctype="multipart/form-data" id="editForm">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" asp-for="AttachmentPath" />
+                            <input type="hidden" asp-for="CoverImageUrl" />
+
+                            <!-- المعلومات الأساسية -->
+                            <div class="row mb-4">
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label asp-for="StartDate" class="form-label">@Localizer["StartDate"]</label>
+                                        <input asp-for="StartDate" type="date" class="form-control" required>
+                                        <span asp-validation-for="StartDate" class="text-danger"></span>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label asp-for="EndDate" class="form-label">@Localizer["EndDate"]</label>
+                                        <input asp-for="EndDate" type="date" class="form-control" required>
+                                        <span asp-validation-for="EndDate" class="text-danger"></span>
+                                    </div>
+                                </div>
+                            </div>
+                            @* <!-- Image Upload Section -->
+                            <div class="mb-3 row">
+                                <label for="CoverImageUrl" class="col-sm-2 col-form-label">@Localizer["CoverImage"]</label>
+                                <div class="col-sm-10">
+                                    <div class="row">
+                                        <div class="col-sm-12 pt-3">
+                                            <!-- Current Image Preview -->
+                                            @if (!string.IsNullOrEmpty(Model.CoverImageUrl))
+                                            {
+                                                <div id="currentImageContainer">
+                                                    <div class="mb-3">
+                                                        <img src="@Model.CoverImageUrl" alt="@Localizer["CurrentCoverImage"]" class="img-thumbnail" style="max-height: 200px;">
+                                                    </div>
+
+                                                    <!-- Remove Image Checkbox -->
+                                                    <div class="form-check mb-3">
+                                                        <input class="form-check-input" type="checkbox" id="removeCoverImage" name="removeCoverImage" value="true">
+                                                        <label class="form-check-label" for="removeCoverImage">
+                                                            @Localizer["RemoveCoverImage"]
+                                                        </label>
+                                                    </div>
+                                                </div>
+
+                                                <!-- Image Upload Input (مخفي في البداية) -->
+                                                <div id="imageUploadContainer" style="display: none;">
+                                                    <input type="file" name="coverImage" class="form-control" id="coverImage" accept="image/*">
+                                                    <input type="hidden" asp-for="CoverImageUrl" id="CoverImageUrl" />
+                                                    <font class="hint">
+                                                        @Localizer["MaxSize"] 10 @Localizer["MB"] - @Localizer["AllowedFormats"]: JPEG, PNG, GIF, WebP
+                                                    </font>
+
+                                                    <!-- New Image Preview -->
+                                                    <div id="newImagePreviewContainer" style="display: none;" class="mt-3">
+                                                        <img id="newImagePreview" class="img-thumbnail" style="max-height: 200px;">
+                                                    </div>
+                                                </div>
+                                            }
+                                            else
+                                            {
+                                                <!-- إذا لم توجد صورة حالية، يظهر حقل الرفع مباشرة -->
+                                                <div id="imageUploadContainer">
+                                                    <input type="file" name="coverImage" class="form-control" id="coverImage" accept="image/*">
+                                                    <input type="hidden" asp-for="CoverImageUrl" id="CoverImageUrl" />
+                                                    <font class="hint">
+                                                        @Localizer["MaxSize"] 10 @Localizer["MB"] - @Localizer["AllowedFormats"]: JPEG, PNG, GIF, WebP
+                                                    </font>
+
+                                                    <!-- New Image Preview -->
+                                                    <div id="newImagePreviewContainer" style="display: none;" class="mt-3">
+                                                        <img id="newImagePreview" class="img-thumbnail" style="max-height: 200px;">
+                                                    </div>
+                                                </div>
+                                            }
+                                        </div>
+                                    </div>
+                                </div>
+                            </div> *@
+                            <!-- Image Upload Section -->
+                            <div class="mb-3 row">
+                                <label for="ImageUrl" class="col-sm-2 col-form-label">@Localizer["Image"]</label>
+                                <div class="col-sm-10">
+                                    <div class="row">
+                                        <div class="col-sm-12 pt-3">
+                                            <!-- Remove Image Checkbox - يبقى دائماً مرئياً -->
+                                            @if (!string.IsNullOrEmpty(Model.CoverImageUrl))
+                                            {
+                                                <div class="form-check mb-3" id="removeImageCheckboxContainer">
+                                                    <input class="form-check-input" type="checkbox" id="removeImage" name="removeImage" value="true">
+                                                    <label class="form-check-label" for="removeImage">
+                                                        @Localizer["RemoveCurrentImage"]
+                                                    </label>
+                                                </div>
+                                            }
+
+                                            <!-- Current Image Preview -->
+                                            @if (!string.IsNullOrEmpty(Model.CoverImageUrl))
+                                            {
+                                                <div id="currentImageContainer">
+                                                    <div class="mb-3">
+                                                        <img src="@Model.CoverImageUrl" alt="@Localizer["CurrentImage"]" class="img-thumbnail" style="max-height: 200px;">
+                                                    </div>
+                                                </div>
+
+                                                <!-- Image Upload Input (مخفي في البداية) -->
+                                                <div id="imageUploadSection" style="display: none;">
+                                                    <input type="file" name="file" class="form-control" id="customFile" accept="image/*">
+                                                    <input type="hidden" asp-for="CoverImageUrl" id="ImageUrl" />
+                                                    <font class="hint">
+                                                        @Localizer["MaxSize"] 10 @Localizer["MB"]
+                                                    </font>
+
+                                                    <!-- New Image Preview -->
+                                                    <div id="newImagePreviewContainer" style="display: none;" class="mt-3">
+                                                        <img id="newImagePreview" class="img-thumbnail" style="max-height: 200px;">
+                                                    </div>
+                                                </div>
+                                            }
+                                            else
+                                            {
+                                                <!-- إذا لم توجد صورة حالية، يظهر حقل الرفع مباشرة -->
+                                                <div id="imageUploadSection">
+                                                    <input type="file" name="file" class="form-control" id="customFile" accept="image/*">
+                                                    <input type="hidden" asp-for="CoverImageUrl" id="ImageUrl" />
+                                                    <font class="hint">
+                                                        @Localizer["MaxSize"] 10 @Localizer["MB"]
+                                                    </font>
+
+                                                    <!-- New Image Preview -->
+                                                    <div id="newImagePreviewContainer" style="display: none;" class="mt-3">
+                                                        <img id="newImagePreview" class="img-thumbnail" style="max-height: 200px;">
+                                                    </div>
+                                                </div>
+                                            }
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- الترجمات -->
+                            <ul class="nav nav-tabs mb-3" id="languageTabs" role="tablist">
+                                <li class="nav-item" role="presentation">
+                                    <a class="nav-link active rounded-top" id="ar-tab" data-bs-toggle="tab" href="#ar-tabs" role="tab" aria-controls="ar-tabs" aria-selected="true">@Localizer["Arabic"]</a>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <a class="nav-link rounded-top" id="en-tab" data-bs-toggle="tab" href="#en-tabs" role="tab" aria-controls="en-tabs" aria-selected="false">@Localizer["English"]</a>
+                                </li>
+                            </ul>
+
+                            <div class="tab-content" id="languageTabsContent">
+                                <!-- Arabic Tab -->
+                                <div class="tab-pane fade show active" id="ar-tabs" role="tabpanel" aria-labelledby="ar-tab">
+                                    <div class="mb-3">
+                                        <label class="form-label">@Localizer["Title"]</label>
+                                        <input type="text" name="Translations[0].Title" class="form-control" style="direction: rtl"
+                                               value="@arabicTranslation?.Title" required>
+                                        <input type="hidden" name="Translations[0].LanguageCode" value="ar">
+                                        <input type="hidden" name="Translations[0].Id" value="@arabicTranslation?.Id">
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label class="form-label">@Localizer["Description"]</label>
+                                        <textarea name="Translations[0].Description" class="form-control" rows="5" style="direction: rtl">@arabicTranslation?.Description</textarea>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label class="form-label">@Localizer["Specialization"]</label>
+                                        <input type="text" name="Translations[0].Specialization" class="form-control" style="direction: rtl"
+                                               value="@arabicTranslation?.Specialization" required>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label class="form-label">@Localizer["Location"]</label>
+                                        <input type="text" name="Translations[0].Location" class="form-control" style="direction: rtl"
+                                               value="@arabicTranslation?.Location" required>
+                                    </div>
+                                </div>
+
+                                <!-- English Tab -->
+                                <div class="tab-pane fade" id="en-tabs" role="tabpanel" aria-labelledby="en-tab">
+                                    <div class="mb-3">
+                                        <label class="form-label">@Localizer["Title"]</label>
+                                        <input type="text" name="Translations[1].Title" class="form-control"
+                                               value="@englishTranslation?.Title" required>
+                                        <input type="hidden" name="Translations[1].LanguageCode" value="en">
+                                        <input type="hidden" name="Translations[1].Id" value="@englishTranslation?.Id">
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label class="form-label">@Localizer["Description"]</label>
+                                        <textarea name="Translations[1].Description" class="form-control" rows="5">@englishTranslation?.Description</textarea>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label class="form-label">@Localizer["Specialization"]</label>
+                                        <input type="text" name="Translations[1].Specialization" class="form-control"
+                                               value="@englishTranslation?.Specialization" required>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label class="form-label">@Localizer["Location"]</label>
+                                        <input type="text" name="Translations[1].Location" class="form-control"
+                                               value="@englishTranslation?.Location" required>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Attachment Upload -->
+                            <div class="row mt-3">
+                                <div class="col-12">
+                                    <div class="card">
+                                        <div class="card-header">
+                                            <h5 class="card-title mb-0">
+                                                <i class="fa-solid fa-file-pdf me-2"></i>
+                                                @Localizer["AttachmentFile"]
+                                            </h5>
+                                        </div>
+                                        <div class="card-body" id="attachmentSection">
+                                            @if (!string.IsNullOrEmpty(Model.AttachmentPath))
+                                            {
+                                                <!-- Checkbox لحذف الملف -->
+                                                <div class="form-check mb-3" id="removeAttachmentCheckboxContainer">
+                                                    <input class="form-check-input" type="checkbox" id="removeAttachment" name="removeAttachment" value="true">
+                                                    <label class="form-check-label" for="removeAttachment">
+                                                        @Localizer["RemoveCurrentFile"]
+                                                    </label>
+                                                </div>
+
+                                                <!-- الملف الحالي -->
+                                                <div id="currentAttachment" class="alert alert-info d-flex justify-content-between align-items-center" style="background-color: #fb6f14; color: white;">
+                                                    <div>
+                                                        <i class="fa-solid fa-file-pdf"></i>
+                                                        <a href="@Model.AttachmentPath" target="_blank" class="ms-2">@Localizer["ViewCurrentFile"]</a>
+                                                    </div>
+                                                </div>
+
+                                                <!-- حقل رفع الملف الجديد (مخفي في البداية) -->
+                                                <div class="mb-3" id="uploadAttachmentSection" style="display: none;">
+                                                    <label for="attachmentFile" class="form-label">@Localizer["UploadNewFile"]</label>
+                                                    <input type="file" id="attachmentFile" name="attachmentFile" class="form-control" accept=".pdf">
+                                                    <small class="form-text text-muted">@Localizer["FileRequirements"]</small>
+                                                </div>
+                                            }
+                                            else
+                                            {
+                                                <!-- لا يوجد مرفق، إظهار حقل الرفع مباشرة -->
+                                                <div class="mb-3" id="uploadAttachmentSection">
+                                                    <label for="attachmentFile" class="form-label">@Localizer["UploadNewFile"]</label>
+                                                    <input type="file" id="attachmentFile" name="attachmentFile" class="form-control" accept=".pdf">
+                                                    <small class="form-text text-muted">@Localizer["FileRequirements"]</small>
+                                                </div>
+                                            }
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+
+                            <div class="col-12 d-flex justify-content-end mt-4">
+                                <button type="submit" class="btn btn-rss me-2" id="submitBtn">@Localizer["SaveChanges"]</button>
+                                <a asp-action="Index" class="btn btn-secondary">@Localizer["Cancel"]</a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Delete Attachment Confirmation Modal -->
+<div class="modal fade" id="deleteAttachmentModal" tabindex="-1" aria-labelledby="deleteAttachmentModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="deleteAttachmentModalLabel">@Localizer["DeleteAttachment"]</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="@Localizer["Close"]"></button>
+            </div>
+            <div class="modal-body">
+                @Localizer["ConfirmDeleteAttachment"]
+            </div>
+            <div class="modal-footer text-end">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@Localizer["Cancel"]</button>
+                <button type="button" class="btn btn-danger" id="confirmDeleteAttachmentBtn">
+                    <i class="fa-solid fa-trash"></i> @Localizer["ConfirmDelete"]
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            // تهيئة إدارة الصور
+            initializeImageManagement();
+
+            // تهيئة إدارة المرفقات
+            initializeAttachmentManagement();
+
+            // منع الإرسال المزدوج للنموذج
+            preventDoubleSubmit();
+        });
+        function initializeImageManagement() {
+            const removeImageCheckbox = $('#removeImage');
+            const removeImageCheckboxContainer = $('#removeImageCheckboxContainer');
+            const currentImageContainer = $('#currentImageContainer');
+            const imageUploadSection = $('#imageUploadSection');
+            const customFile = $('#customFile');
+            const newImagePreview = $('#newImagePreview');
+            const newImagePreviewContainer = $('#newImagePreviewContainer');
+
+            // إذا كانت الصورة موجودة
+                   if (removeImageCheckbox.length > 0 && currentImageContainer.length > 0) {
+            console.log('Initializing image management with existing image');
+
+            removeImageCheckbox.on('change', function() {
+                console.log('Checkbox changed:', this.checked);
+
+                if (this.checked) {
+                    // عند تحديد الحذف، نخفي الصورة الحالية فقط ونظهر حقل الرفع
+                    currentImageContainer.find('img').hide();
+                    imageUploadSection.show();
+
+                    // نغير لون نص الـ checkbox للإشارة إلى الحالة النشطة
+                } else {
+                    // عند إلغاء الحذف، نعيد عرض الصورة الحالية ونخفي حقل الرفع
+                    imageUploadSection.hide();
+                    currentImageContainer.find('img').show();
+
+                    // نعيد لون النص إلى الطبيعي
+
+                    // نعيد تعيين حقل الرفع ومحتوى المعاينة
+                    customFile.val('');
+                    newImagePreviewContainer.hide();
+                }
+            });
+        }
+
+
+            // معاينة الصورة الجديدة
+            customFile.on('change', function(e) {
+                const file = e.target.files[0];
+
+                if (file) {
+                    // التحقق من نوع الملف
+                    const allowedTypes = ['image/jpeg', 'image/png', 'image/gif', 'image/webp'];
+                    if (!allowedTypes.includes(file.type)) {
+                        alert('@Localizer["InvalidImageType"]');
+                        $(this).val('');
+                        newImagePreviewContainer.hide();
+                        return;
+                    }
+
+                    // التحقق من حجم الملف (10MB)
+                    const maxSize = 10 * 1024 * 1024;
+                    if (file.size > maxSize) {
+                        alert('@Localizer["ImageSizeExceeded"]');
+                        $(this).val('');
+                        newImagePreviewContainer.hide();
+                        return;
+                    }
+
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        newImagePreview.attr('src', e.target.result);
+                        newImagePreviewContainer.show();
+                    };
+                    reader.readAsDataURL(file);
+                } else {
+                    newImagePreviewContainer.hide();
+                }
+            });
+        }
+
+        //  function initializeAttachmentManagement() {
+        //     const removeAttachmentCheckbox = $('#removeAttachment');
+        //     const currentAttachment = $('#currentAttachment');
+        //     const uploadAttachmentSection = $('#uploadAttachmentSection');
+        //     const attachmentFile = $('#attachmentFile');
+
+        //     if (removeAttachmentCheckbox.length > 0 && currentAttachment.length > 0) {
+        //         removeAttachmentCheckbox.on('change', function () {
+        //             if (this.checked) {
+        //                 عند التحديد: إخفاء الملف الحالي، وإظهار حقل رفع جديد (بدون slide)
+        //                 currentAttachment.hide();
+        //                 uploadAttachmentSection.show();
+        //             } else {
+        //                 عند إلغاء التحديد: إعادة إظهار الملف الحالي وإخفاء الرفع (بدون slide)
+        //                 uploadAttachmentSection.hide();
+        //                 currentAttachment.show();
+        //                 attachmentFile.val('');
+        //             }
+        //         });
+        //     }
+        // }
+           function initializeAttachmentManagement() {
+            const removeAttachmentCheckbox = $('#removeAttachment');
+            const currentAttachment = $('#currentAttachment');
+            const uploadAttachmentSection = $('#uploadAttachmentSection');
+            const attachmentFile = $('#attachmentFile');
+
+            if (removeAttachmentCheckbox.length > 0 && currentAttachment.length > 0) {
+                removeAttachmentCheckbox.on('change', function () {
+                    if (this.checked) {
+                        // عند التحديد: إخفاء الملف الحالي، وإظهار حقل رفع جديد (بدون slide)
+                        currentAttachment.hide();
+                        uploadAttachmentSection.show();
+                    } else {
+                        // عند إلغاء التحديد: إعادة إظهار الملف الحالي وإخفاء الرفع (بدون slide)
+                        uploadAttachmentSection.hide();
+                        currentAttachment.show();
+                        attachmentFile.val('');
+                    }
+                });
+            }
+        }
+
+
+        function showDeleteAttachmentModal() {
+            const modal = new bootstrap.Modal($('#deleteAttachmentModal')[0]);
+            modal.show();
+
+            $('#confirmDeleteAttachmentBtn').off('click').on('click', function() {
+                deleteAttachment();
+                modal.hide();
+            });
+        }
+
+        function deleteAttachment() {
+            const currentAttachment = $('#currentAttachment');
+            const uploadAttachmentSection = $('#uploadAttachmentSection');
+
+            if (currentAttachment.length > 0) {
+                currentAttachment.slideUp(300, function() {
+                    uploadAttachmentSection.slideDown(300);
+                    addRemoveAttachmentHiddenField();
+                });
+            }
+        }
+
+        function addRemoveAttachmentHiddenField() {
+            $('#removeAttachmentHidden').remove();
+
+            const hiddenField = $('<input>', {
+                type: 'hidden',
+                name: 'removeAttachment',
+                value: 'true',
+                id: 'removeAttachmentHidden'
+            });
+
+            $('#editForm').append(hiddenField);
+        }
+
+        function showAttachmentPreview(file) {
+            $('#attachmentPreview').remove();
+
+            const previewDiv = $('<div>', {
+                id: 'attachmentPreview',
+                class: 'alert alert-success mt-2'
+            }).html(`
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <i class="fa-solid fa-file-pdf me-2"></i>
+                        <strong>@Localizer["FileSelected"]:</strong> ${file.name}
+                        <br>
+                        <small>@Localizer["Size"]: ${(file.size / (1024 * 1024)).toFixed(2)} MB</small>
+                    </div>
+                    <button type="button" class="btn-close" onclick="removeAttachmentPreview()"></button>
+                </div>
+            `);
+
+            $('#uploadAttachmentSection').append(previewDiv);
+        }
+
+        function removeAttachmentPreview() {
+            $('#attachmentPreview').remove();
+            $('#attachmentFile').val('');
+        }
+
+        function preventDoubleSubmit() {
+            const form = $('#editForm');
+            const submitBtn = $('#submitBtn');
+
+            if (form.length > 0 && submitBtn.length > 0) {
+                form.on('submit', function() {
+                    submitBtn.prop('disabled', true);
+                    submitBtn.html('<i class="fa-solid fa-spinner fa-spin"></i> @Localizer["Saving"]...');
+                });
+            }
+        }
+
+        function showAlert(message, type) {
+            const alertClass = type === 'success' ? 'alert-success' : 'alert-danger';
+            const alertDiv = $('<div>', {
+                class: `alert ${alertClass} alert-dismissible fade show`
+            }).html(`
+                ${message}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            `);
+
+            $('.box-body').find('.alert').remove();
+            $('.box-body').prepend(alertDiv);
+
+            setTimeout(() => {
+                alertDiv.alert('close');
+            }, 5000);
+        }
+
+        // جعل الدوال متاحة globally للاستدعاء من الـ onclick
+        window.removeAttachmentPreview = removeAttachmentPreview;
+    </script>
+}

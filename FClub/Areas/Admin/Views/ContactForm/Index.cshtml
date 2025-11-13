@@ -1,0 +1,188 @@
+﻿@using FClub.Application.Common
+@using FClub.Domain.DTOS.ContactUsForm
+@model PagedResult<ContactListResponse>
+@inject IAppLocalizer Localizer
+@{
+    ViewData["Title"] = Localizer["ContactUsForm"];
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+<section class="content">
+    <div class="row">
+        <div class="col-12">
+            <div class="box-head">
+                <div class="box-body-head">
+                    <ul class="bubbles">
+                        @for (int i = 0; i < 20; i++)
+                        {
+                            <li class="bubble"></li>
+                        }
+                    </ul>
+                    <div class="clearfix">
+                        <div class="row">
+                            <div class="col-sm-6 col-12 d-flex align-items-center">
+                                <h4 class="text-capitalize">
+                                    <span class="quick-link">
+                                        <b>@Localizer["ContactMessages"]</b>
+                                    </span>
+                                </h4>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <form asp-action="DeleteSelected" method="post">
+        @Html.AntiForgeryToken()
+        <div class="row">
+            <div class="col-xl-12 col-12">
+                <div class="box">
+                    <div class="box-body px-0">
+
+                        <!-- Delete All Modal -->
+                        <div class="modal fade" id="deleteAllModal" tabindex="-1" aria-labelledby="deleteAllModalLabel" aria-hidden="true">
+                            <div class="modal-dialog">
+                                <div class="modal-content">
+                                    <div class="modal-header">
+                                        <h5 class="modal-title" id="deleteAllModalLabel">@Localizer["DeleteData"]</h5>
+                                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                    </div>
+                                    <div class="modal-body">
+                                        @Localizer["DeleteSelectedConfirmation"]
+                                    </div>
+                                    <div class="modal-footer text-end">
+                                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@Localizer["Close"]</button>
+                                        <button type="submit" class="btn btn-danger">@Localizer["ConfirmDelete"]</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="table-responsive">
+                            <table id="example" class="table table mb-0 text-center table-striped">
+                                <thead>
+                                    <tr>
+                                        <th scope="col">@Localizer["Name"]</th>
+                                        <th scope="col">@Localizer["Email"]</th>
+                                        <th scope="col">@Localizer["SubmissionDate"]</th>
+                                        <th scope="col">@Localizer["Controls"]</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var contact in Model.Items)
+                                    {
+                                        <tr id="tr_@contact.Id">
+                                            <td>
+                                                <h5 class="fw-500 my-0">@contact.FullName</h5>
+                                            </td>
+                                            <td>
+                                                <h5 class="fw-500 my-0">@contact.Email</h5>
+                                            </td>
+                                            <td>
+                                                <h5 class="fw-500 my-0">
+                                                    @contact.CreatedAt.ToString("dd / MM / yyyy")
+                                                </h5>
+                                            </td>
+                                            <td>
+                                                <ul class="control-menu">
+                                                    <li>
+                                                        <a href="@Url.Action("Details", new { id = contact.Id })" title="@Localizer["ShowDetails"]">
+                                                            <div class="icon-bg">
+                                                                <i class="fa-solid fa-circle-info"></i>
+                                                            </div>
+                                                        </a>
+                                                    </li>
+                                                    @* <li>
+                                                        <a href="#" style="color: red" data-bs-toggle="modal"
+                                                           data-bs-target="#deleteModal@contact.Id" data-bs-placement="top" title="@Localizer["Delete"]">
+                                                            <div class="icon-bg">
+                                                                <i class="fa-solid fa-trash-can"></i>
+                                                            </div>
+                                                        </a>
+                                                    </li> *@
+                                                </ul>
+
+                                                <!-- Individual Delete Modal -->
+                                                @* <div class="modal fade" id="deleteModal@contact.Id" tabindex="-1" aria-hidden="true">
+                                                    <div class="modal-dialog">
+                                                        <div class="modal-content">
+                                                            <div class="modal-header">
+                                                                <h5 class="modal-title">@Localizer["DeleteData"]</h5>
+                                                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                                            </div>
+                                                            <div class="modal-body">
+                                                                @Localizer["DeleteConfirmation"]
+                                                            </div>
+                                                            <div class="modal-footer text-end">
+                                                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@Localizer["Close"]</button>
+                                                                <a type="button" href="@Url.Action("Delete", new { id = contact.Id })"
+                                                                   class="btn btn-danger">@Localizer["ConfirmDelete"]</a>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div> *@
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+
+                            <!-- الترقيم -->
+                            @if (Model != null && Model.TotalCount > 0)
+                            {
+                                <div class="row mt-3">
+                                    <div class="col-md-6">
+                                        <div class="dataTables_info " id="example_info" role="status" aria-live="polite">
+                                            @($"{Localizer["ShowingEntries"]} {(Model.PageNumber - 1) * Model.PageSize + 1} {Localizer["To"]} {Math.Min(Model.PageNumber * Model.PageSize, Model.TotalCount)} {Localizer["From"]} {Model.TotalCount} {Localizer["Entries"]}")
+
+                                            @* @($"{Localizer["ShowingEntries"]} {(Model.PageNumber - 1) * Model.PageSize + 1} - {Math.Min(Model.PageNumber * Model.PageSize, Model.TotalCount)} / {Model.TotalCount}") *@
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="dataTables_paginate paging_simple_numbers" id="example_paginate">
+                                            <ul class="pagination justify-content-end ms-2 me-2">
+                                                <li class="paginate_button page-item @(Model.HasPrevious ? "" : "disabled")">
+                                                    <a href="@Url.Action("Index", new { pageNumber = Model.PageNumber - 1, pageSize = Model.PageSize, searchTerm = ViewBag.SearchTerm, isActive = ViewBag.IsActive, gender = ViewBag.Gender })"
+                                                       class="page-link">@Localizer["Previous"]</a>
+                                                </li>
+
+                                                @for (int i = 1; i <= Model.TotalPages; i++)
+                                                {
+                                                    <li class="paginate_button page-item @(i == Model.PageNumber ? "active" : "")">
+                                                        <a href="@Url.Action("Index", new { pageNumber = i, pageSize = Model.PageSize, searchTerm = ViewBag.SearchTerm, isActive = ViewBag.IsActive, gender = ViewBag.Gender })"
+                                                           class="page-link">@i</a>
+                                                    </li>
+                                                }
+
+                                                <li class="paginate_button page-item @(Model.HasNext ? "" : "disabled")">
+                                                    <a href="@Url.Action("Index", new { pageNumber = Model.PageNumber + 1, pageSize = Model.PageSize, searchTerm = ViewBag.SearchTerm, isActive = ViewBag.IsActive, gender = ViewBag.Gender })"
+                                                       class="page-link">@Localizer["Next"]</a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</section>
+@section Scripts {
+    <script>
+        $(document).ready(function() {
+            $('#example').DataTable({
+                "paging": false,        // تعطيل الترقيم التلقائي
+                "searching": false,     // تعطيل شريط البحث
+                "info": false,          // تعطيل معلومات "عرض X إلى Y من Z مدخل"
+                "ordering": true,       // يمكنك تعطيل الترتيب أيضاً إذا أردت
+                "dom": 'lrtip'         // إعدادات متقدمة للتحكم في العناصر الظاهرة
+            });
+        });
+    </script>
+}

@@ -1,0 +1,434 @@
+﻿@using FClub.Application.Common
+@using FClub.Domain.DTOS.Section
+@model UpdateSectionDto
+
+@inject IAppLocalizer _localizer
+
+@{
+    var pageName = ViewBag.PageName as string ?? "quality";
+    var pageTitle = ViewBag.PageTitle as string ?? _localizer["EditPage"];
+    ViewData["Title"] = pageTitle;
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+
+    // البحث عن الترجمات الحالية
+    var enTranslation = Model.Translations?.FirstOrDefault(t => t.LanguageCode == "en") ?? new SectionTranslationDto { LanguageCode = "en" };
+    var arTranslation = Model.Translations?.FirstOrDefault(t => t.LanguageCode == "ar") ?? new SectionTranslationDto { LanguageCode = "ar" };
+
+    // تحديد الفهرس لكل لغة
+    var enIndex = 0;
+    var arIndex = 1;
+
+    // إذا كانت الترجمات موجودة، نستخدم الفهرس الفعلي
+    if (Model.Translations != null && Model.Translations.Any())
+    {
+        var enExisting = Model.Translations.FirstOrDefault(t => t.LanguageCode == "en");
+        var arExisting = Model.Translations.FirstOrDefault(t => t.LanguageCode == "ar");
+
+        if (enExisting != null) enIndex = Model.Translations.ToList().IndexOf(enExisting);
+        if (arExisting != null) arIndex = Model.Translations.ToList().IndexOf(arExisting);
+    }
+}
+
+<section class="content">
+    <div class="row">
+        <div class="col-12">
+            <div class="box-head">
+                <div class="box-body-head">
+                    <ul class="bubbles">
+                        @for (int i = 1; i <= 20; i++)
+                        {
+                            <li class="bubble"></li>
+                        }
+                    </ul>
+                    <div class="clearfix">
+                        <div class="row">
+                            <div class="col-sm-6 col-12 d-flex align-items-center">
+                                <h4 class="text-capitalize">
+                                    <span class="quick-link"><b>@_localizer["About"]</b></span><b></b>
+                                    - @pageTitle
+                                </h4>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-xl-12 col-12">
+            <div class="box">
+                <div class="box-header">
+                    <h4 class="box-title text-capitalize">@_localizer["Edit"] @pageTitle</h4>
+                </div>
+                <div class="row box-body">
+                    <div class="col-12">
+                        <form asp-action="Edit" method="POST" enctype="multipart/form-data" id="updateForm">
+                            <input type="hidden" name="pageName" value="@pageName" />
+
+                            @Html.AntiForgeryToken()
+
+                    
+
+                            <ul class="nav nav-tabs mb-3" id="languageTabs" role="tablist">
+                                <li class="nav-item" role="presentation">
+                                    <a class="nav-link active rounded-top" id="en-tab" data-bs-toggle="tab" href="#en-content" role="tab" aria-controls="en-content" aria-selected="true">@_localizer["English"]</a>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <a class="nav-link rounded-top" id="ar-tab" data-bs-toggle="tab" href="#ar-content" role="tab" aria-controls="ar-content" aria-selected="false">@_localizer["Arabic"]</a>
+                                </li>
+                            </ul>
+
+                            <div class="tab-content" id="languageTabsContent">
+                                <!-- English Tab -->
+                                <div class="tab-pane fade show active" id="en-content" role="tabpanel" aria-labelledby="en-tab">
+                                    <input type="hidden" name="Translations[@enIndex].LanguageCode" value="en" />
+
+                                    <div class="mb-3 row">
+                                        <label for="enTitle" class="col-sm-2 col-form-label">@_localizer["Title"]  *</label>
+                                        <div class="col-sm-10">
+                                            <input type="text"
+                                                   name="Translations[@enIndex].Title"
+                                                   class="form-control"
+                                                   value="@enTranslation.Title"
+                                                   id="enTitle"
+                                                   data-val="true"
+                                                   data-val-required="@_localizer["TitleRequired"]"
+                                                   data-val-length="@_localizer["TitleLength"]"
+                                                   data-val-length-max="200"
+                                                   required>
+                                            <span class="text-danger field-validation-valid"
+                                                  data-valmsg-for="Translations[@enIndex].Title"
+                                                  data-valmsg-replace="true"></span>
+                                        </div>
+                                    </div>
+
+                                    <div class="mb-3 row">
+                                        <label for="enDescription" class="col-sm-2 col-form-label">@_localizer["Description"]</label>
+                                        <div class="col-sm-10">
+                                            <textarea id="enDescription"
+                                                      name="Translations[@enIndex].Description"
+                                                      class="form-control"
+                                                      rows="10"
+                                                      data-val="true"
+                                                      data-val-length="@_localizer["DescriptionLength"]"
+                                                      data-val-length-max="1000">@enTranslation.Description</textarea>
+                                            <span class="text-danger field-validation-valid"
+                                                  data-valmsg-for="Translations[@enIndex].Description"
+                                                  data-valmsg-replace="true"></span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Arabic Tab -->
+                                <div class="tab-pane fade" id="ar-content" role="tabpanel" aria-labelledby="ar-tab">
+                                    <input type="hidden" name="Translations[@arIndex].LanguageCode" value="ar" />
+
+                                    <div class="mb-3 row">
+                                        <label for="arTitle" class="col-sm-2 col-form-label">@_localizer["Title"] *</label>
+                                        <div class="col-sm-10">
+                                            <input type="text"
+                                                   name="Translations[@arIndex].Title"
+                                                   class="form-control"
+                                                   value="@arTranslation.Title"
+                                                   id="arTitle"
+                                                   style="direction: rtl;"
+                                                   data-val="true"
+                                                   data-val-required="@_localizer["TitleRequired"]"
+                                                   data-val-length="@_localizer["TitleLength"]"
+                                                   data-val-length-max="200"
+                                                   required>
+                                            <span class="text-danger field-validation-valid"
+                                                  data-valmsg-for="Translations[@arIndex].Title"
+                                                  data-valmsg-replace="true"></span>
+                                        </div>
+                                    </div>
+
+                                    <div class="mb-3 row">
+                                        <label for="arDescription" class="col-sm-2 col-form-label">@_localizer["Description"]</label>
+                                        <div class="col-sm-10">
+                                            <textarea id="arDescription"
+                                                      name="Translations[@arIndex].Description"
+                                                      class="form-control"
+                                                      rows="10"
+                                                      style="direction: rtl;"
+                                                      data-val="true"
+                                                      data-val-length="@_localizer["DescriptionLength"]"
+                                                      data-val-length-max="1000">@arTranslation.Description</textarea>
+                                            <span class="text-danger field-validation-valid"
+                                                  data-valmsg-for="Translations[@arIndex].Description"
+                                                  data-valmsg-replace="true"></span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+
+                            <!-- Image Upload Section -->
+                            <div class="mb-3 row">
+                                <label for="ImageUrl" class="col-sm-2 col-form-label">@_localizer["Image"]</label>
+                                <div class="col-sm-10">
+                                    <div class="row">
+                                        <div class="col-sm-12 pt-3">
+                                            <!-- Current Image Preview -->
+                                            @if (!string.IsNullOrEmpty(Model.ImageUrl))
+                                            {
+                                                <div id="currentImageContainer">
+                                                    <div class="mb-3">
+                                                        <img src="@Model.ImageUrl" alt="@_localizer["CurrentImage"]" class="img-thumbnail" style="max-height: 200px;">
+                                                    </div>
+
+                                                    <!-- Remove Image Checkbox -->
+                                                    <div class="form-check mb-3">
+                                                        <input class="form-check-input" type="checkbox" id="removeImage" name="removeImage" value="true">
+                                                        <label class="form-check-label" for="removeImage">
+                                                            @_localizer["RemoveCurrentImage"]
+                                                        </label>
+                                                    </div>
+                                                </div>
+
+                                                <!-- Image Upload Input (مخفي في البداية) -->
+                                                <div id="imageUploadContainer" style="display: none;">
+                                                    <input type="file" name="file" class="form-control" id="customFile" accept="image/*">
+                                                    <input type="hidden" asp-for="ImageUrl" id="ImageUrl" />
+                                                    <font class="hint">
+                                                        @_localizer["FileSizeHint"]
+                                                    </font>
+
+                                                    <!-- New Image Preview -->
+                                                    <div id="newImagePreviewContainer" style="display: none;" class="mt-3">
+                                                        <img id="newImagePreview" class="img-thumbnail" style="max-height: 200px;">
+                                                    </div>
+                                                </div>
+                                            }
+                                            else
+                                            {
+                                                <!-- إذا لم توجد صورة حالية، يظهر حقل الرفع مباشرة -->
+                                                <div id="imageUploadContainer">
+                                                    <input type="file" name="file" class="form-control" id="customFile" accept="image/*">
+                                                    <input type="hidden" asp-for="ImageUrl" id="ImageUrl" />
+                                                    <font class="hint">
+                                                        @_localizer["FileSizeHint"]
+                                                    </font>
+
+                                                    <!-- New Image Preview -->
+                                                    <div id="newImagePreviewContainer" style="display: none;" class="mt-3">
+                                                        <img id="newImagePreview" class="img-thumbnail" style="max-height: 200px;">
+                                                    </div>
+                                                </div>
+                                            }
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12 d-flex justify-content-end mt-4">
+                                <button type="submit" class="btn btn-rss">
+                                    <i class="fas fa-save"></i> @_localizer["Update"]
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.5/jquery.validate.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validation-unobtrusive/4.0.0/jquery.validate.unobtrusive.min.js"></script>
+
+    <script>
+        $(document).ready(function () {
+            var $form = $('#updateForm');
+
+            // إعادة تهيئة التحقق من الصحة بشكل صحيح
+            function initializeValidation() {
+                $form.removeData('validator');
+                $form.removeData('unobtrusiveValidation');
+                $.validator.unobtrusive.parse($form);
+
+                // إعدادات مخصصة للتحقق من الصحة
+                $.validator.setDefaults({
+                    ignore: [], // التأكد من تحقق جميع الحقول بما فيها المخفية
+                    errorClass: 'is-invalid',
+                    validClass: 'is-valid',
+                    errorPlacement: function (error, element) {
+                        if (element.hasClass('form-control')) {
+                            error.addClass('invalid-feedback d-block');
+                            element.after(error);
+                        } else {
+                            error.insertAfter(element);
+                        }
+                    },
+                    highlight: function (element, errorClass, validClass) {
+                        $(element).addClass(errorClass).removeClass(validClass);
+                        $(element).closest('.form-control').addClass(errorClass);
+                    },
+                    unhighlight: function (element, errorClass, validClass) {
+                        $(element).removeClass(errorClass).addClass(validClass);
+                        $(element).closest('.form-control').removeClass(errorClass);
+                    }
+                });
+            }
+
+            // تهيئة التحقق من الصحة عند التحميل
+            initializeValidation();
+
+            // التحكم في عرض/إخفاء حقل رفع الصورة بناءً على اختيار حذف الصورة الحالية
+            const removeImageCheckbox = $('#removeImage');
+            const currentImageContainer = $('#currentImageContainer');
+            const imageUploadContainer = $('#imageUploadContainer');
+
+            if (removeImageCheckbox.length && currentImageContainer.length && imageUploadContainer.length) {
+                removeImageCheckbox.on('change', function() {
+                    if (this.checked) {
+                        // عند تحديد الحذف، نخفي الصورة الحالية فقط ونظهر حقل الرفع
+                        currentImageContainer.find('img').hide();
+                        imageUploadContainer.show();
+                    } else {
+                        // عند إلغاء الحذف، نعيد عرض الصورة الحالية ونخفي حقل الرفع
+                        currentImageContainer.find('img').show();
+                        imageUploadContainer.hide();
+
+                        // نعيد تعيين حقل الرفع ومحتوى المعاينة
+                        $('#customFile').val('');
+                        $('#newImagePreviewContainer').hide();
+                    }
+                });
+            }
+
+            // معاينة الصورة الجديدة
+            $('#customFile').on('change', function(e) {
+                const file = e.target.files[0];
+                const preview = $('#newImagePreview');
+                const previewContainer = $('#newImagePreviewContainer');
+
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        preview.attr('src', e.target.result);
+                        previewContainer.show();
+                    }
+                    reader.readAsDataURL(file);
+                } else {
+                    previewContainer.hide();
+                }
+            });
+
+            // إعادة التهيئة عند تبديل التبويبات
+            $('a[data-bs-toggle="tab"]').on('shown.bs.tab', function () {
+                setTimeout(initializeValidation, 100);
+            });
+
+            // التحقق من الصحة قبل الإرسال
+            $form.on('submit', function (e) {
+                const btn = $(this).find('button[type="submit"]');
+
+                // إعادة التهيئة قبل التحقق
+                initializeValidation();
+
+                if (!$form.valid()) {
+                    // الانتقال إلى أول تبويب به خطأ
+                    const firstError = $('.is-invalid').first();
+                    if (firstError.length) {
+                        const tabPane = firstError.closest('.tab-pane');
+                        const tabId = tabPane.attr('id');
+                        const tabSelector = `a[href="#${tabId}"]`;
+                        $(tabSelector).tab('show');
+
+                        $('html, body').animate({
+                            scrollTop: firstError.offset().top - 100
+                        }, 500);
+                        firstError.focus();
+                    }
+
+                    btn.prop('disabled', false);
+                    btn.html('<i class="fas fa-save"></i> @_localizer["Update"]');
+                    return false;
+                }
+
+                // تفعيل Loader إذا كانت الصياغة صحيحة
+                btn.prop('disabled', true);
+                btn.html('<i class="fas fa-spinner fa-spin"></i> @_localizer["Updating"]...');
+
+                // حفظ محتوى TinyMCE قبل الإرسال (إذا كان مستخدم)
+                if (typeof tinymce !== 'undefined') {
+                    tinymce.triggerSave();
+                }
+
+                return true;
+            });
+
+            // التعامل مع تغيير ملف الصورة للرفع المباشر
+            $('#customFile').on('change', function() {
+                var fileName = $(this).val().split('\\').pop();
+                // إذا كان هناك عنصر لعرض اسم الملف
+                var fileLabel = $(this).siblings('.custom-file-label');
+                if (fileLabel.length) {
+                    fileLabel.html(fileName);
+                }
+            });
+
+            // تبديل التبويبات مع الحفاظ على الحالة
+            $('a[data-bs-toggle="tab"]').on('shown.bs.tab', function (e) {
+                localStorage.setItem('activeTab', $(e.target).attr('href'));
+            });
+
+            var activeTab = localStorage.getItem('activeTab');
+            if (activeTab) {
+                $('#languageTabs a[href="' + activeTab + '"]').tab('show');
+            }
+
+            // AJAX لرفع الصورة (للحالة التي لا يوجد فيها صورة حالية)
+            $('#customFile').on('change', function () {
+                // إذا كانت هناك صورة حالية ولم يتم تحديد الحذف، لا نرفع تلقائياً
+                if ($('#removeImage').length && !$('#removeImage').is(':checked')) {
+                    return;
+                }
+
+                var file = this.files[0];
+                if (!file) return;
+
+                var formData = new FormData();
+                formData.append("file", file);
+
+                $.ajax({
+                    url: '@Url.Action("UploadImage", "Upload", new { area = "Admin" })',
+                    type: 'POST',
+                    data: formData,
+                    processData: false,
+                    contentType: false,
+                    success: function (res) {
+                        if (res.success) {
+                            $('#ImageUrl').val(res.imageUrl);
+                        } else {
+                            toastr.error('@_localizer["UploadFailed"]');
+                        }
+                    },
+                    error: function () {
+                        toastr.error('@_localizer["ErrorUploadingImage"]');
+                    }
+                });
+            });
+
+            // إضافة CSS لتحسين مظهر التحقق
+            $('head').append(`
+                <style>
+                    .is-invalid {
+                        border-color: #dc3545 !important;
+                    }
+                    .invalid-feedback {
+                        display: block;
+                    }
+                    .field-validation-error {
+                        color: #dc3545;
+                        font-size: 0.875rem;
+                    }
+                </style>
+            `);
+        });
+    </script>
+}

@@ -1,0 +1,315 @@
+﻿@using FClub.Application.Common
+@using FClub.Areas.Admin.VM
+@model PagedResult<SectionDto>
+@using FClub.Domain.DTOS.Section
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IAppLocalizer Localizer
+@{
+    ViewData["Title"] = Localizer["NewsManagement"];
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+<section class="content">
+    <div class="row">
+        <div class="col-12">
+            <div class="box-head">
+                <div class="box-body-head">
+                    <!-- Bubbles Animation -->
+                    <ul class="bubbles">
+                        @for (int i = 0; i < 20; i++)
+                        {
+                            <li class="bubble"></li>
+                        }
+                    </ul>
+
+                    <div class="clearfix">
+                        <div class="row">
+                            <div class="col-md-3 col-12 d-flex align-items-center">
+                                <h4 class="text-capitalize">
+                                    <span class="quick-link">
+                                        <b>@Localizer["News"]</b>
+                                    </span>
+                                </h4>
+                            </div>
+
+                            <div class="col-md-9 col-12 d-flex justify-content-md-end justify-content-start">
+                                <a asp-action="Create" class="btn2 btn-rss">@Localizer["AddNew"]</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-xl-12 col-12">
+            <div class="box">
+                <form class="inline-form" id="bulkActionsForm" method="post" asp-action="BulkActions">
+                    @Html.AntiForgeryToken()
+                    <div class="box-header">
+                        <!-- يمكنك إضافة عناصر الـ Bulk Actions هنا إذا كنت تحتاجها -->
+                    </div>
+                </form>
+
+                <div class="box-body px-0">
+                    <div class="table-responsive">
+                        <!-- Delete Selected Modal -->
+                        <div class="modal fade" id="deleteSelectedModal" tabindex="-1" aria-labelledby="deleteSelectedModalLabel" aria-hidden="true">
+                            <div class="modal-dialog">
+                                <div class="modal-content">
+                                    <div class="modal-header">
+                                        <h5 class="modal-title" id="deleteSelectedModalLabel">@Localizer["DeleteData"]</h5>
+                                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="@Localizer["Close"]"></button>
+                                    </div>
+                                    <div class="modal-body">
+                                        @Localizer["ConfirmDeleteSelected"]
+                                    </div>
+                                    <div class="modal-footer text-end">
+                                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@Localizer["Close"]</button>
+                                        <input type="submit" name="del_all" value="@Localizer["ConfirmDelete"]" class="btn btn-danger">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <table id="newsTable" class="table table dataTable mb-0 text-center table-striped no-footer" style="width:100%">
+                            <thead>
+                                <tr role="row">
+                                    <th scope="col" class="sorting">@Localizer["Image"]</th>
+                                    <th scope="col" class="sorting">@Localizer["TitleAR"]</th>
+                                    <th scope="col" class="sorting">@Localizer["TitleEN"]</th>
+                                    <th scope="col" class="sorting">@Localizer["CreationDate"]</th>
+                                    <th scope="col" class="sorting">@Localizer["Controls"]</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var news in Model.Items)
+                                {
+                                    var arabicTranslation = news.Translations.FirstOrDefault(t => t.LanguageCode == "ar") ?? news.Translations.FirstOrDefault();
+                                    var EnglishTranslation = news.Translations.FirstOrDefault(t => t.LanguageCode == "en") ?? news.Translations.FirstOrDefault();
+
+                                    var title = arabicTranslation?.Title ?? Localizer["NoTitle"];
+                                    var Entitle = EnglishTranslation?.Title ?? Localizer["NoTitle"];
+
+                                    var description = arabicTranslation?.Description ?? Localizer["NoDescription"];
+
+
+                                    <!-- Delete Modal for each news -->
+                                    <div class="modal fade" id="deleteModal_@news.Id" tabindex="-1" aria-labelledby="deleteModalLabel_@news.Id" aria-hidden="true" style="backdrop-filter: blur(1px); background-color: #00000094; align-items: center;">
+                                        <div class="modal-dialog">
+                                            <div class="modal-content">
+                                                <div class="modal-header">
+                                                    <h5 class="modal-title" id="deleteModalLabel_@news.Id">@Localizer["DeleteData"]</h5>
+                                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="@Localizer["Close"]"></button>
+                                                </div>
+                                                <div class="modal-body">
+                                                    @Localizer["ConfirmDeleteItem"]
+                                                </div>
+                                                <div class="modal-footer text-end">
+                                                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@Localizer["Close"]</button>
+                                                    <!-- نموذج منفصل للحذف -->
+                                                    <form asp-action="Delete" method="post" style="display: inline;">
+                                                        @Html.AntiForgeryToken()
+                                                        <input type="hidden" name="id" value="@news.Id" />
+                                                        <button type="submit" class="btn btn-danger">@Localizer["ConfirmDelete"]</button>
+                                                    </form>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Image Preview Modal -->
+                                    <div class="modal fade" id="imageModal_@news.Id" tabindex="-1" aria-labelledby="imageModalLabel_@news.Id" aria-hidden="true" style="backdrop-filter: blur(1px);background-color:#00000094; align-items: center;">
+                                        <div class="modal-dialog modal-lg">
+                                            <div class="modal-content">
+                                                <div class="modal-body text-center">
+                                                    @if (!string.IsNullOrEmpty(news.ImageUrl))
+                                                    {
+                                                        <img class="img-fluid rounded" src="@news.ImageUrl" alt="@title">
+                                                    }
+                                                    else
+                                                    {
+                                                        <p class="text-muted">@Localizer["NoImage"]</p>
+                                                    }
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <tr id="tr_@news.Id" role="row" class="@(news.Id % 2 == 0 ? "even" : "odd")">
+                                        <td width="10%">
+                                            @if (!string.IsNullOrEmpty(news.ImageUrl))
+                                            {
+                                                <a href="#" data-bs-toggle="modal" data-bs-target="#imageModal_@news.Id" data-bs-placement="top">
+                                                    <img class="img-thumbnail" style="height: 55px; width: 80px; object-fit: cover;" src="@news.ImageUrl" alt="@title">
+                                                </a>
+                                            }
+                                            else
+                                            {
+                                                <span class="text-muted">@Localizer["NoImage"]</span>
+                                            }
+                                        </td>
+
+                                        <td width="15%">
+                                            <h5 class="fw-500 my-0">@title</h5>
+                                        </td>
+                                        <td width="15%">
+                                            <h5 class="fw-500 my-0">@Entitle</h5>
+                                        </td>
+                                        
+
+                                     
+
+                                        <td width="10%">
+                                            <span class="text-muted">@news.CreatedAt.ToString("yyyy/MM/dd")</span>
+                                        </td>
+
+                                        <td style="text-align:center" width="10%">
+                                            <ul class="control-menu">
+                                                <!-- Edit -->
+                                                <li>
+                                                    <a asp-action="Edit" asp-route-id="@news.Id" title="@Localizer["Edit"]">
+                                                        <div class="icon-bg">
+                                                            <i class="fa-solid fa-pen-to-square"></i>
+                                                        </div>
+                                                    </a>
+                                                </li>
+
+                                                <!-- Delete -->
+                                                <li>
+                                                    <a href="#" style="color: red" data-bs-toggle="modal" data-bs-target="#deleteModal_@news.Id" data-bs-placement="top" title="@Localizer["Delete"]">
+                                                        <div class="icon-bg">
+                                                            <i class="fa-solid fa-trash-can"></i>
+                                                        </div>
+                                                    </a>
+                                                </li>
+                                            </ul>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                        @if (!Model.Items.Any())
+                            {
+                                <div class="d-flex flex-column align-items-center justify-content-center text-center py-5 mt-3">
+                                    <i class="fas fa-video-slash fa-3x text-muted mb-3"></i>
+                                    <p class="text-muted mb-3 text-center">@Localizer["NoNewsToDisplay"]</p>
+                                    <a href="@Url.Action("Create")" class="btn btn-rss">@Localizer["AddFirstNews"]</a>
+                                </div>
+                            }
+                        <!-- الترقيم -->
+                        @if (Model != null && Model.TotalCount > 0)
+                        {
+                            <div class="row mt-3">
+                                <div class="col-md-6">
+                                    <div class="dataTables_info" id="example_info" role="status" aria-live="polite">
+                                        @($"{Localizer["ShowingEntries"]} {(Model.PageNumber - 1) * Model.PageSize + 1} {Localizer["To"]} {Math.Min(Model.PageNumber * Model.PageSize, Model.TotalCount)} {Localizer["From"]}               {Model.TotalCount} {Localizer["Entries"]}")
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="dataTables_paginate paging_simple_numbers" id="example_paginate">
+                                        <ul class="pagination justify-content-end">
+                                            <!-- زر السابق -->
+                                            <li class="paginate_button page-item @(Model.PageNumber > 1 ? "" : "disabled")">
+                                                <a href="@Url.Action("Index", new { 
+                                                    pageNumber = Model.PageNumber - 1, 
+                                                    pageSize = Model.PageSize,
+                                                    filter = ViewBag.Filter
+                                                })" class="page-link">@Localizer["Previous"]</a>
+                                            </li>
+                        
+                                            <!-- أرقام الصفحات -->
+                                            @for (int i = 1; i <= Model.TotalPages; i++)
+                                            {
+                                                <li class="paginate_button page-item @(i == Model.PageNumber ? "active" : "")">
+                                                    <a href="@Url.Action("Index", new { 
+                                                        pageNumber = i, 
+                                                        pageSize = Model.PageSize,
+                                                        filter = ViewBag.Filter
+                                                    })" class="page-link">@i</a>
+                                                </li>
+                                            }
+                        
+                                            <!-- زر التالي -->
+                                            <li class="paginate_button page-item @(Model.PageNumber < Model.TotalPages ? "" : "disabled")">
+                                                <a href="@Url.Action("Index", new { 
+                                                    pageNumber = Model.PageNumber + 1, 
+                                                    pageSize = Model.PageSize,
+                                                    filter = ViewBag.Filter
+                                                })" class="page-link">@Localizer["Next"]</a>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                       </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script>
+        <script>
+          $(document).ready(function () {
+            // التحقق من وجود toastr قبل الاستخدام
+            if (typeof toastr === 'undefined') {
+                console.error('Toastr library is not loaded!');
+                return;
+            }
+
+            // إعدادات Toastr
+            toastr.options = {
+                positionClass: "toast-top-center",
+                closeButton: true,
+                progressBar: true,
+                timeOut: 5000,
+                extendedTimeOut: 2000,
+                preventDuplicates: true,
+                newestOnTop: true,
+                rtl: @(System.Threading.Thread.CurrentThread.CurrentCulture.TextInfo.IsRightToLeft ? "true" : "false")
+            };
+
+            // دالة لتنظيف النص وعرض الرسائل
+            function showTempDataMessage(type, message) {
+                if (!message) return;
+
+                const cleanMessage = message
+                    .replace(/'/g, "\\'")
+                    .replace(/\r/g, '')
+                    .replace(/\n/g, '<br/>');
+
+                toastr[type](cleanMessage);
+            }
+
+            // عرض الرسائل
+            @if (TempData["Success"] != null)
+            {
+                    <text>showTempDataMessage('success', '@Html.Raw(TempData["Success"])');</text>
+                    TempData.Remove("Success");
+            }
+
+            @if (TempData["Error"] != null)
+            {
+                    <text>showTempDataMessage('error', '@Html.Raw(TempData["Error"])');</text>
+                    TempData.Remove("Error");
+            }
+
+            @if (TempData["Warning"] != null)
+            {
+                    <text>showTempDataMessage('warning', '@Html.Raw(TempData["Warning"])');</text>
+                    TempData.Remove("Warning");
+            }
+
+            @if (TempData["Info"] != null)
+            {
+                    <text>showTempDataMessage('info', '@Html.Raw(TempData["Info"])');</text>
+                    TempData.Remove("Info");
+            }
+        });
+    </script>
+    </script>
+}

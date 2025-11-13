@@ -1,0 +1,96 @@
+﻿@using FClub.Application.Common
+@using FClub.Domain.DTOS.ContactUsForm
+@model ContactListResponse
+@inject IAppLocalizer Localizer
+
+@{
+    ViewData["Title"] = "ContactUs Info";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+<section class="content">
+    <div class="row">
+        <div class="col-12">
+            <div class="box-head">
+                <div class="box-body-head">
+                    <ul class="bubbles">
+                        @for (int i = 0; i < 20; i++)
+                        {
+                            <li class="bubble"></li>
+                        }
+                    </ul>
+                    <div class="clearfix">
+                        <div class="row">
+                            <div class="col-sm-6 col-8 d-flex align-items-center">
+                                <h4 class="text-capitalize">
+                                    <span class="quick-link">
+                                        <b>@Localizer["Details"]</b>
+                                    </span>
+                                </h4>
+                            </div>
+                            <div class="col-sm-6 col-4 d-flex justify-content-end">
+                                <a href="@Url.Action("Index")" class="btn btn-rss float-end">@Localizer["Back"]</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-xl-12 col-12">
+            <div class="box">
+                <div class="box-body">
+                    <div class="table-responsive">
+                        <table class="table table mb-0">
+                            <tbody>
+                                <tr>
+                                    <th scope="col" style="width: 15%;">
+                                        <div class="title">@Localizer["SubmissionDate"]</div>
+                                    </th>
+                                    <td>
+                                        <h5 class="fw-500 my-0">
+                                            @Model.CreatedAt.ToString("dd / MM / yyyy")
+                                        </h5>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th scope="col" style="width: 15%;">
+                                        <div class="title">@Localizer["Name"]</div>
+                                    </th>
+                                    <td>
+                                        <h5 class="fw-500 my-0 min-w-150">@Model.FullName</h5>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th scope="col" style="width: 15%;">
+                                        <div class="title">@Localizer["Email"]</div>
+                                    </th>
+                                    <td>
+                                        <h5 class="fw-500 my-0">@Model.Email</h5>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th scope="col" style="width: 15%;">
+                                        <div class="title">@Localizer["Subject"]</div>
+                                    </th>
+                                    <td>
+                                        <h5 class="fw-500 my-0">@Model.Subject</h5>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th scope="col" style="width: 15%;">
+                                        <div class="title">@Localizer["Message"]</div>
+                                    </th>
+                                    <td>
+                                        <h5 class="fw-500 my-0">@Model.Massage</h5>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

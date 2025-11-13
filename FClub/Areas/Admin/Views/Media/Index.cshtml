@@ -1,0 +1,289 @@
+﻿@using FClub.Application.Common
+@model PagedResultN<FClub.Domain.DTOS.MediaCenter.MediaAlbumDto>
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IAppLocalizer Localizer
+@{
+    ViewData["Title"] = Localizer["ManageMediaAlbums"];
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+<section class="content">
+    <div class="row">
+        <div class="col-12">
+            <div class="box-head">
+                <div class="box-body-head">
+                    <ul class="bubbles">
+                        @for (int i = 1; i <= 20; i++)
+                        {
+                            <li class="bubble"></li>
+                        }
+                    </ul>
+                    <div class="clearfix">
+                        <div class="row">
+                            <div class="col-md-3 col-12 d-flex align-items-center">
+                                <h4 class="text-capitalize">
+                                    <span class="quick-link"><b>@Localizer["MediaManagement"]</b></span>
+                                </h4>
+                            </div>
+                            <div class="col-md-9 col-12 d-flex justify-content-md-end justify-content-start">
+                                <a href="@Url.Action("CreateAlbum")" class="btn btn-rss me-2">
+                                    <i class="fa fa-plus"></i> @Localizer["AddNew"]
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-xl-12 col-12">
+            <div class="box">
+                <div class="box-body px-0">
+                    <div class="table-responsive">
+                        <table id="example" class="table table dataTable mb-0 text-center table-striped no-footer">
+                            <thead>
+                                <tr>
+                                    <th scope="col">@Localizer["TitleEN"]</th>
+                                    <th scope="col">@Localizer["TitleAR"]</th>
+                                    <th scope="col">@Localizer["MediaCount"]</th>
+                                    <th scope="col">@Localizer["Date"]</th>
+                                    <th scope="col">@Localizer["Controls"]</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var album in Model.Items)
+                                {
+                                    <tr id="tr_@album.Id">
+                                        <td>
+                                            @if (!string.IsNullOrEmpty(album.Title))
+                                            {
+                                                <span class="text-muted">
+                                                    @album.Title
+                                                </span>
+                                            }
+                                            else
+                                            {
+                                                <span class="text-muted">@Localizer["NoTitle"]</span>
+                                            }
+                                        </td>
+                                        <td>
+                                            @if (!string.IsNullOrEmpty(album.TitleAr))
+                                            {
+                                                <span class="text-muted">
+                                                    @album.TitleAr
+                                                </span>
+                                            }
+                                            else
+                                            {
+                                                <span class="text-muted">@Localizer["NoTitle"]</span>
+                                            }
+                                        </td>
+                                        <td width="10%">
+                                            <div>
+                                                <i class="fas fa-image ms-1"></i>
+                                                @(album.MediaItems?.Count ?? 0)
+                                            </div>
+                                        </td>
+                                        <td width="15%">
+                                            @(album.AlbumDate?.ToString("yyyy/MM/dd") ?? Localizer["NoDate"])
+                                        </td>
+                                        <td style="text-align:center">
+                                            <ul class="control-menu">
+                                                
+                                                <li>
+                                                    <a href="@Url.Action("EditAlbumProperties", new { id = album.Id })" title="@Localizer["EditAlbum"]">
+                                                        <div class="icon-bg">
+                                                                                                            <i class="fa-solid fa-pen-to-square"></i>
+                                                        </div>
+                                                    </a>
+                                                </li>
+
+                                                <li>
+                                                    <a href="@Url.Action("EditAlbum", new { id = album.Id })" title="@Localizer["EditMedia"]">
+                                                        <div class="icon-bg">
+                                                            <i class="fa-solid fa-photo-film"></i> 
+                                                        </div>
+                                                    </a>
+                                                </li>
+                                                <li>
+                                                    <a href="#" data-bs-toggle="modal" data-bs-target="#deleteModal_@album.Id" title="@Localizer["Delete"]">
+                                                        <div class="icon-bg">
+                                                            <i class="fa-solid fa-trash"></i>
+                                                        </div>
+                                                    </a>
+                                                </li>
+                                            </ul>
+
+                                            <!-- Modal for Delete Confirmation -->
+                                            <div class="modal fade" id="deleteModal_@album.Id" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true" style="backdrop-filter: blur(1px); background-color: #00000094; align-items: center;">
+                                                <div class="modal-dialog">
+                                                    <div class="modal-content">
+                                                        <div class="modal-header ">
+                                                            <h5 class="modal-title" id="deleteModalLabel">@Localizer["DeleteAlbum"]</h5>
+                                                            <button type="button" class="btn-close " data-bs-dismiss="modal" aria-label="Close"></button>
+                                                        </div>
+                                                        <div class="modal-body">
+                                                            @Localizer["DeleteConfirmationMessage"]
+                                                        </div>
+                                                        <div class="modal-footer text-end">
+                                                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@Localizer["Close"]</button>
+                                                            <form method="post" action="@Url.Action("DeleteAlbum", new { id = album.Id })" style="display: inline;">
+                                                                @Html.AntiForgeryToken()
+                                                                <button type="submit" class="btn btn-danger">@Localizer["ConfirmDelete"]</button>
+                                                            </form>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+
+                        @if (!Model.Items.Any())
+                        {
+                            <div class="text-center py-5">
+                                <i class="fas fa-images fa-3x text-muted mb-3"></i>
+                                <p class="text-muted">@Localizer["NoMediaToDisplay"]</p>
+                                <a href="@Url.Action("CreateAlbum")" class="btn btn-rss">@Localizer["AddNew"]</a>
+                            </div>
+                        }
+
+                        <!-- الترقيم -->
+                        @if (Model != null && Model.TotalCount > 0)
+                        {
+                            <div class="row mt-3">
+                                <div class="col-md-6">
+                                 <div class="dataTables_info" id="example_info" role="status" aria-live="polite">
+@($"{Localizer["ShowingEntries"]} {(Model.PageNumber - 1) * Model.PageSize + 1} {Localizer["To"]} {Math.Min(Model.PageNumber * Model.PageSize, Model.TotalCount)} {Localizer["From"]} {Model.TotalCount} {Localizer["Entries"]}")
+</div>
+
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="dataTables_paginate paging_simple_numbers" id="example_paginate">
+                                        <ul class="pagination justify-content-end">
+                                            <li class="paginate_button page-item @(Model.HasPrevious ? "" : "disabled")">
+                                                <a href="@Url.Action("Index", new { 
+                                                    type = ViewBag.SelectedMediaType, 
+                                                    pageNumber = Model.PreviousPageNumber, 
+                                                    pageSize = Model.PageSize 
+                                                })" class="page-link">@Localizer["Previous"]</a>
+                                            </li>
+
+                                            @for (int i = 1; i <= Model.TotalPages; i++)
+                                            {
+                                                <li class="paginate_button page-item @(i == Model.PageNumber ? "active" : "")">
+                                                    <a href="@Url.Action("Index", new { 
+                                                        type = ViewBag.SelectedMediaType, 
+                                                        pageNumber = i, 
+                                                        pageSize = Model.PageSize 
+                                                    })" class="page-link">@i</a>
+                                                </li>
+                                            }
+
+                                            <li class="paginate_button page-item @(Model.HasNext ? "" : "disabled")">
+                                                <a href="@Url.Action("Index", new { 
+                                                    type = ViewBag.SelectedMediaType, 
+                                                    pageNumber = Model.NextPageNumber, 
+                                                    pageSize = Model.PageSize 
+                                                })" class="page-link">@Localizer["Next"]</a>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            // Initialize DataTable
+            $('#example').DataTable({
+                language: {
+                    url: '//cdn.datatables.net/plug-ins/1.13.6/i18n/ar.json'
+                },
+                ordering: true,
+                paging: false, // تعطيل الترقيم الخاص بـ DataTable لأننا نستخدم الترقيم المخصص
+                info: false,   // تعطيل معلومات الترقيم الخاصة بـ DataTable
+                searching: true,
+                columnDefs: [
+                    {
+                        targets: [2], // عمود عدد الوسائط
+                        searchable: true
+                    }
+                ]
+            });
+        });
+         // دالة لتهيئة وعرض رسائل Toastr
+     
+     
+
+        // تهيئة الرسائل عند تحميل الصفحة
+        $(document).ready(function () {
+                  // إعدادات Toastr
+            toastr.options = {
+                positionClass: "toast-top-center",
+                closeButton: true,
+                progressBar: true,
+                timeOut: 5000,
+                extendedTimeOut: 2000,
+                preventDuplicates: true,
+                newestOnTop: true,
+                rtl: @(System.Threading.Thread.CurrentThread.CurrentCulture.TextInfo.IsRightToLeft ? "true" : "false")
+            };
+
+            // دالة لتنظيف النص وعرض الرسائل
+            function showTempDataMessage(type, message) {
+                if (!message || typeof toastr === 'undefined') return;
+
+                try {
+                    const cleanMessage = message
+                        .replace(/'/g, "\\'")
+                        .replace(/\r/g, '')
+                        .replace(/\n/g, '<br/>')
+                        .replace(/<script/gi, '&lt;script')
+                        .replace(/<\/script/gi, '&lt;/script');
+
+                    toastr[type](cleanMessage);
+                } catch (error) {
+                    console.error('Error displaying toastr message:', error);
+                }
+            }
+
+            // عرض الرسائل
+            @if (TempData["Success"] != null)
+            {
+                    <text>showTempDataMessage('success', '@Html.Raw(TempData["Success"])');</text>
+                    TempData.Remove("Success");
+            }
+
+            @if (TempData["Error"] != null)
+            {
+                    <text>showTempDataMessage('error', '@Html.Raw(TempData["Error"])');</text>
+                    TempData.Remove("Error");
+            }
+
+            @if (TempData["Warning"] != null)
+            {
+                    <text>showTempDataMessage('warning', '@Html.Raw(TempData["Warning"])');</text>
+                    TempData.Remove("Warning");
+            }
+
+            @if (TempData["Info"] != null)
+            {
+                    <text>showTempDataMessage('info', '@Html.Raw(TempData["Info"])');</text>
+                    TempData.Remove("Info");
+            }
+        }
+        });
+    </script>
+}

@@ -1,0 +1,163 @@
+﻿@using FClub.Application.Common
+@using FClub.Areas.Admin.VM
+@using FClub.Domain.DTOS.Section
+@model PagedResult<SectionDto>
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IAppLocalizer Localizer
+@{
+    ViewData["Title"] = Localizer["AboutAcademy"];
+    Layout = "/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+<section class="content">
+    <div class="row">
+        <div class="col-12">
+            <div class="box-head">
+                <div class="box-body-head">
+                    <ul class="bubbles">
+                        @for (int i = 1; i <= 20; i++)
+                        {
+                            <li class="bubble"></li>
+                        }
+                    </ul>
+                    <div class="clearfix">
+                        <div class="row">
+                            <div class="col-md-3 col-12 d-flex align-items-center">
+                                <h4 class="text-capitalize">
+                                    <span class="quick-link"><b>@Localizer["AboutClub"]</b></span>
+                                </h4>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-xl-12 col-12">
+            <div class="box">
+                <form class="inline-form" method="post" action="@Url.Action("BulkAction")">
+                    @Html.AntiForgeryToken()
+                    <div class="box-body px-0 py-0">
+                        <div class="table-responsive">
+                            <table id="example" class="table table dataTable mb-0 text-center table-striped no-footer">
+                                <thead>
+                                    <tr>
+                                        <th scope="col" width="15%">@Localizer["Image"]</th>
+                                        <th scope="col" width="20%">@Localizer["TitleEN"]</th>
+                                        <th scope="col" width="20%">@Localizer["TitleAR"]</th>
+                                        <th scope="col" width="15%">@Localizer["Controls"]</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var Section in Model.Items)
+                                    {
+                                        var enTranslation = Section.Translations?.FirstOrDefault(t => t.LanguageCode == "en");
+                                        var arTranslation = Section.Translations?.FirstOrDefault(t => t.LanguageCode == "ar");
+                                        <tr id="tr_@Section.Id">
+                                            <td width="15%">
+                                                @if (!string.IsNullOrEmpty(Section.ImageUrl))
+                                                {
+                                                    <a href="#" data-bs-toggle="modal" data-bs-target="#imageModal_@Section.Id">
+                                                        <img class="img-thumbnail" style="height: 45px; width: 45px; object-fit: cover;" src="@Section.ImageUrl" alt="@enTranslation?.Title">
+                                                    </a>
+                                                }
+                                                else
+                                                {
+                                                    <span class="text-muted">@Localizer["NoImage"]</span>
+                                                }
+                                            </td>
+                                            <td width="20%">
+                                                <h6 class="fw-500 my-0">@(enTranslation?.Title ?? Localizer["NoTitle"])</h6>
+                                            </td>
+                                            <td width="20%">
+                                                <h6 class="fw-500 my-0">@(arTranslation?.Title ?? Localizer["NoTitleAR"])</h6>
+                                            </td>
+                                            <td width="15%">
+                                                <ul class="control-menu" style="padding: 0; margin: 0; display: flex; gap: 5px; justify-content: center;">
+                                                    <li style="list-style: none;">
+                                                        <a href="@Url.Action("Edit", new { id = Section.Id })" title="@Localizer["Edit"]" style="padding: 5px; display: block;">
+                                                            <div class="icon-bg" style="width: 30px; height: 30px; display: flex; align-items: center; justify-content: center;">
+                                                                <i class="fa-solid fa-pen-to-square" style="font-size: 14px;"></i>
+                                                            </div>
+                                                        </a>
+                                                    </li>
+                                                </ul>
+
+                                                <!-- Image Modal -->
+                                                <div class="modal fade" id="imageModal_@Section.Id" tabindex="-1" aria-hidden="true" style="backdrop-filter: blur(1px); background-color: #00000094; align-items: center;">
+                                                    <div class="modal-dialog">
+                                                        <div class="modal-content">
+                                                            <div class="modal-body">
+                                                                @if (!string.IsNullOrEmpty(Section.ImageUrl))
+                                                                {
+                                                                    <img class="img-fluid rounded" src="@Section.ImageUrl" alt="@enTranslation?.Title">
+                                                                }
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+
+                            <!-- الترقيم -->
+                            @if (Model != null && Model.TotalCount > 0)
+                            {
+                                <div class="row mt-3">
+                                    <div class="col-md-6">
+                                        <div class="dataTables_info " id="example_info" role="status" aria-live="polite">
+                                            @($"{Localizer["ShowingEntries"]} {(Model.PageNumber - 1) * Model.PageSize + 1} {Localizer["To"]} {Math.Min(Model.PageNumber * Model.PageSize, Model.TotalCount)} {Localizer["From"]} {Model.TotalCount} {Localizer["Entries"]}")
+
+                                            @* @($"{Localizer["ShowingEntries"]} {(Model.PageNumber - 1) * Model.PageSize + 1} - {Math.Min(Model.PageNumber * Model.PageSize, Model.TotalCount)} / {Model.TotalCount}") *@
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="dataTables_paginate paging_simple_numbers" id="example_paginate">
+                                            <ul class="pagination justify-content-end ms-2 me-2">
+                                                <li class="paginate_button page-item @(Model.HasPrevious ? "" : "disabled")">
+                                                    <a href="@Url.Action("Index", new { pageNumber = Model.PageNumber - 1, pageSize = Model.PageSize, searchTerm = ViewBag.SearchTerm, isActive = ViewBag.IsActive, gender = ViewBag.Gender })"
+                                                       class="page-link">@Localizer["Previous"]</a>
+                                                </li>
+
+                                                @for (int i = 1; i <= Model.TotalPages; i++)
+                                                {
+                                                    <li class="paginate_button page-item @(i == Model.PageNumber ? "active" : "")">
+                                                        <a href="@Url.Action("Index", new { pageNumber = i, pageSize = Model.PageSize, searchTerm = ViewBag.SearchTerm, isActive = ViewBag.IsActive, gender = ViewBag.Gender })"
+                                                           class="page-link">@i</a>
+                                                    </li>
+                                                }
+
+                                                <li class="paginate_button page-item @(Model.HasNext ? "" : "disabled")">
+                                                    <a href="@Url.Action("Index", new { pageNumber = Model.PageNumber + 1, pageSize = Model.PageSize, searchTerm = ViewBag.SearchTerm, isActive = ViewBag.IsActive, gender = ViewBag.Gender })"
+                                                       class="page-link">@Localizer["Next"]</a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script>
+        $(document).ready(function() {
+            $('#example').DataTable({
+                "paging": false,        // تعطيل الترقيم التلقائي
+                "searching": false,     // تعطيل شريط البحث
+                "info": false,          // تعطيل معلومات "عرض X إلى Y من Z مدخل"
+                "ordering": true,       // يمكنك تعطيل الترتيب أيضاً إذا أردت
+                "dom": 'lrtip'         // إعدادات متقدمة للتحكم في العناصر الظاهرة
+            });
+        });
+    </script>
+}

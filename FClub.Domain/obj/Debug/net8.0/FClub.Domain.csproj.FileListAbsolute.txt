@@ -1,0 +1,49 @@
+D:\Fogera clube\FClub.Domain\bin\Debug\net8.0\FClub.Domain.deps.json
+D:\Fogera clube\FClub.Domain\bin\Debug\net8.0\FClub.Domain.dll
+D:\Fogera clube\FClub.Domain\bin\Debug\net8.0\FClub.Domain.pdb
+D:\Fogera clube\FClub.Domain\obj\Debug\net8.0\FClub.Domain.GeneratedMSBuildEditorConfig.editorconfig
+D:\Fogera clube\FClub.Domain\obj\Debug\net8.0\FClub.Domain.AssemblyInfoInputs.cache
+D:\Fogera clube\FClub.Domain\obj\Debug\net8.0\FClub.Domain.AssemblyInfo.cs
+D:\Fogera clube\FClub.Domain\obj\Debug\net8.0\FClub.Domain.csproj.CoreCompileInputs.cache
+D:\Fogera clube\FClub.Domain\obj\Debug\net8.0\FClub.Domain.sourcelink.json
+D:\Fogera clube\FClub.Domain\obj\Debug\net8.0\FClub.Domain.dll
+D:\Fogera clube\FClub.Domain\obj\Debug\net8.0\refint\FClub.Domain.dll
+D:\Fogera clube\FClub.Domain\obj\Debug\net8.0\FClub.Domain.pdb
+D:\Fogera clube\FClub.Domain\obj\Debug\net8.0\ref\FClub.Domain.dll
+D:\HFClub\FClubCMS\FClub.Domain\bin\Debug\net8.0\FClub.Domain.deps.json
+D:\HFClub\FClubCMS\FClub.Domain\bin\Debug\net8.0\FClub.Domain.dll
+D:\HFClub\FClubCMS\FClub.Domain\bin\Debug\net8.0\FClub.Domain.pdb
+D:\HFClub\FClubCMS\FClub.Domain\obj\Debug\net8.0\FClub.Domain.GeneratedMSBuildEditorConfig.editorconfig
+D:\HFClub\FClubCMS\FClub.Domain\obj\Debug\net8.0\FClub.Domain.AssemblyInfoInputs.cache
+D:\HFClub\FClubCMS\FClub.Domain\obj\Debug\net8.0\FClub.Domain.AssemblyInfo.cs
+D:\HFClub\FClubCMS\FClub.Domain\obj\Debug\net8.0\FClub.Domain.csproj.CoreCompileInputs.cache
+D:\HFClub\FClubCMS\FClub.Domain\obj\Debug\net8.0\FClub.Domain.sourcelink.json
+D:\HFClub\FClubCMS\FClub.Domain\obj\Debug\net8.0\FClub.Domain.dll
+D:\HFClub\FClubCMS\FClub.Domain\obj\Debug\net8.0\refint\FClub.Domain.dll
+D:\HFClub\FClubCMS\FClub.Domain\obj\Debug\net8.0\FClub.Domain.pdb
+D:\HFClub\FClubCMS\FClub.Domain\obj\Debug\net8.0\ref\FClub.Domain.dll
+D:\Final\FClubCMS\FClub.Domain\bin\Debug\net8.0\FClub.Domain.deps.json
+D:\Final\FClubCMS\FClub.Domain\bin\Debug\net8.0\FClub.Domain.dll
+D:\Final\FClubCMS\FClub.Domain\bin\Debug\net8.0\FClub.Domain.pdb
+D:\Final\FClubCMS\FClub.Domain\obj\Debug\net8.0\FClub.Domain.GeneratedMSBuildEditorConfig.editorconfig
+D:\Final\FClubCMS\FClub.Domain\obj\Debug\net8.0\FClub.Domain.AssemblyInfoInputs.cache
+D:\Final\FClubCMS\FClub.Domain\obj\Debug\net8.0\FClub.Domain.AssemblyInfo.cs
+D:\Final\FClubCMS\FClub.Domain\obj\Debug\net8.0\FClub.Domain.csproj.CoreCompileInputs.cache
+D:\Final\FClubCMS\FClub.Domain\obj\Debug\net8.0\FClub.Domain.sourcelink.json
+D:\Final\FClubCMS\FClub.Domain\obj\Debug\net8.0\FClub.Domain.dll
+D:\Final\FClubCMS\FClub.Domain\obj\Debug\net8.0\refint\FClub.Domain.dll
+D:\Final\FClubCMS\FClub.Domain\obj\Debug\net8.0\FClub.Domain.pdb
+D:\Final\FClubCMS\FClub.Domain\obj\Debug\net8.0\ref\FClub.Domain.dll
+D:\Final\New folder\FClubCMS\FClub.Domain\bin\Debug\net8.0\FClub.Domain.deps.json
+D:\Final\New folder\FClubCMS\FClub.Domain\bin\Debug\net8.0\FClub.Domain.dll
+D:\Final\New folder\FClubCMS\FClub.Domain\bin\Debug\net8.0\FClub.Domain.pdb
+D:\Final\New folder\FClubCMS\FClub.Domain\obj\Debug\net8.0\FClub.Domain.csproj.AssemblyReference.cache
+D:\Final\New folder\FClubCMS\FClub.Domain\obj\Debug\net8.0\FClub.Domain.GeneratedMSBuildEditorConfig.editorconfig
+D:\Final\New folder\FClubCMS\FClub.Domain\obj\Debug\net8.0\FClub.Domain.AssemblyInfoInputs.cache
+D:\Final\New folder\FClubCMS\FClub.Domain\obj\Debug\net8.0\FClub.Domain.AssemblyInfo.cs
+D:\Final\New folder\FClubCMS\FClub.Domain\obj\Debug\net8.0\FClub.Domain.csproj.CoreCompileInputs.cache
+D:\Final\New folder\FClubCMS\FClub.Domain\obj\Debug\net8.0\FClub.Domain.sourcelink.json
+D:\Final\New folder\FClubCMS\FClub.Domain\obj\Debug\net8.0\FClub.Domain.dll
+D:\Final\New folder\FClubCMS\FClub.Domain\obj\Debug\net8.0\refint\FClub.Domain.dll
+D:\Final\New folder\FClubCMS\FClub.Domain\obj\Debug\net8.0\FClub.Domain.pdb
+D:\Final\New folder\FClubCMS\FClub.Domain\obj\Debug\net8.0\ref\FClub.Domain.dll

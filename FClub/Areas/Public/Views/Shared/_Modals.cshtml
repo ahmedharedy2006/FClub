@@ -1,0 +1,64 @@
+﻿@* <div class="crt_mobile_menu">
+    <div class="menu-backdrop"></div>
+    <nav class="menu-box">
+        <div class="close-btn">
+            <i class="icon-close"></i>
+        </div>
+        <form role="search" method="get" action="#">
+            <input type="search" class="search" placeholder="Search..." value="" title="Search">
+            <button type="submit" class="sch_btn" aria-label="Search">
+                <i class="icon-search"></i>
+            </button>
+        </form>
+        <div class="menu-outer"></div>
+    </nav>
+</div>
+
+<div id="search-popup" class="search-popup">
+    <div class="close-search">
+        <i class="fa fa-times"></i>
+    </div>
+    <div class="popup-inner">
+        <div class="overlay-layer"></div>
+        <div class="search-form">
+            <fieldset>
+                <form role="search" method="get" action="#">
+                    <input type="search" class="search" placeholder="Search..." value="" title="Search" />
+                    <button type="submit" class="sch_btn" aria-label="Search">
+                        <i class="icon-search"></i>
+                    </button>
+                </form>
+            </fieldset>
+        </div>
+    </div>
+</div>
+
+<div class="modal_popup one">
+    <div class="modal-popup-inner">
+        <div class="close-modal">
+            <i class="fa fa-times"></i>
+        </div>
+        <div class="modal_box">
+            <div class="row">
+                <div class="col-lg-12 col-md-12 about_company_inner">
+                    <div class="map-container">
+                        @{
+                            var mapUrl = !string.IsNullOrEmpty(Model) &&
+                            Model.GoogleMapUrl.Contains("google.com/maps/embed") ?
+                            Model.GoogleMapUrl :
+                            "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3612.1818467419093!2d56.31178247595843!3d25.12954223443656!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ef4f8a27294264f%3A0x1c8d26912cb2c0b5!2sFujairah%20Science%20Club!5e0!3m2!1sen!2seg!4v1760184092315!5m2!1sen!2seg";
+                        }
+                        <iframe src="@mapUrl"
+                                width="600"
+                                height="450"
+                                style="border:0;"
+                                allowfullscreen=""
+                                loading="lazy"
+                                referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div> *@

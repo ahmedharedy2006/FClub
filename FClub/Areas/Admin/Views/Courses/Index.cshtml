@@ -1,0 +1,250 @@
+﻿@inject IAppLocalizer Localizer
+@using FClub.Application.Common
+@using FClub.Domain.DTOS.Course
+@inject IAppLocalizer Localizer
+
+@model FClub.Domain.DTOS.Filter.PagedResultN<CourseDto>
+@{
+    ViewData["Title"] = Localizer["CourseManagement"];
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+<section class="content">
+    <div class="row">
+        <div class="col-12">
+            <div class="box-head">
+                <div class="box-body-head">
+                    <ul class="bubbles">
+                        @for (int i = 0; i < 20; i++)
+                        {
+                            <li class="bubble"></li>
+                        }
+                    </ul>
+
+                    <div class="clearfix">
+                        <div class="row">
+                            <div class="col-md-3 col-12 d-flex align-items-center">
+                                <h4 class="text-capitalize">
+                                    <span class="quick-link">
+                                        <b>@Localizer["Courses"]</b>
+                                    </span>
+                                </h4>
+                            </div>
+
+                            <div class="col-md-9 col-12 d-flex justify-content-md-end justify-content-start">
+                                <a asp-action="Create" class="btn2 btn-rss">@Localizer["AddNew"]</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-xl-12 col-12">
+            <div class="box">
+                <div class="box-header">
+                    @* <!-- فلترة حسب التخصص أو العنوان -->
+                    <form method="get" class="d-flex gap-2">
+                        <input type="text" name="filter" class="form-control" style="width: auto;"
+                               placeholder="@Localizer["SearchBySpecializationOrTitle"]" value="@Model.">
+                        <button type="submit" class="btn btn-primary">@Localizer["Search"]</button>
+                        @if (!string.IsNullOrEmpty(Model.Filter))
+                        {
+                            <a asp-action="Index" class="btn btn-secondary">@Localizer["Reset"]</a>
+                        }
+                    </form> *@
+                </div>
+
+                <div class="box-body px-0">
+                    <div class="table-responsive">
+                        <!-- Delete Selected Modal -->
+                        <div class="modal fade" id="deleteSelectedModal" tabindex="-1" aria-labelledby="deleteSelectedModalLabel" aria-hidden="true">
+                            <div class="modal-dialog">
+                                <div class="modal-content">
+                                    <div class="modal-header">
+                                        <h5 class="modal-title" id="deleteSelectedModalLabel">@Localizer["DeleteData"]</h5>
+                                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="@Localizer["Close"]"></button>
+                                    </div>
+                                    <div class="modal-body">
+                                        @Localizer["ConfirmDeleteSelected"]
+                                    </div>
+                                    <div class="modal-footer text-end">
+                                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@Localizer["Close"]</button>
+                                        <input type="submit" name="del_all" value="@Localizer["ConfirmDelete"]" class="btn btn-danger">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <table id="coursesTable" class="table table dataTable mb-0 text-center table-striped no-footer" style="width:100%">
+                            <thead>
+                                <tr role="row">
+                               
+                                    @* <th scope="col" class="sorting">@Localizer["SpecializationEn"]</th> *@
+                                    <th scope="col" class="sorting">@Localizer["CourseTitleAr"]</th>
+                                    <th scope="col" class="sorting">@Localizer["CourseTitleEn"]</th>
+                                    @* <th scope="col" class="sorting">@Localizer["Location"]</th> *@
+                                    <th scope="col" class="sorting">@Localizer["StartDate"]</th>
+                                    <th scope="col" class="sorting">@Localizer["EndDate"]</th>
+                                    <th scope="col" class="sorting">@Localizer["Attachment"]</th>
+                                    <th scope="col" class="sorting">@Localizer["Controls"]</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var course in Model.Items)
+                                {
+                                    var arabicTranslation = course.Translations.FirstOrDefault(t => t.LanguageCode == "ar") ?? course.Translations.FirstOrDefault();
+                                    var title = arabicTranslation?.Title ?? Localizer["NoTitle"];
+                                    var EnglishTranslation = course.Translations.FirstOrDefault(t => t.LanguageCode == "en") ?? course.Translations.FirstOrDefault();
+                                    var titleen = EnglishTranslation?.Title ?? Localizer["NoTitle"];
+                                    <!-- Delete Modal for each course -->
+                                    <div class="modal fade" id="deleteModal_@course.Id" tabindex="-1" aria-labelledby="deleteModalLabel_@course.Id" aria-hidden="true" style="backdrop-filter: blur(1px); background-color: #00000094; align-items: center;">
+                                        <div class="modal-dialog">
+                                            <div class="modal-content">
+                                                <div class="modal-header">
+                                                    <h5 class="modal-title" id="deleteModalLabel_@course.Id">@Localizer["DeleteData"]</h5>
+                                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="@Localizer["Close"]"></button>
+                                                </div>
+                                                <div class="modal-body">
+                                                    @Localizer["ConfirmDeleteCourse"]
+                                                </div>
+                                                <div class="modal-footer text-end">
+                                                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@Localizer["Close"]</button>
+                                                    <form asp-action="Delete" method="post" style="display: inline;">
+                                                        @Html.AntiForgeryToken()
+                                                        <input type="hidden" name="id" value="@course.Id" />
+                                                        <button type="submit" class="btn btn-danger">@Localizer["ConfirmDelete"]</button>
+                                                    </form>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+
+
+                                    <tr id="tr_@course.Id" role="row" class="@(course.Id % 2 == 0 ? "even" : "odd")">
+                                       
+
+                                        @* <td>
+                                            <span class="badge bg-primary">@course.Specialization</span>
+                                        </td> *@
+
+                                        <td>
+                                            <span>@title</span>
+                                        </td>
+
+                                        <td>
+                                            <span>@titleen</span>
+                                        </td>
+                                        @* <td>
+                                            <span>@course.Location</span>
+                                        </td> *@
+
+                                        <td>
+                                            <span class="text-muted">@course.StartDate.ToString("yyyy/MM/dd")</span>
+                                        </td>
+
+                                        <td>
+                                            <span class="text-muted">@course.EndDate.ToString("yyyy/MM/dd")</span>
+                                        </td>
+
+                                        <td>
+                                            @if (!string.IsNullOrEmpty(course.AttachmentPath))
+                                            {
+                                                <a href="@course.AttachmentPath" target="_blank" class="btn btn-sm btn-outline-primary">
+                                                    <i class="fa-solid fa-file-pdf"></i> @Localizer["ViewAttachment"]
+                                                </a>
+                                            }
+                                            else
+                                            {
+                                                <span class="text-muted">@Localizer["NoAttachment"]</span>
+                                            }
+                                        </td>
+
+                                        <td style="text-align:center">
+                                            <ul class="control-menu">
+                                                <!-- Edit -->
+                                                <li>
+                                                    <a asp-action="Edit" asp-route-id="@course.Id" title="@Localizer["Edit"]">
+                                                        <div class="icon-bg">
+                                                            <i class="fa-solid fa-pen-to-square"></i>
+                                                        </div>
+                                                    </a>
+                                                </li>
+
+                                                <!-- Delete -->
+                                                <li>
+                                                    <a href="#" style="color: red" data-bs-toggle="modal" data-bs-target="#deleteModal_@course.Id" data-bs-placement="top" title="@Localizer["Delete"]">
+                                                        <div class="icon-bg">
+                                                            <i class="fa-solid fa-trash-can"></i>
+                                                        </div>
+                                                    </a>
+                                                </li>
+                                            </ul>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+
+                        <!-- الترقيم -->
+                        @if (Model != null && Model.TotalCount > 0)
+                        {
+                            <div class="row mt-3">
+                                <div class="col-md-6">
+                                    <div class="dataTables_info " id="example_info" role="status" aria-live="polite">
+                                        @($"{Localizer["ShowingEntries"]} {(Model.PageNumber - 1) * Model.PageSize + 1} {Localizer["To"]} {Math.Min(Model.PageNumber * Model.PageSize, Model.TotalCount)} {Localizer["From"]} {Model.TotalCount} {Localizer["Entries"]}")
+
+                                        @* @($"{Localizer["ShowingEntries"]} {(Model.PageNumber - 1) * Model.PageSize + 1} - {Math.Min(Model.PageNumber * Model.PageSize, Model.TotalCount)} / {Model.TotalCount}") *@
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="dataTables_paginate paging_simple_numbers" id="example_paginate">
+                                        <ul class="pagination justify-content-end ms-2 me-2">
+                                            <li class="paginate_button page-item @(Model.HasPrevious ? "" : "disabled")">
+                                                <a href="@Url.Action("Index", new { pageNumber = Model.PageNumber - 1, pageSize = Model.PageSize, searchTerm = ViewBag.SearchTerm, isActive = ViewBag.IsActive, gender = ViewBag.Gender })"
+                                                   class="page-link">@Localizer["Previous"]</a>
+                                            </li>
+
+                                            @for (int i = 1; i <= Model.TotalPages; i++)
+                                            {
+                                                <li class="paginate_button page-item @(i == Model.PageNumber ? "active" : "")">
+                                                    <a href="@Url.Action("Index", new { pageNumber = i, pageSize = Model.PageSize, searchTerm = ViewBag.SearchTerm, isActive = ViewBag.IsActive, gender = ViewBag.Gender })"
+                                                       class="page-link">@i</a>
+                                                </li>
+                                            }
+
+                                            <li class="paginate_button page-item @(Model.HasNext ? "" : "disabled")">
+                                                <a href="@Url.Action("Index", new { pageNumber = Model.PageNumber + 1, pageSize = Model.PageSize, searchTerm = ViewBag.SearchTerm, isActive = ViewBag.IsActive, gender = ViewBag.Gender })"
+                                                   class="page-link">@Localizer["Next"]</a>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+
+    
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script>
+        $(document).ready(function() {
+            $('#example').DataTable({
+                "paging": false,        // تعطيل الترقيم التلقائي
+                "searching": false,     // تعطيل شريط البحث
+                "info": false,          // تعطيل معلومات "عرض X إلى Y من Z مدخل"
+                "ordering": true,       // يمكنك تعطيل الترتيب أيضاً إذا أردت
+                "dom": 'lrtip'         // إعدادات متقدمة للتحكم في العناصر الظاهرة
+            });
+        });
+    </script>
+}

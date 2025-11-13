@@ -1,0 +1,404 @@
+﻿@using FClub.Application.Common
+@using FClub.Areas.Public.VM
+@using FClub.Domain.Enums
+@using Microsoft.AspNetCore.Localization
+@inject IAppLocalizer Localizer
+@model EventsViewModel
+
+@{
+    Layout = "_layout_Client";
+    ViewData["Title"] = Localizer["VariousEvents"];
+    ViewData["Description"] = "Browse our various events and activities";
+    
+    var breadcrumbs = new List<Breadcrumb>
+    {
+        new Breadcrumb { Text = Localizer["Events"], Url = Url.Action("Index", "Events") },
+    };
+    ViewData["Breadcrumbs"] = breadcrumbs;
+    
+    ViewData["LayoutData"] = new LayoutViewModel
+    {
+        TopBarInfo = Model.TopBarInfo,
+        ContactSection = Model.ContactSection
+    };
+        var isArabic = Thread.CurrentThread.CurrentUICulture.TwoLetterISOLanguageName == "ar";
+
+   ;
+
+}
+
+@section Styles {
+    @* <style>
+        .portfolio-one__single {
+            margin-bottom: 30px;
+            transition: all 0.3s ease;
+        }
+
+        .portfolio-one__single:hover {
+            transform: translateY(-5px);
+        }
+
+        .portfolio-one__single-img .inner {
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+        }
+
+        .portfolio-one__single-img img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .portfolio-one__single:hover .portfolio-one__single-img img {
+            transform: scale(1.05);
+        }
+
+        .content-box {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.8));
+            color: white;
+            padding: 20px;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+
+        .portfolio-one__single:hover .content-box {
+            transform: translateY(0);
+        }
+
+        .btn-box {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .portfolio-one__single:hover .btn-box {
+            opacity: 1;
+        }
+
+        .btn-box a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: #007bff;
+            color: white;
+            border-radius: 50%;
+            text-decoration: none;
+        }
+
+        .no-events {
+            min-height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .arrow.disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .arrow {
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .arrow:hover:not(.disabled) {
+            color: #007bff;
+        }
+
+        .two-buttons-center {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .two-buttons-center .theme-btn.two {
+            flex: 1;
+            max-width: 120px;
+        }
+    </style> *@
+}
+
+<!-- محتوى صفحة Various Events -->
+<section class="p-relative">
+    <div class="scientific-bg-right">
+        <img width="861" src="~/assets/images/testimonial.png" alt="pattern">
+    </div>
+    <div class="pd_top_50"></div>
+    <div class="container">
+        <div class="row">
+            <div class="join-us-one">
+                <div class="container">
+                    <div class="join-us-one__inner">
+                        <div class="join-us-one__shape-1">
+                            <img src="~/assets/images/join-us-one-shape-1.png" alt="">
+                        </div>
+                        <div class="join-us-one__shape-2">
+                            <img src="~/assets/images/join-us-one-shape-2.png" alt="">
+                        </div>
+                        <form class="join-us-one__contact-form" method="post" asp-action="Search" novalidate="novalidate">
+                            <input type="hidden" name="EventType" value="@EventType.Other" />
+                            <input type="hidden" name="PageNumber" value="1" />
+                            <input type="hidden" name="PageSize" value="9" />
+                            
+                            <div class="row">
+                                <div class="col-xl-3 col-lg-3 col-md-12 col-sm-12 col-xs-12 pd_top_15 pd_bottom_15">
+                                    <div class="search-title">@Localizer["Search"]</div>
+                                </div>
+                                <div class="col-xl-3 col-lg-3 col-md-6 col-sm-12 col-xs-12 pd_top_15">
+                                    <input type="text" placeholder="@Localizer["TypeHere"]..." name="SearchTerm" value="@Model.SearchModel?.SearchTerm">
+                                </div>
+                                <div class="col-xl-3 col-lg-3 col-md-6 col-sm-12 col-xs-12 pd_top_15">
+                                    <select name="Year" class="custom-select sources"  placeholder=@Localizer["ChooseYear"]>
+                                        <option value="">@Localizer["ChooseYear"]</option>
+                                        @for (int year = DateTime.Now.Year; year >= DateTime.Now.Year - 5; year--)
+                                        {
+                                            <option value="@year" selected="@(Model.SearchModel?.Year == year)">@year</option>
+                                        }
+                                    </select>
+                                </div>
+                                <div class="col-xl-3 col-lg-3 col-md-12 col-sm-12 col-xs-12 pd_top_15 pd_bottom_15 two-buttons-center">
+                                    <button type="submit" class="theme-btn two">
+                                        <i class="icon-search2"></i> @Localizer["Search"]
+                                    </button>
+                                    <a href="@Url.Action("VariousEvents")" class="theme-btn two">
+                                        <i class="icon-close"></i> @Localizer["Cancel"]
+                                    </a>
+                                </div>
+                            </div>
+                        </form>
+                        <div class="join-us-one__form-box"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="pd_bottom_50"></div>
+</section>
+
+<section class="p-relative portfolio-one">
+    <div class="container">
+        <div class="row">
+            @if (Model.Events?.Items != null && Model.Events.Items.Any())
+            {
+                foreach (var eventItem in Model.Events.Items)
+                {
+                  var eventTranslation = isArabic
+        ? eventItem.Translations.FirstOrDefault(t => t.LanguageCode == "ar")
+        : eventItem.Translations.FirstOrDefault(t => t.LanguageCode == "en");
+
+    // اختيار صورة الغلاف — إن لم توجد، يتم استخدام صورة افتراضية
+             var coverImage = eventItem.MediaAlbums?
+                 .SelectMany(a => a.MediaItems)
+                 .Select(mi => mi.Url ?? mi.Url)
+                 .FirstOrDefault()
+                 ?? eventItem.MediaAlbums?.FirstOrDefault()?.CoverImageUrl
+                 ?? "~/assets/images/sliders/slider-2-bg.jpg";
+
+
+                    <div class="col-xl-6 col-lg-6 col-md-6">
+                        <div class="portfolio-one__single">
+                            <div class="portfolio-one__single-img">
+                                <div class="inner">
+                                    <img src="@Url.Content(coverImage)" alt="@eventTranslation?.Title">
+                                    <div class="content-box">
+                                        <p>
+                                            <i class="icon-calendar"></i> 
+                                            @eventItem.FormattedStartDate to 
+                                            @eventItem.FormattedEndDate
+                                        </p>
+                                        <h2>
+                                            <a href="@Url.Action("Details", new { id = eventItem.Id })">
+                                                @(eventTranslation?.Title ?? "Event Name")
+                                            </a>
+                                        </h2>
+                                    </div>
+                                    <div class="btn-box">
+                                        <a href="@Url.Action("Details", new { id = eventItem.Id })">
+                                            <span class="icon-right-arrow"></span>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            }
+            else
+            {
+                <div class="col-12">
+                    <div class="no-events text-center py-5">
+                        <p class="text-muted">@Localizer["NoEventsFound"]</p>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+    <div class="pd_bottom_20"></div>
+</section>
+
+@if (Model.Events?.TotalPages > 1)
+{
+    <section class="bg_op_1" style="background-image: url(@Url.Content("~/assets/images/bg-footer-01.webp"));">
+        <div class="container">
+            <div class="row">
+                <div id="pag-cover">
+                    <div id="pg-links">
+                        <!-- السهم الأيسر -->
+                        <div class="td arr-cover">
+                            @if (Model.CurrentPage > 1)
+                            {
+                                <a href="@Url.Action("VariousEvents", new { 
+                                    pageNumber = Model.CurrentPage - 1, 
+                                    pageSize = Model.PageSize,
+                                    searchTerm = Model.SearchModel?.SearchTerm,
+                                    year = Model.SearchModel?.Year
+                                })" class="arrow" id="l-arrow">
+                                    <i class="icon-left-arrow"></i>
+                                </a>
+                            }
+                            else
+                            {
+                                <div class="arrow disabled" id="l-arrow">
+                                    <i class="icon-left-arrow"></i>
+                                </div>
+                            }
+                        </div>
+
+                        <!-- أرقام الصفحات -->
+                        <div class="td">
+                            <div id="links">
+                                @{
+                                    int startPage = Math.Max(1, Model.CurrentPage - 2);
+                                    int endPage = Math.Min(Model.Events.TotalPages, Model.CurrentPage + 2);
+
+                                    if (startPage > 1)
+                                    {
+                                        <div class="pg-link">
+                                            <a href="@Url.Action("VariousEvents", new { 
+                                                pageNumber = 1, 
+                                                pageSize = Model.PageSize,
+                                                searchTerm = Model.SearchModel?.SearchTerm,
+                                                year = Model.SearchModel?.Year
+                                            })">1</a>
+                                        </div>
+                                        if (startPage > 2)
+                                        {
+                                            <div class="pg-link dots">
+                                                <span>...</span>
+                                            </div>
+                                        }
+                                    }
+
+                                    for (int i = startPage; i <= endPage; i++)
+                                    {
+                                        <div class="pg-link @(i == Model.CurrentPage ? "active" : "")">
+                                            @if (i == Model.CurrentPage)
+                                            {
+                                                <span class="current-page">@i</span>
+                                            }
+                                            else
+                                            {
+                                                <a href="@Url.Action("VariousEvents", new { 
+                                                    pageNumber = i, 
+                                                    pageSize = Model.PageSize,
+                                                    searchTerm = Model.SearchModel?.SearchTerm,
+                                                    year = Model.SearchModel?.Year
+                                                })">@i</a>
+                                            }
+                                        </div>
+                                    }
+
+                                    if (endPage < Model.Events.TotalPages)
+                                    {
+                                        if (endPage < Model.Events.TotalPages - 1)
+                                        {
+                                            <div class="pg-link dots">
+                                                <span>...</span>
+                                            </div>
+                                        }
+                                        <div class="pg-link">
+                                            <a href="@Url.Action("VariousEvents", new { 
+                                                pageNumber = Model.Events.TotalPages, 
+                                                pageSize = Model.PageSize,
+                                                searchTerm = Model.SearchModel?.SearchTerm,
+                                                year = Model.SearchModel?.Year
+                                            })">@Model.Events.TotalPages</a>
+                                        </div>
+                                    }
+                                }
+                            </div>
+                        </div>
+
+                        <!-- السهم الأيمن -->
+                        <div class="td arr-cover">
+                            @if (Model.CurrentPage < Model.Events.TotalPages)
+                            {
+                                <a href="@Url.Action("VariousEvents", new { 
+                                    pageNumber = Model.CurrentPage + 1, 
+                                    pageSize = Model.PageSize,
+                                    searchTerm = Model.SearchModel?.SearchTerm,
+                                    year = Model.SearchModel?.Year
+                                })" class="arrow" id="r-arrow">
+                                    <i class="icon-right-arrow"></i>
+                                </a>
+                            }
+                            else
+                            {
+                                <div class="arrow disabled" id="r-arrow">
+                                    <i class="icon-right-arrow"></i>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+}
+
+@section Scripts {
+    <script>
+        // أي scripts خاصة بصفحة Various Events
+        document.addEventListener('DOMContentLoaded', function() {
+            // تأثيرات hover للبطاقات
+            const portfolioItems = document.querySelectorAll('.portfolio-one__single');
+            
+            portfolioItems.forEach(item => {
+                item.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-10px)';
+                });
+                
+                item.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                });
+            });
+
+            // تأكيد إرسال نموذج البحث
+            const searchForm = document.querySelector('.join-us-one__contact-form');
+            if (searchForm) {
+                searchForm.addEventListener('submit', function(e) {
+                    const searchTerm = this.querySelector('input[name="SearchTerm"]').value;
+                    const year = this.querySelector('select[name="Year"]').value;
+                    
+                    if (!searchTerm && !year) {
+                        if (!confirm('@Localizer["SearchWithoutFilters"]')) {
+                            e.preventDefault();
+                        }
+                    }
+                });
+            }
+        });
+    </script>
+}

@@ -1,0 +1,262 @@
+﻿@using FClub.Application.Common
+@using FClub.Areas.Admin.VM
+@using FClub.Domain.DTOS.Event
+@using FClub.Domain.Enums
+@inject IAppLocalizer Localizer
+@model PagedResult<EventDto>
+@{
+    ViewData["Title"] = Localizer["EventManagement"];
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+<section class="content">
+    <div class="row">
+        <div class="col-12">
+            <div class="box-head">
+                <div class="box-body-head">
+                    <ul class="bubbles">
+                        @for (int i = 0; i < 20; i++)
+                        {
+                            <li class="bubble"></li>
+                        }
+                    </ul>
+
+                    <div class="clearfix">
+                        <div class="row">
+                            <div class="col-md-3 col-12 d-flex align-items-center">
+                                <h4 class="text-capitalize">
+                                    <span class="quick-link">
+                                        <b>@Localizer["Events"]</b>
+                                    </span>
+                                </h4>
+                            </div>
+
+                            <div class="col-md-9 col-12 d-flex justify-content-md-end justify-content-start">
+                                <a asp-action="Create" class="btn2 btn-rss">@Localizer["AddNew"]</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-xl-12 col-12">
+            <div class="box">
+                <div class="box-header">
+                    @* <!-- فلترة حسب نوع الفعالية -->
+                    <form method="get" class="d-flex gap-2">
+                        <select name="filter" class="form-select" style="width: auto;">
+                            <option value="">@Localizer["AllEvents"]</option>
+                            @foreach (EventType type in Enum.GetValues(typeof(EventType)))
+                            {
+                                <option value="@type" selected="@(Model.Filter == type.ToString())">@type</option>
+                            }
+                        </select>
+                        <button type="submit" class="btn btn-primary">@Localizer["Filter"]</button>
+                        @if (!string.IsNullOrEmpty(Model..Filter))
+                        {
+                            <a asp-action="Index" class="btn btn-secondary">@Localizer["Reset"]</a>
+                        }
+                    </form> *@
+                </div>
+
+                <div class="box-body px-0">
+                    <div class="table-responsive">
+                        <!-- Delete Selected Modal -->
+                        <div class="modal fade" id="deleteSelectedModal" tabindex="-1" aria-labelledby="deleteSelectedModalLabel" aria-hidden="true">
+                            <div class="modal-dialog">
+                                <div class="modal-content">
+                                    <div class="modal-header">
+                                        <h5 class="modal-title" id="deleteSelectedModalLabel">@Localizer["DeleteData"]</h5>
+                                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="@Localizer["Close"]"></button>
+                                    </div>
+                                    <div class="modal-body">
+                                        @Localizer["ConfirmDeleteSelected"]
+                                    </div>
+                                    <div class="modal-footer text-end">
+                                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@Localizer["Close"]</button>
+                                        <input type="submit" name="del_all" value="@Localizer["ConfirmDelete"]" class="btn btn-danger">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <table id="eventsTable" class="table table dataTable mb-0 text-center table-striped no-footer" style="width:100%">
+                            <thead>
+                                <tr role="row">
+                                    <th scope="col" class="sorting">@Localizer["EventName"]</th>
+                                    <th scope="col" class="sorting">@Localizer["EventNameEn"]</th>
+
+                                    <th scope="col" class="sorting">@Localizer["EventType"]</th>
+                                    @* <th scope="col" class="sorting">@Localizer["Location"]</th>
+                                    <th scope="col" class="sorting">@Localizer["AgeGroup"]</th> *@
+                                    <th scope="col" class="sorting">@Localizer["StartDate"]</th>
+                                    <th scope="col" class="sorting">@Localizer["EndDate"]</th>
+                                    <th scope="col" class="sorting">@Localizer["Attachment"]</th>
+                                    <th scope="col" class="sorting">@Localizer["Controls"]</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var eventItem in Model.Items)
+                                {
+                                    var arabicTranslation = eventItem.Translations.FirstOrDefault(t => t.LanguageCode == "ar") ?? eventItem.Translations.FirstOrDefault();
+                                    var title = arabicTranslation?.Title ?? Localizer["NoTitle"];
+                                
+                                    var EnglishTranslation = eventItem.Translations.FirstOrDefault(t => t.LanguageCode == "en") ?? eventItem.Translations.FirstOrDefault();
+                                    var titleen = EnglishTranslation?.Title ?? Localizer["NoTitle"];
+
+                                    <!-- Delete Modal for each event -->
+                                    <div class="modal fade" id="deleteModal_@eventItem.Id" tabindex="-1" aria-labelledby="deleteModalLabel_@eventItem.Id" aria-hidden="true" style="backdrop-filter: blur(1px); background-color: #00000094; align-items: center;">
+                                        <div class="modal-dialog">
+                                            <div class="modal-content">
+                                                <div class="modal-header">
+                                                    <h5 class="modal-title" id="deleteModalLabel_@eventItem.Id">@Localizer["DeleteData"]</h5>
+                                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="@Localizer["Close"]"></button>
+                                                </div>
+                                                <div class="modal-body">
+                                                    @Localizer["ConfirmDeleteEvent"]
+                                                </div>
+                                                <div class="modal-footer text-end">
+                                                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@Localizer["Close"]</button>
+                                                    <form asp-action="Delete" method="post" style="display: inline;">
+                                                        @Html.AntiForgeryToken()
+                                                        <input type="hidden" name="id" value="@eventItem.Id" />
+                                                        <button type="submit" class="btn btn-danger">@Localizer["ConfirmDelete"]</button>
+                                                    </form>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <tr id="tr_@eventItem.Id" role="row" class="@(eventItem.Id % 2 == 0 ? "even" : "odd")">
+                                        
+                                                                                        
+                                        <td>
+                                                <span class="text-truncate">
+                                                    @title
+                                                </span>
+                                        </td>
+                                        <td>
+                                                <span class="text-truncate">
+                                                @titleen    
+                                                </span>
+                                        </td>
+                                        <td>
+                                            @(((EventType)eventItem.EventType).GetLocalizedName(Localizer))
+                                        </td>
+
+                                        @* <td>
+                                            <span>@eventItem.Location</span>
+                                        </td>
+
+                                        <td>
+                                            <span>@eventItem.AgeGroup</span>
+                                        </td> *@
+
+                                        <td>
+                                            <span class="text-muted">@eventItem.FormattedStartDate</span>
+                                        </td>
+
+                                        <td>
+                                            <span>@eventItem.FormattedEndDate</span>
+                                        </td>
+
+                                        <td>
+                                            @if (eventItem.HasAttachment)
+                                            {
+                                                <a href="@eventItem.AttachmentPath" target="_blank" class="btn btn-sm btn-outline-primary">
+                                                    <i class="fa-solid fa-file-pdf"></i> @Localizer["ViewAttachment"]
+                                                </a>
+                                            }
+                                            else
+                                            {
+                                                <span class="text-muted">@Localizer["NoAttachment"]</span>
+                                            }
+                                        </td>
+
+                                        <td >
+                                            <ul class="control-menu " >
+                                                <!-- Edit -->
+                                                <li>
+                                                    <a asp-action="Edit" asp-route-id="@eventItem.Id" title="@Localizer["Edit"]">
+                                                        <div class="icon-bg">
+                                                            <i class="fa-solid fa-pen-to-square"></i>
+                                                        </div>
+                                                    </a>
+                                                </li>
+
+                                                <!-- Delete -->
+                                                <li>
+                                                    <a href="#" style="color: red" data-bs-toggle="modal" data-bs-target="#deleteModal_@eventItem.Id" data-bs-placement="top" title="@Localizer["Delete"]">
+                                                        <div class="icon-bg">
+                                                            <i class="fa-solid fa-trash-can"></i>
+                                                        </div>
+                                                    </a>
+                                                </li>
+                                            </ul>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+   @if (!Model.Items.Any())
+                            {
+                                <div class="d-flex flex-column align-items-center justify-content-center text-center py-5 mt-3">
+                                    <i class="fas fa-video-slash fa-3x text-muted mb-3"></i>
+                                    <p class="text-muted mb-3 text-center">@Localizer["NoEventsToDisplay"]</p>
+                                    <a href="@Url.Action("Create")" class="btn btn-rss">@Localizer["AddFirstEvent"]</a>
+                                </div>
+                            }
+
+                      <!-- الترقيم -->
+                        @if (Model != null && Model.TotalCount > 0)
+                        {
+                            <div class="row mt-3">
+                                <div class="col-md-6">
+                                 <div class="dataTables_info" id="example_info" role="status" aria-live="polite">
+@($"{Localizer["ShowingEntries"]} {(Model.PageNumber - 1) * Model.PageSize + 1} {Localizer["To"]} {Math.Min(Model.PageNumber * Model.PageSize, Model.TotalCount)} {Localizer["From"]} {Model.TotalCount} {Localizer["Entries"]}")
+</div>
+
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="dataTables_paginate paging_simple_numbers" id="example_paginate">
+                                        <ul class="pagination justify-content-end">
+                                            <li class="paginate_button page-item @(Model.HasPrevious ? "" : "disabled")">
+                                                <a href="@Url.Action("Index", new { 
+                                                    type = ViewBag.SelectedMediaType, 
+                                                    pageNumber = Model.PreviousPageNumber, 
+                                                    pageSize = Model.PageSize 
+                                                })" class="page-link">@Localizer["Previous"]</a>
+                                            </li>
+
+                                            @for (int i = 1; i <= Model.TotalPages; i++)
+                                            {
+                                                <li class="paginate_button page-item @(i == Model.PageNumber ? "active" : "")">
+                                                    <a href="@Url.Action("Index", new { 
+                                                        type = ViewBag.SelectedMediaType, 
+                                                        pageNumber = i, 
+                                                        pageSize = Model.PageSize 
+                                                    })" class="page-link">@i</a>
+                                                </li>
+                                            }
+
+                                            <li class="paginate_button page-item @(Model.HasNext ? "" : "disabled")">
+                                                <a href="@Url.Action("Index", new { 
+                                                    type = ViewBag.SelectedMediaType, 
+                                                    pageNumber = Model.NextPageNumber, 
+                                                    pageSize = Model.PageSize 
+                                                })" class="page-link">@Localizer["Next"]</a>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

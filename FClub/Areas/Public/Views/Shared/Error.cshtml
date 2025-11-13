@@ -1,0 +1,570 @@
+﻿@using FClub.Models
+@model ErrorViewModel
+@{
+    ViewData["Title"] = "Error";
+}
+
+<!DOCTYPE html>
+
+<html dir="ltr" lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="x-ua-compatible" content="ie=edge" />
+    <title>Fujairah Science Club - Error</title>
+    <meta name="rating" content="general">
+    <meta name="ROBOTS" content="INDEX,FOLLOW">
+    <meta name="RESOURCE-TYPE" content="DOCUMENT">
+    <meta name="DISTRIBUTION" content="GLOBAL">
+    <meta name="REVISIT-AFTER" content="1 DAYS">
+    <meta name="copyright" content="Fujairah Science Club Copyright All Rights Reserved.">
+    <meta name="generator" content="Smart Vision esmart-vision.com Copyright All Rights Reserved." />
+    <meta name="author" content="">
+    <meta name="abstract" content="">
+    <meta property="og:title" content="">
+    <meta property="og:description" content="">
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="" />
+    <meta property="og:image" content="">
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="">
+    <meta name="twitter:title" content="">
+    <meta name="twitter:description" content="">
+    <meta name="twitter:image" content="">
+    <link rel="canonical" href="" />
+    <meta name="description" content="">
+    <meta name="keywords" content="">
+    <link rel="apple-touch-icon" href="assets/images/favicon-180x180.ico" sizes="180x180">
+    <link rel="icon" type="image/webp" href="assets/images/favicon-32x32.ico" sizes="32x32">
+    <link rel="icon" type="image/webp" href="assets/images/favicon-16x16.ico" sizes="16x16">
+    <link rel='stylesheet' href='https://fonts.googleapis.com/css?family=Spartan%3A400%2C500%2C600%2C700%2C800%2C900%7CInter%3A300%2C400%2C500%2C600%2C700%2C800%2C900&amp;subset=latin%2Clatin-ext' type='text/css' media='all' />
+    <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Barlow:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Dancing+Script:wght@700&family=Lobster&family=Noto+Naskh+Arabic:wght@400..700&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Tajawal:wght@200;300;400;500;700;800;900&family=Zain:ital,wght@0,200;0,300;0,400;0,700;0,800;0,900;1,300;1,400&display=swap" rel="stylesheet">
+    <link rel='stylesheet' href='assets/css/bootstrap.min.css' type='text/css' media='all' />
+    <link rel='stylesheet' href='assets/css/owl.css' type='text/css' media='all' />
+    <link rel='stylesheet' href='assets/css/swiper.min.css' type='text/css' media='all' />
+    <link rel='stylesheet' href='assets/css/jquery.fancybox.min.css' type='text/css' media='all' />
+    <link rel='stylesheet' href='assets/css/icomoon.css' type='text/css' media='all' />
+    <link rel='stylesheet' href='assets/css/flexslider.css' type='text/css' media='all' />
+    <link rel='stylesheet' href='assets/css/font-awesome.min.css' type='text/css' media='all' />
+    <link rel='stylesheet' href='assets/css/theme-css.css' type='text/css' media='all' />
+
+</head>
+<body class="home  page-home-default-one">
+    <div id="page" class="page_wapper hfeed site">
+        <div id="wrapper_full" class="content_all_warpper">
+            <div class="header_area " id="header_contents">
+                <div class="top_bar style_one">
+                    <div class="auto-container">
+                        <div class="row">
+                            <div class="col-lg-12">
+                                <div class="top_inner">
+                                    <div class="left_side common_css">
+                                        <div class="contntent phone">
+                                            <i class="icon-phone-call"></i>
+                                            <div class="text">
+                                                <small>Phone</small>
+                                                <a class="dir-left" href="tel:+97192220191">+971 9 222 0191</a>
+                                            </div>
+                                        </div>
+                                        <div class="contntent email">
+                                            <i class="icon-email"></i>
+                                            <div class="text">
+                                                <small>Email</small>
+                                                <a href="mailto:info@domainname.com">info@domainname.com</a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="right_side common_css">
+                                        <div class="contntent phone">
+                                            <i class="icon-globe"></i>
+                                            <div class="text">
+                                                <small>language</small>
+                                                <a class="ar" href="" target="_self">العربيه</a>
+                                            </div>
+                                        </div>
+                                        <div class="contntent media">
+                                            <i class="icon-share"></i>
+                                            <div class="text">
+                                                <small>Share</small>
+                                                <a href="#" target="_blank" aria-label="facebook">
+                                                    <i class="fa fa-facebook"></i>
+                                                </a>
+                                                <a href="#" target="_blank" aria-label="twitter">
+                                                    <i class="fa fa-twitter"></i>
+                                                </a>
+                                                <a href="#" target="_blank" aria-label="youtube">
+                                                    <i class="fa fa-youtube"></i>
+                                                </a>
+                                                <a href="#" target="_blank" aria-label="instagram">
+                                                    <i class="fa fa-instagram"></i>
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <header class="header header_default style_one style_two_remade get_sticky_header">
+                    <div class="auto-container">
+                        <div class="row align-items-center">
+                            <div class="col-lg-3 col-md-9 col-sm-9 col-xs-9 logo_column">
+                                <div class="header_logo_box">
+                                    <a href="index.html" class="logo navbar-brand">
+                                        <img src="~/assets/images-changeable/Fujairah-Science-Club-en.webp" alt="Fujairah Science Club" class="logo_default">
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="col-lg-9 col-md-3 col-sm-3 col-xs-3 menu_column">
+                                <div class="navbar_togglers hamburger_menu">
+                                    <span class="line"></span>
+                                    <span class="line"></span>
+                                    <span class="line"></span>
+                                </div>
+                                <div class="header_content_collapse">
+                                    <div class="header_menu_box">
+                                        <div class="navigation_menu">
+                                            <ul id="myNavbar" class="navbar_nav">
+                                                <li class="menu-item ">
+                                                    <a href="index.html" class=" nav-link" target="_self">
+                                                        <span>Home</span>
+                                                    </a>
+                                                </li>
+                                                <li class="menu-item menu-item-has-children dropdown nav-item ">
+                                                    <a href="about-us.html" class="dropdown-toggle nav-link" target="_self">
+                                                        <span>About US</span>
+                                                    </a>
+                                                    <ul class="dropdown-menu">
+                                                        <li class="menu-item  nav-item">
+                                                            <a href="sub-about-us.html" class="dropdown-item nav-link" target="_self">
+                                                                <span>
+                                                                    <i class="fa fa-angle-double-right"></i> About US
+                                                                </span>
+                                                            </a>
+                                                        </li>
+                                                        <li class="menu-item  nav-item">
+                                                            <a href="sub-about-us.html" class="dropdown-item nav-link" target="_self">
+                                                                <span>
+                                                                    <i class="fa fa-angle-double-right"></i> Manager’s Word
+                                                                </span>
+                                                            </a>
+                                                        </li>
+                                                        <li class="menu-item  nav-item">
+                                                            <a href="sub-about-us.html" class="dropdown-item nav-link" target="_self">
+                                                                <span>
+                                                                    <i class="fa fa-angle-double-right"></i> Strategy and Goals
+                                                                </span>
+                                                            </a>
+                                                        </li>
+                                                    </ul>
+                                                </li>
+                                                <li class="menu-item  nav-item">
+                                                    <a href="all-courses-cat.html" class="nav-link" target="_self">
+                                                        <span>Courses</span>
+                                                    </a>
+                                                </li>
+                                                <li class="menu-item menu-item-has-children dropdown nav-item">
+                                                    <a href="events.html" class="dropdown-toggle nav-link" target="_self">
+                                                        <span>Events</span>
+                                                    </a>
+                                                    <ul class="dropdown-menu">
+                                                        <li class="menu-item nav-item">
+                                                            <a href="competitions-events.html" class="dropdown-item nav-link" target="_self">
+                                                                <span>
+                                                                    <i class="fa fa-angle-double-right"></i> Competitions
+                                                                </span>
+                                                            </a>
+                                                        </li>
+                                                        <li class="menu-item  nav-item">
+                                                            <a href="various-events.html" class="dropdown-item nav-link" target="_self">
+                                                                <span>
+                                                                    <i class="fa fa-angle-double-right"></i> Various Events
+                                                                </span>
+                                                            </a>
+                                                        </li>
+                                                    </ul>
+                                                </li>
+                                                <li class="menu-item menu-item-has-children dropdown nav-item">
+                                                    <a href="media-center.html" class="dropdown-toggle nav-link" target="_self">
+                                                        <span>Media Center</span>
+                                                    </a>
+                                                    <ul class="dropdown-menu">
+                                                        <li class="menu-item  nav-item">
+                                                            <a href="news.html" class="dropdown-item nav-link" target="_self">
+                                                                <span>
+                                                                    <i class="fa fa-angle-double-right"></i> Our News
+                                                                </span>
+                                                            </a>
+                                                        </li>
+                                                        <li class="menu-item  nav-item">
+                                                            <a href="video-gallery.html" class="dropdown-item nav-link" target="_self">
+                                                                <span>
+                                                                    <i class="fa fa-angle-double-right"></i> Video Gallery
+                                                                </span>
+                                                            </a>
+                                                        </li>
+                                                        <li class="menu-item  nav-item">
+                                                            <a href="photo-gallery.html" class="dropdown-item nav-link" target="_self">
+                                                                <span>
+                                                                    <i class="fa fa-angle-double-right"></i> Photo Gallery
+                                                                </span>
+                                                            </a>
+                                                        </li>
+                                                    </ul>
+                                                </li>
+                                                <li class="menu-item nav-item">
+                                                    <a href="contact-us.html" class="nav-link" target="_self">
+                                                        <span>Contact Us</span>
+                                                    </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    <div class="header_right_content">
+                                        <ul>
+                                            <li>
+                                                <button type="button" class="search-toggler" aria-label="search">
+                                                    <i class="icon-search"></i>
+                                                </button>
+                                            </li>
+                                            <li class="mr_left_0">
+                                                <button type="button" class="contact-toggler" aria-label="Our Location">
+                                                    <i class="icon-map-pin"></i>
+                                                </button>
+                                            </li>
+                                            <li class="header-button">
+                                                <a href="#" target="_blank" rel="" class="theme-btn one">
+                                                    <i class="icon-user"></i>registration
+                                                </a>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </header>
+            </div>
+            <div id="content" class="site-content">
+                <section class="page_header_default style_one ">
+                    <div class="parallax_cover">
+                        <div class="simpleParallax">
+                            <img src="~/assets/images/breadcrumb-error.webp" alt="Error" class="cover-parallax">
+                        </div>
+                    </div>
+                    <div class="page_header_content">
+                        <div class="auto-container">
+                            <div class="row">
+                                <div class="breadcrumb-inner text-center">
+                                    <div class="col-md-12">
+                                        <div class="banner_title_inner">
+                                            <div class="title_page">
+                                                <h1>error 404</h1>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-12">
+                                        <div class="breadcrumbs creote">
+                                            <ul class="breadcrumb m-auto">
+                                                <li>
+                                                    <a href="index.html">Home</a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="slider-mask width-15">
+                        <img src="~/assets/images-changeable/slider-mask-en.webp" class="width_400" alt="mask">
+                    </div>
+                </section>
+                <section class="p-relative page_404" style="background-image: url(assets/images/testimonial-left.webp)">
+                    <div class="pd_top_50"></div>
+                    <div class="container">
+                        <div class="row">
+                            <div class="col-xl-8 offset-xl-2 col-lg-8 offset-lg-2 col-md-8 offset-md-2 col-sm-12">
+                                <div class="four_zero_four_bg">
+                                    <h1 class="">4<span>0</span>4</h1>
+                                    <div class="contant_box_404">
+                                        <h3>Oops! This Page is Not Found</h3>
+                                        <p>
+                                            We can’t find the page your are looking for<br>
+                                            You can head back to Homepage
+                                        </p>
+                                    </div>
+                                    <div class="theme_btn_all color_two">
+                                        <a href="#" target="_blank" rel="nofollow" class="theme-btn five">
+                                            Back to home <i class="icon-right-arrow"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="pd_bottom_50"></div>
+                </section>
+                <div class="container">
+                    <section class="newsteller style_two rounded_radius bg_op_1" style="background: url(assets/images/comunication.webp);">
+                        <div class="container">
+                            <div class="inner_stell">
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <div class="content">
+                                            <h2>Follwo Us</h2>
+                                        </div>
+                                        <div class="item_scubscribe">
+                                            <div class="social_media_v_one style_two">
+                                                <ul>
+                                                    <li>
+                                                        <a href="#" target="_blank" aria-label="facebook">
+                                                            <span class="fa fa-facebook"></span>
+                                                            <small>facebook</small>
+                                                        </a>
+                                                    </li>
+                                                    <li>
+                                                        <a href="#" target="_blank" aria-label="X">
+                                                            <span class="fa fa-twitter"></span>
+                                                            <small>X</small>
+                                                        </a>
+                                                    </li>
+                                                    <li>
+                                                        <a href="#" target="_blank" aria-label="facebook">
+                                                            <span class="fa fa-youtube"></span>
+                                                            <small>Youtube</small>
+                                                        </a>
+                                                    </li>
+                                                    <li>
+                                                        <a href="#" target="_blank" aria-label="instagram">
+                                                            <span class="fa fa-instagram"></span>
+                                                            <small>instagram</small>
+                                                        </a>
+                                                    </li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+                <footer class="footer_area footer_six">
+                    <div class="pd_top_50"></div>
+                    <div class="footer_widgets_wrap bg_op_1 pt-100">
+                        <div class="auto-container">
+                            <div class="row gutter_15px ">
+                                <div class="col-xl-4 col-lg-12 col-md-12 col-sm-12 col-xl-4">
+                                    <div class="footer_widgets wid_tit style_two ">
+                                        <div class="fo_wid_title">
+                                            <h2 class="color_dark">About Us</h2>
+                                            <img src="~/assets/images/footer-line-text.webp" alt="Our Links">
+                                        </div>
+                                    </div>
+                                    <div class="description_box">
+                                        <p>
+                                            Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived ... <a href="about-us.html" target="_self" aria-label="Read More">
+                                                <i class="icon-plus-1"></i>
+                                            </a>
+                                        </p>
+                                    </div>
+                                </div>
+                                <div class="col-xl-4 col-lg-6 col-md-6 col-sm-12">
+                                    <div class="footer_widgets wid_tit style_two">
+                                        <div class="fo_wid_title">
+                                            <h2 class="color_dark">Our Links</h2>
+                                            <img src="~/assets/images/footer-line-text.webp" alt="Our Links">
+                                        </div>
+                                    </div>
+                                    <div class="footer_widgets clearfix navigation_foo light_color style_three pd_top_5 ">
+                                        <div class="navigation_foo_box">
+                                            <div class="navigation_foo_inner">
+                                                <div class="left">
+                                                    <div class="menu-information-container">
+                                                        <ul>
+                                                            <li>
+                                                                <a href="index.html">Home</a>
+                                                            </li>
+                                                            <li>
+                                                                <a href="about-us.html" target="_self">About Us</a>
+                                                            </li>
+                                                            <li>
+                                                                <a href="all-courses-cat.html" target="_self">Our Courses</a>
+                                                            </li>
+                                                            <li>
+                                                                <a href="events.html" target="_self">Events</a>
+                                                            </li>
+                                                            <li>
+                                                                <a href="media-center.html" target="_self">Media center</a>
+                                                            </li>
+                                                        </ul>
+                                                    </div>
+                                                </div>
+                                                <div class="right">
+                                                    <div class="menu-essentials-container">
+                                                        <ul>
+                                                            <li>
+                                                                <a href="contact-us.html" target="_self">Contact Us</a>
+                                                            </li>
+                                                            <li>
+                                                                <a href="location.html" target="_self">Our Location</a>
+                                                            </li>
+                                                            <li>
+                                                                <a href="policy.html" target="_self">Quality</a>
+                                                            </li>
+                                                            <li>
+                                                                <a href="policy.html" target="_self">Privacy Policy</a>
+                                                            </li>
+                                                            <li>
+                                                                <a href="policy.html" target="_self">Terms of Use</a>
+                                                            </li>
+                                                        </ul>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-xl-4 col-lg-6 col-md-6 col-sm-12">
+                                    <div class="footer_widgets wid_tit style_two">
+                                        <div class="fo_wid_title">
+                                            <h2 class="color_dark">Get In Touch</h2>
+                                            <img src="~/assets/images/footer-line-text.webp" alt="Our Links">
+                                        </div>
+                                    </div>
+                                    <div class="footer_contact_list dark_color type_one">
+                                        <div class="same_contact address">
+                                            <span class="icon-location2"></span>
+                                            <div class="content">
+                                                <p>Axas 89 - Al Nijaimat - Fujairah - United Arab Emirates. </p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="footer_contact_list dark_color type_one">
+                                        <div class="same_contact mail">
+                                            <span class="icon-mail"></span>
+                                            <div class="content">
+                                                <a href="mailto:info@domainname.com">info@domainname.com</a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="footer_contact_list dark_color type_one">
+                                        <div class="same_contact phone">
+                                            <span class="icon-telephone"></span>
+                                            <div class="content">
+                                                <a class="dir-left" href="tel:+97192220191">+971 9 222 0191</a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="footer-copyright text-center">
+                            <div class="auto-container">
+                                <div class="footer_copy_right style_two">
+                                    <div class="row">
+                                        <div class="col-lg-6 col-md-8 col-12">
+                                            <div class="footer_copy_content color_white text-md-start ">
+                                                <p>
+                                                    © 1998 <span id="year"></span> Fujairah Science Club All Rights Reserved. <script>
+                                                                                                                                  window.onload = function() {
+                                                                                                                                    var yearSpan = document.getElementById("year");
+                                                                                                                                    var currentYear = new Date().getFullYear();
+                                                                                                                                    if (currentYear > 1998) {
+                                                                                                                                      yearSpan.textContent = " - " + currentYear;
+                                                                                                                                    }
+                                                                                                                                  }
+                                                    </script>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6 col-md-4 ">
+                                            <div class="footer_copy_content_right text-md-end">
+                                                <div class="nav_link_v_one">
+                                                    <ul>
+                                                        <li class="color_white">
+                                                            Powered By <a href="https://esmart-vision.com/" target="_blank">
+                                                                <img src="https://fcma.gov.ae/front/assets/images/foter-logo-co.webp" alt="Smart Vision">
+                                                            </a>
+                                                        </li>
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </footer>
+                <div class="crt_mobile_menu">
+                    <div class="menu-backdrop"></div>
+                    <nav class="menu-box">
+                        <div class="close-btn">
+                            <i class="icon-close"></i>
+                        </div>
+                        <form role="search" method="get" action="#">
+                            <input type="search" class="search" placeholder="Search..." value="" id="" title="Search" />
+                            <button type="submit" class="sch_btn" aria-label="Search">
+                                <i class="icon-search"></i>
+                            </button>
+                        </form>
+                        <div class="menu-outer"></div>
+                    </nav>
+                </div>
+                <div id="search-popup" class="search-popup">
+                    <div class="close-search">
+                        <i class="fa fa-times"></i>
+                    </div>
+                    <div class="popup-inner">
+                        <div class="overlay-layer"></div>
+                        <div class="search-form">
+                            <fieldset>
+                                <form role="search" method="get" action="#">
+                                    <input type="search" class="search" placeholder="Search..." value="" name="" id="" title="Search" />
+                                    <button type="submit" class="sch_btn" aria-label="Search">
+                                        <i class="icon-search"></i>
+                                    </button>
+                                </form>
+                            </fieldset>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal_popup one">
+                    <div class="modal-popup-inner">
+                        <div class="close-modal">
+                            <i class="fa fa-times"></i>
+                        </div>
+                        <div class="modal_box">
+                            <div class="row">
+                                <div class="col-lg-12 col-md-12 about_company_inner">
+                                    <div class="map-container">
+                                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3612.1818467419093!2d56.31178247595843!3d25.12954223443656!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ef4f8a27294264f%3A0x1c8d26912cb2c0b5!2sFujairah%20Science%20Club!5e0!3m2!1sen!2seg!4v1760184092315!5m2!1sen!2seg" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="prgoress_indicator">
+                <svg class="progress-circle svg-content" width="100%" height="100%" viewBox="-1 -1 102 102">
+                    <path d="M50,1 a49,49 0 0,1 0,98 a49,49 0 0,1 0,-98" />
+                </svg>
+            </div>
+        </div>
+    </div>
+    <script type='text/javascript' src='~/assets/js/jquery-3.6.0.min.js'></script>
+    <script type='text/javascript' src='~/assets/js/bootstrap.min.js'></script>
+    <script type='text/javascript' src='~/assets/js/jquery.fancybox.js'></script>
+    <script type='text/javascript' src='~/assets/js/jquery.flexslider-min.js'></script>
+    <script type='text/javascript' src='~/assets/js/owl.js'></script>
+    <script type='text/javascript' src='~/assets/js/swiper.min.js'></script>
+    <script type='text/javascript' src='~/assets/js/isotope.min.js'></script>
+    <script type='text/javascript' src='~/assets/js/simpleParallax.min.js'></script>
+    <script type='text/javascript' src='~/assets/js/appear.js'></script>
+    <script type='text/javascript' src='~/assets/js/sharer.js'></script>
+    <script type='text/javascript' src='~/assets/js/main.js'></script>
+</body>
+</html>

@@ -1,0 +1,153 @@
+﻿@using FClub.Application.Common
+@using FClub.Areas.Public.VM
+@using Microsoft.AspNetCore.Http.Extensions
+@using Microsoft.AspNetCore.Localization
+@inject IAppLocalizer Localizer
+@model MediaCenterViewModel
+
+@{
+    Layout = "_layout_Client";
+    ViewData["Title"] = Localizer["MediaCenterPageTitle"];
+
+    var breadcrumbs = new List<Breadcrumb>
+    {
+        new Breadcrumb { Text = Localizer["MediaCenter"], IsActive=true, Url = Url.Action("Index", "MediaCenter") },
+    };
+    ViewData["Breadcrumbs"] = breadcrumbs;
+
+    ViewData["LayoutData"] = new LayoutViewModel
+    {
+        TopBarInfo = Model.TopBarInfo,
+        ContactSection = Model.ContactSection
+    };
+
+}
+
+
+
+
+
+                <!-- Media Sections - ديناميكي -->
+                <section class="p-relative">
+                    <div class="scientific-bg-right">
+                        <img width="400" src="~/assets/images/bg-green.webp" alt="patern">
+                    </div>
+                    <div class="pd_top_50"></div>
+                    <div class="container">
+                        <div class="row">
+                            <!-- Video Gallery Section -->
+                            <div class="col-xl-4 col-lg-4 col-md-4 col-sm-12 col-xs-12">
+                                <div class="service-item">
+                                    <div class="info-box">
+                                        <img src="~/assets/images/bg-media-block.webp" alt="@Localizer["VideoGallery"]">
+                                        <div class="info-title">
+                                            <h4>
+                                                <a asp-action="VideoGallery" asp-controller="MediaCenter" asp-area="Public"
+                                                   aria-label="@Localizer["VideoGallery"]" target="_self">
+                                                    @Localizer["VideoGallery"]
+                                                </a>
+                                            </h4>
+                                            <i class="icon-play"></i>
+                                        </div>
+                                        <div class="overlay">
+                                            <div class="box">
+                                                <div class="content">
+                                                    <div class="overlay-content">
+                                                        <a asp-action="VideoGallery" asp-controller="MediaCenter" asp-area="Public"
+                                                           aria-label="@Localizer["VideoGallery"]" target="_self">
+                                                            <i class="icon-link-2"></i>
+                                                        </a>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Photo Gallery Section -->
+                            <div class="col-xl-4 col-lg-4 col-md-4 col-sm-12 col-xs-12">
+                                <div class="service-item">
+                                    <div class="info-box">
+                                        <img src="~/assets/images/bg-media-block.webp" alt="@Localizer["PhotoGallery"]">
+                                        <div class="info-title">
+                                            <h4>
+                                                <a asp-action="PhotoGallery" asp-controller="MediaCenter" asp-area="Public"
+                                                   aria-label="@Localizer["PhotoGallery"]" target="_self">
+                                                    @Localizer["PhotoGallery"]
+                                                </a>
+                                            </h4>
+                                            <i class="icon-photo"></i>
+                                        </div>
+                                        <div class="overlay">
+                                            <div class="box">
+                                                <div class="content">
+                                                    <div class="overlay-content">
+                                                        <a asp-action="PhotoGallery" asp-controller="MediaCenter" asp-area="Public"
+                                                           aria-label="@Localizer["PhotoGallery"]" target="_self">
+                                                            <i class="icon-link-2"></i>
+                                                        </a>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- News Section -->
+                            <div class="col-xl-4 col-lg-4 col-md-4 col-sm-12 col-xs-12">
+                                <div class="service-item">
+                                    <div class="info-box">
+                                        <img src="~/assets/images/bg-media-block.webp" alt="@Localizer["OurNews"]">
+                                        <div class="info-title">
+                                            <h4>
+                                                <a asp-action="Index" asp-controller="News" asp-area="Public"
+                                                   aria-label="@Localizer["OurNews"]" target="_self">
+                                                    @Localizer["OurNews"]
+                                                </a>
+                                            </h4>
+                                            <i class="icon-news"></i>
+                                        </div>
+                                        <div class="overlay">
+                                            <div class="box">
+                                                <div class="content">
+                                                    <div class="overlay-content">
+                                                        <a asp-action="Index" asp-controller="News" asp-area="Public"
+                                                           aria-label="@Localizer["OurNews"]" target="_self">
+                                                            <i class="icon-link-2"></i>
+                                                        </a>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="pd_bottom_35"></div>
+                </section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

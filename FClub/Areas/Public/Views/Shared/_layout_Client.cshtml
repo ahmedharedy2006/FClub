@@ -1,0 +1,217 @@
+﻿@using System.Globalization
+@using FClub.Application.Common
+@using FClub.Areas.Public.VM
+@using Microsoft.AspNetCore.Http.Extensions
+@using Microsoft.AspNetCore.Localization
+@inject IAppLocalizer Localizer
+
+
+<!DOCTYPE html>
+@{
+    var requestCulture = Context.Features.Get<IRequestCultureFeature>();
+    var currentCulture = requestCulture?.RequestCulture.Culture.Name ?? "en";
+    var isArabic = currentCulture.StartsWith("ar");
+
+    // الحصول على بيانات الـ Layout من ViewData أو استخدام القيم الافتراضية
+    var pageTitle = ViewData["Title"] as string ?? "Fujairah Science Club";
+    var pageDescription = ViewData["Description"] as string ?? "";
+    var breadcrumbs = ViewData["Breadcrumbs"] as List<Breadcrumb> ?? new List<Breadcrumb>();
+    var breadcrumbImage = ViewData["BreadcrumbImage"] as string ?? "~/assets/images/breadcrumb-courses.webp";
+    var breadcrumbImageAlt = ViewData["BreadcrumbImageAlt"] as string ?? pageTitle;
+
+    // بيانات الـ Layout (يمكن تمريرها من الـ Controller أو استخدام خدمة)
+    var layoutData = ViewData["LayoutData"] as LayoutViewModel ?? new LayoutViewModel();
+}
+<html dir="@(isArabic ? "rtl" : "ltr")" lang="@currentCulture">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="x-ua-compatible" content="ie=edge" />
+    <title>Fujairah Science Club - @pageTitle</title>
+    <meta name="rating" content="general">
+    <meta name="ROBOTS" content="INDEX,FOLLOW">
+    <meta name="RESOURCE-TYPE" content="DOCUMENT">
+    <meta name="DISTRIBUTION" content="GLOBAL">
+    <meta name="REVISIT-AFTER" content="1 DAYS">
+    <meta name="copyright" content="Fujairah Science Club Copyright All Rights Reserved.">
+    <meta name="generator" content="Smart Vision esmart-vision.com Copyright All Rights Reserved." />
+    <meta name="author" content="">
+    <meta name="abstract" content="">
+    <meta property="og:title" content="@pageTitle">
+    <meta property="og:description" content="@pageDescription">
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="@Context.Request.GetDisplayUrl()" />
+    <meta property="og:image" content="">
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="">
+    <meta name="twitter:title" content="@pageTitle">
+    <meta name="twitter:description" content="@pageDescription">
+    <meta name="twitter:image" content="">
+    <link rel="canonical" href="@Context.Request.GetDisplayUrl()" />
+    <meta name="description" content="@pageDescription">
+    <meta name="keywords" content="">
+    <meta name="keywords" content="@(layoutData.ContactSection?.Keywords ?? "فجيرة, نادي العلوم, Fujairah, Science Club, أنشطة علمية, برامج تعليمية")">
+    <!-- Favicon -->
+    <link rel="apple-touch-icon" href="~/assets/images/favicon-180x180.ico" sizes="180x180">
+    <link rel="icon" type="image/webp" href="~/assets/images/favicon-32x32.ico" sizes="32x32">
+    <link rel="icon" type="image/webp" href="~/assets/images/favicon-16x16.ico" sizes="16x16">
+
+    <!-- Fonts -->
+    <link rel='stylesheet' href='https://fonts.googleapis.com/css?family=Spartan%3A400%2C500%2C600%2C700%2C800%2C900%7CInter%3A300%2C400%2C500%2C600%2C700%2C800%2C900&amp;subset=latin%2Clatin-ext' type='text/css' media='all' />
+    <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&display=swap" rel="stylesheet">
+
+    <!-- CSS Files -->
+    <link rel='stylesheet' href='~/assets/css/bootstrap.min.css' type='text/css' media='all' />
+    <link rel='stylesheet' href='~/assets/css/owl.css' type='text/css' media='all' />
+    <link rel='stylesheet' href='~/assets/css/swiper.min.css' type='text/css' media='all' />
+    <link rel='stylesheet' href='~/assets/css/jquery.fancybox.min.css' type='text/css' media='all' />
+    <link rel='stylesheet' href='~/assets/css/icomoon.css' type='text/css' media='all' />
+    <link rel='stylesheet' href='~/assets/css/flexslider.css' type='text/css' media='all' />
+    <link rel='stylesheet' href='~/assets/css/font-awesome.min.css' type='text/css' media='all' />
+    @{
+        var isRtl = System.Threading.Thread.CurrentThread.CurrentCulture.TextInfo.IsRightToLeft;
+
+
+    }
+    @if (isRtl)
+    {
+        <link rel='stylesheet' href='~/assets/css/theme-css.css' type='text/css' media='all' />
+
+    }
+    else
+    {
+        <link rel="stylesheet" href="~/assets/css/theme-css-en.css" asp-append-version="true">
+
+    }
+
+
+    @RenderSection("Styles", required: false)
+</head>
+<body class="home page-home-default-one">
+    <div id="page" class="page_wapper hfeed site">
+        <div id="wrapper_full" class="content_all_warpper">
+
+            <!-- Header Area -->
+            <partial name="_Header" model="layoutData" />
+
+            <!-- Main Content -->
+            <div id="content" class="site-content">
+                <!-- Breadcrumb Section -->
+                @if (ViewData["HideBreadcrumb"] == null)
+                {
+                    <section class="page_header_default style_one">
+                        <div class="parallax_cover">
+                            <div class="simpleParallax">
+                                <img src="@Url.Content(breadcrumbImage)" alt="@breadcrumbImageAlt" class="cover-parallax">
+                            </div>
+                        </div>
+                        <div class="page_header_content">
+                            <div class="auto-container">
+                                <div class="row">
+                                    <div class="breadcrumb-inner text-center">
+                                        <div class="col-md-12">
+                                            <div class="banner_title_inner">
+                                                <div class="title_page">
+                                                    <h1>@pageTitle</h1>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-12">
+                                            <div class="breadcrumbs">
+                                                <ul class="breadcrumb m-auto">
+                                                    <li><a href="@Url.Action("Index", "Home", new { area = "Public" })">@Localizer["Home"]</a></li>
+                                                    @foreach (var breadcrumb in breadcrumbs)
+                                                    {
+                                                        if (breadcrumb.IsActive)
+                                                        {
+                                                            <li class="active">@breadcrumb.Text</li>
+                                                        }
+                                                        else
+                                                        {
+                                                            <li><a href="@breadcrumb.Url">@breadcrumb.Text</a></li>
+                                                        }
+                                                    }
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="slider-mask width-15">
+                            <img src="~/assets/images-changeable/slider-mask-@(isArabic ? "ar" : "en").webp" class="width_400" alt="mask">
+                        </div>
+                    </section>
+                }
+
+                <!-- Page Specific Content -->
+                @RenderBody()
+
+                <!-- Social Media Section -->
+                @if (ViewData["HideSocialMedia"] == null)
+                {
+                    <div class="container">
+                        <partial name="_SocialMedia" model="layoutData.ContactSection" />
+                    </div>
+                }
+            </div>
+
+            <!-- Footer -->
+            @if (ViewData["HideFooter"] == null)
+            {
+                <partial name="_Footer" model="layoutData.ContactSection" />
+            }
+
+            <!-- Modals and Popups -->
+            <partial name="_Modals" />
+        </div>
+
+        <div class="prgoress_indicator">
+            <svg class="progress-circle svg-content" width="100%" height="100%" viewBox="-1 -1 102 102">
+                <path d="M50,1 a49,49 0 0,1 0,98 a49,49 0 0,1 0,-98" />
+            </svg>
+        </div>
+    </div>
+
+    <!-- JavaScript Files -->
+    <script type='text/javascript' src='~/assets/js/jquery-3.6.0.min.js'></script>
+    <script type='text/javascript' src='~/assets/js/bootstrap.min.js'></script>
+    <script type='text/javascript' src='~/assets/js/jquery.fancybox.js'></script>
+    <script type='text/javascript' src='~/assets/js/jquery.flexslider-min.js'></script>
+    <script type='text/javascript' src='~/assets/js/owl.js'></script>
+    <script type='text/javascript' src='~/assets/js/swiper.min.js'></script>
+    <script type='text/javascript' src='~/assets/js/isotope.min.js'></script>
+    <script type='text/javascript' src='~/assets/js/simpleParallax.min.js'></script>
+    <script type='text/javascript' src='~/assets/js/appear.js'></script>
+    <script type='text/javascript' src='~/assets/js/sharer.js'></script>
+    <script type='text/javascript' src='~/assets/js/main.js'></script>
+    <script>
+        // script للإصلاحات
+        $(document).ready(function() {
+            // إصلاح مشاكل التمرير
+            $('body').css({
+                'overflow-x': 'hidden',
+                'position': 'relative'
+            });
+
+            // التأكد من أن الـ header يعمل بشكل صحيح
+            var header = $('.get_sticky_header');
+            if (header.length) {
+                $(window).scroll(function() {
+                    if ($(this).scrollTop() > 100) {
+                        header.addClass('sticky');
+                    } else {
+                        header.removeClass('sticky');
+                    }
+                });
+            }
+
+            // إصلاح أي مشاكل في parallax
+            if (typeof SimpleParallax !== 'undefined') {
+                new SimpleParallax('.simpleParallax img');
+            }
+        });
+    </script>
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

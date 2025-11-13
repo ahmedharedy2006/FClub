@@ -1,0 +1,72 @@
+D:\Fogera clube\Fclub.Application\bin\Debug\net8.0\FClub.Application.deps.json
+D:\Fogera clube\Fclub.Application\bin\Debug\net8.0\FClub.Application.dll
+D:\Fogera clube\Fclub.Application\bin\Debug\net8.0\FClub.Application.pdb
+D:\Fogera clube\Fclub.Application\bin\Debug\net8.0\FClub.Domain.dll
+D:\Fogera clube\Fclub.Application\bin\Debug\net8.0\FClub.Infrastructure.dll
+D:\Fogera clube\Fclub.Application\bin\Debug\net8.0\FClub.Infrastructure.pdb
+D:\Fogera clube\Fclub.Application\bin\Debug\net8.0\FClub.Domain.pdb
+D:\Fogera clube\Fclub.Application\obj\Debug\net8.0\FClub.Application.csproj.AssemblyReference.cache
+D:\Fogera clube\Fclub.Application\obj\Debug\net8.0\FClub.Application.GeneratedMSBuildEditorConfig.editorconfig
+D:\Fogera clube\Fclub.Application\obj\Debug\net8.0\FClub.Application.AssemblyInfoInputs.cache
+D:\Fogera clube\Fclub.Application\obj\Debug\net8.0\FClub.Application.AssemblyInfo.cs
+D:\Fogera clube\Fclub.Application\obj\Debug\net8.0\FClub.Application.csproj.CoreCompileInputs.cache
+D:\Fogera clube\Fclub.Application\obj\Debug\net8.0\FClub.Application.sourcelink.json
+D:\Fogera clube\Fclub.Application\obj\Debug\net8.0\FClub.Ap.6A6D8CDE.Up2Date
+D:\Fogera clube\Fclub.Application\obj\Debug\net8.0\FClub.Application.dll
+D:\Fogera clube\Fclub.Application\obj\Debug\net8.0\refint\FClub.Application.dll
+D:\Fogera clube\Fclub.Application\obj\Debug\net8.0\FClub.Application.pdb
+D:\Fogera clube\Fclub.Application\obj\Debug\net8.0\ref\FClub.Application.dll
+D:\HFClub\FClubCMS\Fclub.Application\bin\Debug\net8.0\FClub.Application.deps.json
+D:\HFClub\FClubCMS\Fclub.Application\bin\Debug\net8.0\FClub.Application.dll
+D:\HFClub\FClubCMS\Fclub.Application\bin\Debug\net8.0\FClub.Application.pdb
+D:\HFClub\FClubCMS\Fclub.Application\bin\Debug\net8.0\FClub.Domain.dll
+D:\HFClub\FClubCMS\Fclub.Application\bin\Debug\net8.0\FClub.Infrastructure.dll
+D:\HFClub\FClubCMS\Fclub.Application\bin\Debug\net8.0\FClub.Domain.pdb
+D:\HFClub\FClubCMS\Fclub.Application\bin\Debug\net8.0\FClub.Infrastructure.pdb
+D:\HFClub\FClubCMS\Fclub.Application\obj\Debug\net8.0\FClub.Application.csproj.AssemblyReference.cache
+D:\HFClub\FClubCMS\Fclub.Application\obj\Debug\net8.0\FClub.Application.GeneratedMSBuildEditorConfig.editorconfig
+D:\HFClub\FClubCMS\Fclub.Application\obj\Debug\net8.0\FClub.Application.AssemblyInfoInputs.cache
+D:\HFClub\FClubCMS\Fclub.Application\obj\Debug\net8.0\FClub.Application.AssemblyInfo.cs
+D:\HFClub\FClubCMS\Fclub.Application\obj\Debug\net8.0\FClub.Application.csproj.CoreCompileInputs.cache
+D:\HFClub\FClubCMS\Fclub.Application\obj\Debug\net8.0\FClub.Application.sourcelink.json
+D:\HFClub\FClubCMS\Fclub.Application\obj\Debug\net8.0\FClub.Ap.6A6D8CDE.Up2Date
+D:\HFClub\FClubCMS\Fclub.Application\obj\Debug\net8.0\FClub.Application.dll
+D:\HFClub\FClubCMS\Fclub.Application\obj\Debug\net8.0\refint\FClub.Application.dll
+D:\HFClub\FClubCMS\Fclub.Application\obj\Debug\net8.0\FClub.Application.pdb
+D:\HFClub\FClubCMS\Fclub.Application\obj\Debug\net8.0\ref\FClub.Application.dll
+D:\Final\FClubCMS\Fclub.Application\bin\Debug\net8.0\FClub.Application.deps.json
+D:\Final\FClubCMS\Fclub.Application\bin\Debug\net8.0\FClub.Application.dll
+D:\Final\FClubCMS\Fclub.Application\bin\Debug\net8.0\FClub.Application.pdb
+D:\Final\FClubCMS\Fclub.Application\bin\Debug\net8.0\FClub.Domain.dll
+D:\Final\FClubCMS\Fclub.Application\bin\Debug\net8.0\FClub.Infrastructure.dll
+D:\Final\FClubCMS\Fclub.Application\bin\Debug\net8.0\FClub.Domain.pdb
+D:\Final\FClubCMS\Fclub.Application\bin\Debug\net8.0\FClub.Infrastructure.pdb
+D:\Final\FClubCMS\Fclub.Application\obj\Debug\net8.0\FClub.Application.csproj.AssemblyReference.cache
+D:\Final\FClubCMS\Fclub.Application\obj\Debug\net8.0\FClub.Application.GeneratedMSBuildEditorConfig.editorconfig
+D:\Final\FClubCMS\Fclub.Application\obj\Debug\net8.0\FClub.Application.AssemblyInfoInputs.cache
+D:\Final\FClubCMS\Fclub.Application\obj\Debug\net8.0\FClub.Application.AssemblyInfo.cs
+D:\Final\FClubCMS\Fclub.Application\obj\Debug\net8.0\FClub.Application.csproj.CoreCompileInputs.cache
+D:\Final\FClubCMS\Fclub.Application\obj\Debug\net8.0\FClub.Application.sourcelink.json
+D:\Final\FClubCMS\Fclub.Application\obj\Debug\net8.0\FClub.Ap.6A6D8CDE.Up2Date
+D:\Final\FClubCMS\Fclub.Application\obj\Debug\net8.0\FClub.Application.dll
+D:\Final\FClubCMS\Fclub.Application\obj\Debug\net8.0\refint\FClub.Application.dll
+D:\Final\FClubCMS\Fclub.Application\obj\Debug\net8.0\FClub.Application.pdb
+D:\Final\FClubCMS\Fclub.Application\obj\Debug\net8.0\ref\FClub.Application.dll
+D:\Final\New folder\FClubCMS\Fclub.Application\bin\Debug\net8.0\FClub.Application.deps.json
+D:\Final\New folder\FClubCMS\Fclub.Application\bin\Debug\net8.0\FClub.Application.dll
+D:\Final\New folder\FClubCMS\Fclub.Application\bin\Debug\net8.0\FClub.Application.pdb
+D:\Final\New folder\FClubCMS\Fclub.Application\bin\Debug\net8.0\FClub.Domain.dll
+D:\Final\New folder\FClubCMS\Fclub.Application\bin\Debug\net8.0\FClub.Infrastructure.dll
+D:\Final\New folder\FClubCMS\Fclub.Application\bin\Debug\net8.0\FClub.Domain.pdb
+D:\Final\New folder\FClubCMS\Fclub.Application\bin\Debug\net8.0\FClub.Infrastructure.pdb
+D:\Final\New folder\FClubCMS\Fclub.Application\obj\Debug\net8.0\FClub.Application.csproj.AssemblyReference.cache
+D:\Final\New folder\FClubCMS\Fclub.Application\obj\Debug\net8.0\FClub.Application.GeneratedMSBuildEditorConfig.editorconfig
+D:\Final\New folder\FClubCMS\Fclub.Application\obj\Debug\net8.0\FClub.Application.AssemblyInfoInputs.cache
+D:\Final\New folder\FClubCMS\Fclub.Application\obj\Debug\net8.0\FClub.Application.AssemblyInfo.cs
+D:\Final\New folder\FClubCMS\Fclub.Application\obj\Debug\net8.0\FClub.Application.csproj.CoreCompileInputs.cache
+D:\Final\New folder\FClubCMS\Fclub.Application\obj\Debug\net8.0\FClub.Application.sourcelink.json
+D:\Final\New folder\FClubCMS\Fclub.Application\obj\Debug\net8.0\FClub.Ap.6A6D8CDE.Up2Date
+D:\Final\New folder\FClubCMS\Fclub.Application\obj\Debug\net8.0\FClub.Application.dll
+D:\Final\New folder\FClubCMS\Fclub.Application\obj\Debug\net8.0\refint\FClub.Application.dll
+D:\Final\New folder\FClubCMS\Fclub.Application\obj\Debug\net8.0\FClub.Application.pdb
+D:\Final\New folder\FClubCMS\Fclub.Application\obj\Debug\net8.0\ref\FClub.Application.dll

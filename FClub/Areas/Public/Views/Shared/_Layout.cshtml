@@ -1,0 +1,73 @@
+﻿@using System.Globalization
+<!DOCTYPE html>
+<html lang="@System.Threading.Thread.CurrentThread.CurrentCulture.TwoLetterISOLanguageName"
+      dir='@(System.Threading.Thread.CurrentThread.CurrentCulture.TextInfo.IsRightToLeft ? "rtl" : "ltr")'>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - CMS.Web</title>
+    <script type="importmap"></script>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/skin_color.css" asp-append-version="true">
+    <link rel="stylesheet" href="~/css/style.css" asp-append-version="true">
+    <link rel="stylesheet" href="~/css/vendors_css.css" asp-append-version="true">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css" />
+
+</head>
+<body class="hold-transition theme-primary bg-img" cz-shortcut-listen="true">
+    <div id="app">
+        <main class="">
+            @RenderBody()
+        </main>
+    </div>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+    <script src="https://kit.fontawesome.com/fc6703f66d.js" crossorigin="anonymous"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @section Scripts {
+        <script>
+            $(document).ready(function () {
+                if (typeof toastr === 'undefined') {
+                    console.error('Toastr is not loaded!');
+                    return;
+                }
+
+                toastr.options = {
+                    positionClass: "toast-top-center",
+                    closeButton: true,
+                    progressBar: true,
+                    timeOut: 5000,
+                    rtl: @(System.Threading.Thread.CurrentThread.CurrentCulture.TextInfo.IsRightToLeft ? "true" : "false")
+                };
+
+                @if (TempData["Success"] != null)
+                {
+                        <text>toastr.success('@Html.Raw(TempData["Success"])');</text>
+                        TempData.Remove("Success");
+                }
+
+                @if (TempData["Error"] != null)
+                {
+                        <text>toastr.error('@Html.Raw(TempData["Error"])');</text>
+                        TempData.Remove("Error");
+                }
+
+                @if (TempData["Warning"] != null)
+                {
+                        <text>toastr.warning('@Html.Raw(TempData["Warning"])');</text>
+                        TempData.Remove("Warning");
+                }
+
+                @if (TempData["Info"] != null)
+                {
+                        <text>toastr.info('@Html.Raw(TempData["Info"])');</text>
+                        TempData.Remove("Info");
+                }
+            });
+        </script>
+    }
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

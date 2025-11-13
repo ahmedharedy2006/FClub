@@ -1,0 +1,404 @@
+﻿@using FClub.Domain.DTOS.Slider
+@model List<SliderImageDto>
+
+@{
+    ViewData["Title"] = "إدارة السلايدر";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+   
+
+
+<section class="content">
+    <div class="row">
+        <div class="col-12">
+            <div class="box-head">
+                <div class="box-body-head">
+                    <ul class="bubbles">
+                        @for (int i = 1; i <= 10; i++)
+                        {
+                            <li class="bubble"></li>
+                        }
+                    </ul>
+                    <div class="clearfix">
+                        <div class="row">
+                            <div class="col-md-3 col-12 d-flex align-items-center">
+                                <h4 class="text-capitalize">
+                                    <span class="quick-link"><b>إدارة السلايدر</b></span>
+                                </h4>
+                            </div>
+                            @* <div class="col-md-9 col-12 d-flex justify-content-md-end justify-content-start">
+                                <a href="@Url.Action("Create")" class="btn btn-primary">إضافة صورة للسلايدر</a>
+
+                                <a href="@Url.Action("Index")" class="btn3 btn-3 btn-primary">
+                                    <span class="txt">عرض الكل</span>
+                                    <span class="round"><i class="fa fa-chevron-right"></i></span>
+                                </a>
+
+                                <div class="button-7">
+                                    <div class="eff-7"></div>
+                                    <a href="@Url.Action("Index", new { includeInactive = true })" class="btn4">عرض غير المفعل</a>
+                                </div>
+                            </div> *@
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-xl-12 col-12">
+            <div class="box">
+                <form class="inline-form" method="post" action="@Url.Action("BulkAction")" id="bulkForm">
+                    @Html.AntiForgeryToken()
+                    <div class="box-header">
+                        <div class="row">
+                            <div class="col-xl-6 col-12">
+                                <div class="guide">
+                                    <div class="row">
+                                        <div class="col-lg-2 col-sm-3 col-12 d-flex align-items-center">
+                                            <h6>مفاتيح :</h6>
+                                        </div>
+                                        <div class="col-lg-10 col-sm-9 col-12">
+                                            <span class="type">
+                                                <i class="fa-solid fa-circle" style="color: #8aff77;"></i>
+                                                <span>مفعل</span>
+                                            </span>
+                                            <span class="type">
+                                                <i class="fa-solid fa-circle" style="color: #ff7171;"></i>
+                                                <span>غير مفعل</span>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xl-6 col-12 button-group text-end" style="display: none;" id="submit_prog">
+                                <input type="hidden" name="action" id="bulkAction" value="">
+                                <input type="hidden" name="selectedIds" id="selectedIds" value="">
+                                <button type="button" class="btn btn-primary mt-xl-0 mt-2" onclick="setBulkAction('activate')">تفعيل المحدد</button>
+                                <button type="button" class="btn btn-primary mt-xl-0 mt-2" onclick="setBulkAction('deactivate')">إلغاء تفعيل المحدد</button>
+                                <button type="button" class="btn btn-danger mt-xl-0 mt-2" onclick="confirmBulkDelete()">حذف المحدد</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="box-body px-0">
+                        <div class="table-responsive">
+                            <table id="sliderTable" class="table table dataTable mb-0 text-center table-striped no-footer">
+                                <thead>
+                                    <tr>
+                                        <th width="5%">
+                                            <input type="checkbox" name="all_check" id="checkAll" class="activate">
+                                        </th>
+                                        <th width="3%">الترتيب</th>
+                                        <th scope="col" width="3%">الحالة</th>
+                                        <th scope="col">صورة الغلاف</th>
+                                        <th scope="col">العنوان</th>
+                                        <th scope="col">عدد الوسائط</th>
+                                        <th scope="col">تاريخ الإنشاء</th>
+                                        <th scope="col">أدوات التحكم</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="sortable">
+                                    @foreach (var slider in Model)
+                                    {
+                                        var enTranslation = slider.Translations?.FirstOrDefault(t => t.LanguageCode == "en");
+                                        var arTranslation = slider.Translations?.FirstOrDefault(t => t.LanguageCode == "ar");
+                                        <tr id="tr_@slider.Id" data-id="@slider.Id">
+                                            <td>
+                                                <input type="checkbox" class="memberCheckbox" name="selectedIds[]" value="@slider.Id">
+                                            </td>
+                                            <td width="3%" class="sortable-handle">
+                                                <i class="fas fa-arrows-alt"></i>
+                                            </td>
+                                            <td width="3%">
+                                                <i class="fa-solid fa-circle" style="color: @(slider.IsActive ? "#8aff77" : "#ff7171");"></i>
+                                            </td>
+                                            <td width="15%">
+                                                @if (!string.IsNullOrEmpty(slider.CoverImageUrl))
+                                                {
+                                                    <a href="#" data-bs-toggle="modal" data-bs-target="#imageModal_@slider.Id">
+                                                        <img class="img-thumbnail" style="height: 55px; width: 50%; object-fit: cover;" src="@slider.CoverImageUrl" alt="@enTranslation?.Title">
+                                                    </a>
+                                                }
+                                                else
+                                                {
+                                                    <span class="text-muted">لا توجد صورة</span>
+                                                }
+                                            </td>
+                                            <td width="15%">
+                                                <h5 class="fw-500 my-0">@(enTranslation?.Title ?? "No Title")</h5>
+                                                <small class="text-muted">@(arTranslation?.Title ?? "لا يوجد عنوان")</small>
+                                            </td>
+                                            <td width="10%">
+                                                <span class="badge bg-info">
+                                                    @(slider.MediaItems?.Count ?? 0)
+                                                    <i class="fas fa-image ms-1"></i>
+                                                </span>
+                                            </td>
+                                            <td width="15%">
+                                                @(slider.AlbumDate?.ToString("yyyy/MM/dd") ?? "لا يوجد تاريخ")
+                                            </td>
+                                            <td style="text-align:center">
+                                                <ul class="control-menu">
+                                                    <li>
+                                                        <a href="@Url.Action("Edit", new { id = slider.Id })" title="تعديل الصورة">
+                                                            <div class="icon-bg">
+                                                                <i class="fa-solid fa-pen-to-square"></i>
+                                                            </div>
+                                                        </a>
+                                                    </li>
+                                                    @* @if (slider.IsActive)
+                                                    {
+                                                        <li>
+                                                            <form method="post" action="@Url.Action("ToggleStatus", new { id = slider.Id })" style="display: inline;">
+                                                                @Html.AntiForgeryToken()
+                                                                <button type="submit" class="btn btn-link p-0 border-0" title="إلغاء تفعيل" style="background: none; color: inherit;">
+                                                                    <div class="icon-bg">
+                                                                        <i class="fa-solid fa-circle-check"></i>
+                                                                    </div>
+                                                                </button>
+                                                            </form>
+                                                        </li>
+                                                    }
+                                                    else
+                                                    {
+                                                        <li>
+                                                            <form method="post" action="@Url.Action("ToggleStatus", new { id = slider.Id })" style="display: inline;">
+                                                                @Html.AntiForgeryToken()
+                                                                <button type="submit" class="btn btn-link p-0 border-0" title="تفعيل" style="background: none; color: inherit;">
+                                                                    <div class="icon-bg">
+                                                                        <i class="fa-regular fa-circle"></i>
+                                                                    </div>
+                                                                </button>
+                                                            </form>
+                                                        </li>
+                                                    } *@
+                                                    @* <li>
+                                                        <a href="#" data-bs-toggle="modal" data-bs-target="#deleteModal_@slider.Id" title="حذف">
+                                                            <div class="icon-bg">
+                                                                <i class="fa-solid fa-trash"></i>
+                                                            </div>
+                                                        </a>
+                                                    </li> *@
+                                                </ul>
+
+                                                <!-- Modal for Image Preview -->
+                                                <div class="modal fade" id="imageModal_@slider.Id" tabindex="-1" aria-hidden="true" style="backdrop-filter: blur(1px); background-color: #00000094; align-items: center;">
+                                                    <div class="modal-dialog modal-lg">
+                                                        <div class="modal-content">
+                                                            <div class="modal-body text-center">
+                                                                @if (!string.IsNullOrEmpty(slider.CoverImageUrl))
+                                                                {
+                                                                    <img class="img-fluid rounded" src="@slider.CoverImageUrl" alt="@enTranslation?.Title" style="max-height: 70vh;">
+                                                                }
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                <!-- Modal for Delete Confirmation -->
+                                                <div class="modal fade" id="deleteModal_@slider.Id" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true" style="backdrop-filter: blur(1px); background-color: #00000094; align-items: center;">
+                                                    <div class="modal-dialog">
+                                                        <div class="modal-content">
+                                                            <div class="modal-header">
+                                                                <h5 class="modal-title" id="deleteModalLabel">حذف صورة السلايدر</h5>
+                                                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                                            </div>
+                                                            <div class="modal-body">
+                                                                هل أنت متأكد أنك تريد حذف صورة السلايدر "@(enTranslation?.Title)"؟ سيتم حذف جميع الوسائط المرتبطة بها.
+                                                            </div>
+                                                            <div class="modal-footer text-end">
+                                                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إغلاق</button>
+                                                                <form method="post" action="@Url.Action("Delete", new { id = slider.Id })" style="display: inline;">
+                                                                    @Html.AntiForgeryToken()
+                                                                    <button type="submit" class="btn btn-danger">تأكيد الحذف</button>
+                                                                </form>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+
+                            @if (!Model.Any())
+                            {
+                                <div class="text-center py-5">
+                                    <i class="fas fa-images fa-3x text-muted mb-3"></i>
+                                    <p class="text-muted">لا توجد صور للسلايدر لعرضها</p>
+                                    <a href="@Url.Action("Create")" class="btn btn-primary">إضافة أول صورة للسلايدر</a>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Bulk Delete Confirmation Modal -->
+<div class="modal fade" id="bulkDeleteModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">حذف المحدد</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                هل أنت متأكد أنك تريد حذف الصور المحددة؟ سيتم حذف جميع الوسائط المرتبطة بها.
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إلغاء</button>
+                <button type="button" class="btn btn-danger" onclick="submitBulkAction('delete')">تأكيد الحذف</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.js"></script>
+    <script>
+
+      
+        $(document).ready(function () {
+
+                 toastr.options = {
+                positionClass: "toast-top-center",
+                closeButton: true,
+                progressBar: true,
+                timeOut: 5000,
+                extendedTimeOut: 2000,
+                preventDuplicates: true,
+                newestOnTop: true,
+                rtl: @(System.Threading.Thread.CurrentThread.CurrentCulture.TextInfo.IsRightToLeft ? "true" : "false")
+            };
+
+            // دالة لتنظيف النص وعرض الرسائل
+            function showTempDataMessage(type, message) {
+                if (!message || typeof toastr === 'undefined') return;
+
+                try {
+                    const cleanMessage = message
+                        .replace(/'/g, "\\'")
+                        .replace(/\r/g, '')
+                        .replace(/\n/g, '<br/>')
+                        .replace(/<script/gi, '&lt;script')
+                        .replace(/<\/script/gi, '&lt;/script');
+
+                    toastr[type](cleanMessage);
+                } catch (error) {
+                    console.error('Error displaying toastr message:', error);
+                }
+            }
+
+            // عرض الرسائل
+            @if (TempData["Success"] != null)
+            {
+                            <text>showTempDataMessage('success', '@Html.Raw(TempData["Success"])');</text>
+                            TempData.Remove("Success");
+            }
+
+            @if (TempData["Error"] != null)
+            {
+                            <text>showTempDataMessage('error', '@Html.Raw(TempData["Error"])');</text>
+                            TempData.Remove("Error");
+            }
+
+            @if (TempData["Warning"] != null)
+            {
+                            <text>showTempDataMessage('warning', '@Html.Raw(TempData["Warning"])');</text>
+                            TempData.Remove("Warning");
+            }
+
+            @if (TempData["Info"] != null)
+            {
+                            <text>showTempDataMessage('info', '@Html.Raw(TempData["Info"])');</text>
+                            TempData.Remove("Info");
+            }
+        
+            // Select all checkboxes
+            $('#checkAll').change(function () {
+                $('.memberCheckbox').prop('checked', this.checked);
+                toggleBulkActions();
+            });
+
+            // Toggle bulk actions visibility
+            $('.memberCheckbox').change(function () {
+                toggleBulkActions();
+            });
+
+            function toggleBulkActions() {
+                var checkedCount = $('.memberCheckbox:checked').length;
+                if (checkedCount > 0) {
+                    $('#submit_prog').show();
+                } else {
+                    $('#submit_prog').hide();
+                }
+            }
+
+            // Initialize DataTable
+            $('#sliderTable').DataTable({
+                language: {
+                    url: '//cdn.datatables.net/plug-ins/1.13.6/i18n/ar.json'
+                },
+                order: [[1, 'asc']],
+                columnDefs: [
+                    { orderable: false, targets: [0, 2, 3, 7] }
+                ]
+            });
+
+            // Make table rows sortable
+            $("#sortable").sortable({
+                handle: ".sortable-handle",
+                helper: function(e, ui) {
+                    ui.children().each(function() {
+                        $(this).width($(this).width());
+                    });
+                    return ui;
+                },
+                update: function(event, ui) {
+                    var order = [];
+                    $('#sortable tr').each(function(index) {
+                        order.push($(this).data('id'));
+                    });
+
+                    // Send AJAX request to update order
+                    $.post('@Url.Action("Reorder")', {
+                        albumIdsInOrder: order,
+                        __RequestVerificationToken: $('input[name="__RequestVerificationToken"]').val()
+                    }, function(response) {
+                        if (response.success) {
+                            location.reload();
+                        }
+                    });
+                }
+            });
+            $("#sortable").disableSelection();
+        });
+
+        function setBulkAction(action) {
+            if (action !== 'delete') {
+                submitBulkAction(action);
+            }
+        }
+
+        function confirmBulkDelete() {
+            $('#bulkDeleteModal').modal('show');
+        }
+
+        function submitBulkAction(action) {
+            var selectedIds = [];
+            $('.memberCheckbox:checked').each(function() {
+                selectedIds.push($(this).val());
+            });
+
+            $('#bulkAction').val(action);
+            $('#selectedIds').val(selectedIds.join(','));
+            $('#bulkForm').submit();
+        }
+    </script>
+}

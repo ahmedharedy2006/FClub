@@ -1,0 +1,2262 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="DeleteUserFailed" xml:space="preserve">
+    <value>Failed to delete user.</value>
+  </data>
+  <data name="EventType_Competition" xml:space="preserve">
+    <value>Competition</value>
+  </data>
+  <data name="EventType_Other" xml:space="preserve">
+    <value>Other</value>
+  </data>
+  <data name="EventType_workshops" xml:space="preserve">
+    <value>Workshops</value>
+  </data>
+  <data name="InvalidPassword" xml:space="preserve">
+    <value>Invalid password.</value>
+  </data>
+  <data name="InvalidQueryParameters" xml:space="preserve">
+    <value>Invalid query parameters</value>
+  </data>
+  <data name="NoChangesDetected" xml:space="preserve">
+    <value>No changes detected</value>
+  </data>
+  <data name="OperationCancelled" xml:space="preserve">
+    <value>Operation was cancelled</value>
+  </data>
+  <data name="PageUpdatedSuccessfully" xml:space="preserve">
+    <value>Page Updated Successfully</value>
+  </data>
+  <data name="RequestCannotBeNull" xml:space="preserve">
+    <value>The request cannot be null.</value>
+  </data>
+  <data name="SoftDeleteUserFailed" xml:space="preserve">
+    <value>Failed to deactivate user.</value>
+  </data>
+  <data name="test" xml:space="preserve">
+    <value>test</value>
+  </data>
+  <data name="UnexpectedError" xml:space="preserve">
+    <value>An unexpected error occurred. Please try again.</value>
+  </data>
+  <data name="UnexpectedUsersError" xml:space="preserve">
+    <value>Unexpected error while retrieving users.</value>
+  </data>
+  <data name="UpdateError" xml:space="preserve">
+    <value>Unexpected error while updating user.</value>
+  </data>
+  <data name="UpdateFailed" xml:space="preserve">
+    <value>Failed to update user.</value>
+  </data>
+  <data name="UpdateSuccessful" xml:space="preserve">
+    <value>User updated successfully.</value>
+  </data>
+  <data name="UserCannotBeNull" xml:space="preserve">
+    <value>User cannot be null.</value>
+  </data>
+  <data name="UserDeactivatedSuccessfully" xml:space="preserve">
+    <value>User deactivated successfully.</value>
+  </data>
+  <data name="UserDeletedSuccessfully" xml:space="preserve">
+    <value>User deleted successfully.</value>
+  </data>
+  <data name="UserIdRequired" xml:space="preserve">
+    <value>User ID is required</value>
+  </data>
+  <data name="UserNotFound" xml:space="preserve">
+    <value>User not found</value>
+  </data>
+  <data name="UsersRetrievedSuccessfully" xml:space="preserve">
+    <value>Users retrieved successfully.</value>
+  </data>
+  <data name="Settings" xml:space="preserve">
+    <value>Settings</value>
+  </data>
+  <data name="EditCurrentData" xml:space="preserve">
+    <value>(Edit Current Data)</value>
+  </data>
+  <data name="AddNewData" xml:space="preserve">
+    <value>(Add New Data)</value>
+  </data>
+  <data name="EditSettings" xml:space="preserve">
+    <value>Edit Settings</value>
+  </data>
+  <data name="AddContactData" xml:space="preserve">
+    <value>Add Contact Data</value>
+  </data>
+  <data name="WebsiteNameEN" xml:space="preserve">
+    <value>(EN) Website Name</value>
+  </data>
+  <data name="EnterWebsiteNameEN" xml:space="preserve">
+    <value>Enter website name in English</value>
+  </data>
+  <data name="WebsiteNameAR" xml:space="preserve">
+    <value>(AR) Website Name</value>
+  </data>
+  <data name="EnterWebsiteNameAR" xml:space="preserve">
+    <value>Enter website name in Arabic</value>
+  </data>
+  <data name="MainPhone" xml:space="preserve">
+    <value>Main Phone</value>
+  </data>
+  <data name="EnterMainPhone" xml:space="preserve">
+    <value>Enter main phone number</value>
+  </data>
+  <data name="AdditionalPhone" xml:space="preserve">
+    <value>Additional Phone</value>
+  </data>
+  <data name="EnterAdditionalPhone" xml:space="preserve">
+    <value>Enter additional phone number (optional)</value>
+  </data>
+  <data name="Email" xml:space="preserve">
+    <value>Email</value>
+  </data>
+  <data name="EnterEmail" xml:space="preserve">
+    <value>Enter email address</value>
+  </data>
+  <data name="AddressEN" xml:space="preserve">
+    <value>(EN) Address</value>
+  </data>
+  <data name="EnterAddressEN" xml:space="preserve">
+    <value>Enter address in English</value>
+  </data>
+  <data name="AddressAR" xml:space="preserve">
+    <value>(AR) Address</value>
+  </data>
+  <data name="EnterAddressAR" xml:space="preserve">
+    <value>Enter address in Arabic</value>
+  </data>
+  <data name="Keywords" xml:space="preserve">
+    <value>Keywords</value>
+  </data>
+  <data name="EnterKeywords" xml:space="preserve">
+    <value>Enter keywords separated by commas</value>
+  </data>
+  <data name="KeywordsHint" xml:space="preserve">
+    <value>Separate words with commas: word1, word2, word3</value>
+  </data>
+  <data name="Description" xml:space="preserve">
+    <value>Description</value>
+  </data>
+  <data name="EnterDescription" xml:space="preserve">
+    <value>Enter website description</value>
+  </data>
+  <data name="FacebookUrl" xml:space="preserve">
+    <value>Facebook URL</value>
+  </data>
+  <data name="TwitterUrl" xml:space="preserve">
+    <value>X-Twitter URL</value>
+  </data>
+  <data name="YoutubeUrl" xml:space="preserve">
+    <value>YouTube URL</value>
+  </data>
+  <data name="InstagramUrl" xml:space="preserve">
+    <value>Instagram URL</value>
+  </data>
+  <data name="TikTokUrl" xml:space="preserve">
+    <value>TikTok URL</value>
+  </data>
+  <data name="Update" xml:space="preserve">
+    <value>Update</value>
+  </data>
+  <data name="Save" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="Saving" xml:space="preserve">
+    <value>Saving</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="Back" xml:space="preserve">
+    <value>Back</value>
+  </data>
+  <data name="Preview" xml:space="preserve">
+    <value>Preview</value>
+  </data>
+  <data name="Delete" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="Edit" xml:space="preserve">
+    <value>Edit</value>
+  </data>
+  <data name="InvalidPhone" xml:space="preserve">
+    <value>Invalid phone number</value>
+  </data>
+  <data name="InvalidEmail" xml:space="preserve">
+    <value>Invalid email address</value>
+  </data>
+  <data name="InvalidUrl" xml:space="preserve">
+    <value>Invalid URL</value>
+  </data>
+  <data name="FieldRequired" xml:space="preserve">
+    <value>This field is required</value>
+  </data>
+  <data name="PleaseCorrectErrors" xml:space="preserve">
+    <value>Please correct errors in the form before submitting</value>
+  </data>
+  <data name="MaxFileSizeMessage" xml:space="preserve">
+    <value>Maximum size is 10 MB</value>
+  </data>
+  <data name="FileSizeExceeded" xml:space="preserve">
+    <value>File size must be less than 10MB.</value>
+  </data>
+  <data name="InvalidFileType" xml:space="preserve">
+    <value>File type not allowed. Allowed: PDF only.</value>
+  </data>
+  <data name="ManageMediaAlbums" xml:space="preserve">
+    <value>Manage Media Albums</value>
+  </data>
+  <data name="MediaManagement" xml:space="preserve">
+    <value>Media Management</value>
+  </data>
+  <data name="AddNew" xml:space="preserve">
+    <value>Add New</value>
+  </data>
+  <data name="AddNewAlbum" xml:space="preserve">
+    <value>Add New Album</value>
+  </data>
+  <data name="CourseManagement" xml:space="preserve">
+    <value>Course Management</value>
+  </data>
+  <data name="Courses" xml:space="preserve">
+    <value>Courses</value>
+  </data>
+  <data name="DeleteData" xml:space="preserve">
+    <value>Delete Data</value>
+  </data>
+  <data name="ConfirmDeleteSelected" xml:space="preserve">
+    <value>Are you sure you want to delete the selected data?</value>
+  </data>
+  <data name="ConfirmDelete" xml:space="preserve">
+    <value>Confirm Delete</value>
+  </data>
+  <data name="Specialization" xml:space="preserve">
+    <value>Specialization</value>
+  </data>
+  <data name="CourseTitle" xml:space="preserve">
+    <value>Course Title</value>
+  </data>
+  <data name="Location" xml:space="preserve">
+    <value>Location</value>
+  </data>
+  <data name="StartDate" xml:space="preserve">
+    <value>Start Date</value>
+  </data>
+  <data name="EndDate" xml:space="preserve">
+    <value>End Date</value>
+  </data>
+  <data name="Attachment" xml:space="preserve">
+    <value>Attachment</value>
+  </data>
+  <data name="NoTitle" xml:space="preserve">
+    <value>No Title</value>
+  </data>
+  <data name="ViewAttachment" xml:space="preserve">
+    <value>View Attachment</value>
+  </data>
+  <data name="NoAttachment" xml:space="preserve">
+    <value>No Attachment</value>
+  </data>
+  <data name="Search" xml:space="preserve">
+    <value>Search</value>
+  </data>
+  <data name="NoMatchingRecords" xml:space="preserve">
+    <value>No matching records</value>
+  </data>
+  <data name="NoDataAvailable" xml:space="preserve">
+    <value>No data available in table</value>
+  </data>
+  <data name="AddNewEvent" xml:space="preserve">
+    <value>Add New Event</value>
+  </data>
+  <data name="Events" xml:space="preserve">
+    <value>Events</value>
+  </data>
+  <data name="EventType" xml:space="preserve">
+    <value>Event Type</value>
+  </data>
+  <data name="SelectEventType" xml:space="preserve">
+    <value>Select Event Type</value>
+  </data>
+  <data name="AgeGroup" xml:space="preserve">
+    <value>Age Group</value>
+  </data>
+  <data name="AgeGroupExample" xml:space="preserve">
+    <value>Example: 18-25 years, or all ages</value>
+  </data>
+  <data name="EventDuration" xml:space="preserve">
+    <value>Event Duration</value>
+  </data>
+  <data name="EventDurationExample" xml:space="preserve">
+    <value>Example: 3 hours, or 2 days</value>
+  </data>
+  <data name="ValidationEnterTitles" xml:space="preserve">
+    <value>Please enter title in both Arabic and English</value>
+  </data>
+  <data name="ValidationSelectEventType" xml:space="preserve">
+    <value>Please select event type</value>
+  </data>
+  <data name="ValidationEnterLocation" xml:space="preserve">
+    <value>Please enter location</value>
+  </data>
+  <data name="ValidationEnterAgeGroup" xml:space="preserve">
+    <value>Please enter age group</value>
+  </data>
+  <data name="ValidationEnterEventDuration" xml:space="preserve">
+    <value>Please enter event duration</value>
+  </data>
+  <data name="ValidationSelectStartDate" xml:space="preserve">
+    <value>Please select start date</value>
+  </data>
+  <data name="ValidationPastDateNotAllowed" xml:space="preserve">
+    <value>Cannot select past date</value>
+  </data>
+  <data name="ShowingEntries" xml:space="preserve">
+    <value>Showing</value>
+  </data>
+  <data name="Previous" xml:space="preserve">
+    <value>Previous</value>
+  </data>
+  <data name="Next" xml:space="preserve">
+    <value>Next</value>
+  </data>
+  <data name="Controls" xml:space="preserve">
+    <value>Controls</value>
+  </data>
+  <data name="English" xml:space="preserve">
+    <value>English</value>
+  </data>
+  <data name="Arabic" xml:space="preserve">
+    <value>Arabic</value>
+  </data>
+  <data name="ArabicLanguage" xml:space="preserve">
+    <value>Arabic Language</value>
+  </data>
+  <data name="EnglishLanguage" xml:space="preserve">
+    <value>English Language</value>
+  </data>
+  <data name="StaticPage" xml:space="preserve">
+    <value>Static Page</value>
+  </data>
+  <data name="UpdateGoogleMapLocation" xml:space="preserve">
+    <value>Update Google Map Location</value>
+  </data>
+  <data name="EditGoogleMapLocation" xml:space="preserve">
+    <value>Edit Google Map Location</value>
+  </data>
+  <data name="GoogleMapURL" xml:space="preserve">
+    <value>Google Map URL</value>
+  </data>
+  <data name="GoogleMapPlaceholder" xml:space="preserve">
+    <value>https://maps.app.goo.gl/...</value>
+  </data>
+  <data name="EnterMapURLForPreview" xml:space="preserve">
+    <value>Enter Google Map URL to see preview</value>
+  </data>
+  <data name="UpdateLocation" xml:space="preserve">
+    <value>Update Location</value>
+  </data>
+  <data name="PleaseProvideValidEmbedURL" xml:space="preserve">
+    <value>Please provide a valid Google Maps embed URL.</value>
+  </data>
+  <data name="ToGetCorrectURL" xml:space="preserve">
+    <value>To get the correct URL:</value>
+  </data>
+  <data name="GoToGoogleMaps" xml:space="preserve">
+    <value>Go to Google Maps</value>
+  </data>
+  <data name="ClickShareEmbed" xml:space="preserve">
+    <value>Click "Share or embed map"</value>
+  </data>
+  <data name="ChooseEmbedMap" xml:space="preserve">
+    <value>Choose "Embed map"</value>
+  </data>
+  <data name="CopyIframeSrcURL" xml:space="preserve">
+    <value>Copy iframe src URL</value>
+  </data>
+  <data name="PleaseEnterValidGoogleMapURL" xml:space="preserve">
+    <value>Please enter a valid Google Map URL</value>
+  </data>
+  <data name="MediaCount" xml:space="preserve">
+    <value>Media Count</value>
+  </data>
+  <data name="Date" xml:space="preserve">
+    <value>Date</value>
+  </data>
+  <data name="NoDate" xml:space="preserve">
+    <value>No Date</value>
+  </data>
+  <data name="EditMedia" xml:space="preserve">
+    <value>Edit Media</value>
+  </data>
+  <data name="DeleteAlbum" xml:space="preserve">
+    <value>Delete Album</value>
+  </data>
+  <data name="DeleteConfirmationMessage" xml:space="preserve">
+    <value>Are you sure you want to delete the album? All associated media will be deleted.</value>
+  </data>
+  <data name="NoMediaToDisplay" xml:space="preserve">
+    <value>No media to display</value>
+  </data>
+  <data name="ClearExpressiveTitle" xml:space="preserve">
+    <value>Clear and expressive title describing album content</value>
+  </data>
+  <data name="AlbumDateHint" xml:space="preserve">
+    <value>Album creation date or related event date</value>
+  </data>
+  <data name="ImportantInformation" xml:space="preserve">
+    <value>Important Information</value>
+  </data>
+  <data name="TipChooseClearTitle" xml:space="preserve">
+    <value>Choose a clear and expressive title for the album</value>
+  </data>
+  <data name="TipAddMediaLater" xml:space="preserve">
+    <value>You can add media later after creating the album</value>
+  </data>
+  <data name="TipDisplayOrder" xml:space="preserve">
+    <value>Display order is determined by addition in the album</value>
+  </data>
+  <data name="TipDeleteFuture" xml:space="preserve">
+    <value>You can delete the album in the future</value>
+  </data>
+  <data name="SaveAlbum" xml:space="preserve">
+    <value>Save Album</value>
+  </data>
+  <data name="CoverPreviewAlt" xml:space="preserve">
+    <value>Cover image preview</value>
+  </data>
+  <data name="CoverPreviewPlaceholder" xml:space="preserve">
+    <value>Cover image preview will appear here after uploading</value>
+  </data>
+  <data name="PleaseFillRequiredFields" xml:space="preserve">
+    <value>Please fill all required fields correctly</value>
+  </data>
+  <data name="ImageUploadError" xml:space="preserve">
+    <value>Image upload error</value>
+  </data>
+  <data name="UploadError" xml:space="preserve">
+    <value>Error occurred while uploading image</value>
+  </data>
+  <data name="UserManagement" xml:space="preserve">
+    <value>User Management</value>
+  </data>
+  <data name="AddNewUser" xml:space="preserve">
+    <value>Add New User</value>
+  </data>
+  <data name="DeleteSelectedConfirmation" xml:space="preserve">
+    <value>Are you sure you want to delete the selected data?</value>
+  </data>
+  <data name="Actions" xml:space="preserve">
+    <value>Actions</value>
+  </data>
+  <data name="Details" xml:space="preserve">
+    <value>Details</value>
+  </data>
+  <data name="DeleteUser" xml:space="preserve">
+    <value>Delete User</value>
+  </data>
+  <data name="DeleteUserConfirmation" xml:space="preserve">
+    <value>Are you sure you want to delete user "{0}"?</value>
+  </data>
+  <data name="NoUserData" xml:space="preserve">
+    <value>No user data</value>
+  </data>
+  <data name="AllUsers" xml:space="preserve">
+    <value>All Users</value>
+  </data>
+  <data name="EditData" xml:space="preserve">
+    <value>Edit Data</value>
+  </data>
+  <data name="Username" xml:space="preserve">
+    <value>Username</value>
+  </data>
+  <data name="UsernameCannotBeEdited" xml:space="preserve">
+    <value>Username cannot be edited</value>
+  </data>
+  <data name="EmailCannotBeEdited" xml:space="preserve">
+    <value>Email cannot be edited</value>
+  </data>
+  <data name="FirstName" xml:space="preserve">
+    <value>First Name</value>
+  </data>
+  <data name="LastName" xml:space="preserve">
+    <value>Last Name</value>
+  </data>
+  <data name="DateOfBirth" xml:space="preserve">
+    <value>Date of Birth</value>
+  </data>
+  <data name="Gender" xml:space="preserve">
+    <value>Gender</value>
+  </data>
+  <data name="SelectGender" xml:space="preserve">
+    <value>Select Gender</value>
+  </data>
+  <data name="Male" xml:space="preserve">
+    <value>Male</value>
+  </data>
+  <data name="Female" xml:space="preserve">
+    <value>Female</value>
+  </data>
+  <data name="Other" xml:space="preserve">
+    <value>Other</value>
+  </data>
+  <data name="PreferNotToSay" xml:space="preserve">
+    <value>Prefer not to say</value>
+  </data>
+  <data name="EnterAddress" xml:space="preserve">
+    <value>Enter address</value>
+  </data>
+  <data name="ProfilePicture" xml:space="preserve">
+    <value>Profile Picture</value>
+  </data>
+  <data name="ProfilePictureAlt" xml:space="preserve">
+    <value>Profile Picture</value>
+  </data>
+  <data name="ImagePreviewAlt" xml:space="preserve">
+    <value>Image Preview</value>
+  </data>
+  <data name="AccountStatus" xml:space="preserve">
+    <value>Account Status</value>
+  </data>
+  <data name="Inactive" xml:space="preserve">
+    <value>Inactive</value>
+  </data>
+  <data name="EditRoles" xml:space="preserve">
+    <value>Edit Roles</value>
+  </data>
+  <data name="SelectRolesPlaceholder" xml:space="preserve">
+    <value>Select appropriate roles</value>
+  </data>
+  <data name="NoRolesAvailable" xml:space="preserve">
+    <value>No roles available</value>
+  </data>
+  <data name="MultipleSelectionHint" xml:space="preserve">
+    <value>Press Ctrl to select multiple roles</value>
+  </data>
+  <data name="CurrentRoles" xml:space="preserve">
+    <value>Current Roles</value>
+  </data>
+  <data name="CurrentPassword" xml:space="preserve">
+    <value>Current Password</value>
+  </data>
+  <data name="EnterCurrentPassword" xml:space="preserve">
+    <value>Enter current password for confirmation</value>
+  </data>
+  <data name="PasswordChangeHint" xml:space="preserve">
+    <value>Required only if you want to change password</value>
+  </data>
+  <data name="AccountCreationDate" xml:space="preserve">
+    <value>Account Creation Date</value>
+  </data>
+  <data name="LastLoginInfo" xml:space="preserve">
+    <value>Last time user logged in</value>
+  </data>
+  <data name="FullName" xml:space="preserve">
+    <value>Full Name</value>
+  </data>
+  <data name="UpdateData" xml:space="preserve">
+    <value>Update Data</value>
+  </data>
+  <data name="Updating" xml:space="preserve">
+    <value>Updating</value>
+  </data>
+  <data name="InvalidImageType" xml:space="preserve">
+    <value>File type not allowed. Allowed: JPG, JPEG, PNG, GIF, BMP, WEBP.</value>
+  </data>
+  <data name="PageLoadedSuccessfully" xml:space="preserve">
+    <value>Page loaded successfully</value>
+  </data>
+  <data name="AddNewCourse" xml:space="preserve">
+    <value>Add New Course</value>
+  </data>
+  <data name="ViewAll" xml:space="preserve">
+    <value>View All</value>
+  </data>
+  <data name="TitleAR" xml:space="preserve">
+    <value>Title Ar</value>
+  </data>
+  <data name="TitleEN" xml:space="preserve">
+    <value>Title En</value>
+  </data>
+  <data name="AttachmentFile" xml:space="preserve">
+    <value>Attachment File</value>
+  </data>
+  <data name="FileRequirements" xml:space="preserve">
+    <value>Only PDF files allowed, maximum 10MB</value>
+  </data>
+  <data name="EnterTitlesInBothLanguages" xml:space="preserve">
+    <value>Please enter title in both Arabic and English</value>
+  </data>
+  <data name="EnterSpecialization" xml:space="preserve">
+    <value>Please enter specialization</value>
+  </data>
+  <data name="EnterCourseTitle" xml:space="preserve">
+    <value>Please enter course title</value>
+  </data>
+  <data name="SelectStartDate" xml:space="preserve">
+    <value>Please select start date</value>
+  </data>
+  <data name="SelectEndDate" xml:space="preserve">
+    <value>Please select end date</value>
+  </data>
+  <data name="EnterLocation" xml:space="preserve">
+    <value>Please enter location</value>
+  </data>
+  <data name="CannotSelectPastStartDate" xml:space="preserve">
+    <value>Cannot select past start date</value>
+  </data>
+  <data name="EndDateMustBeAfterStartDate" xml:space="preserve">
+    <value>End date must be after start date</value>
+  </data>
+  <data name="EditCourse" xml:space="preserve">
+    <value>Edit Course</value>
+  </data>
+  <data name="ViewCurrentFile" xml:space="preserve">
+    <value>View Current File</value>
+  </data>
+  <data name="DeleteFile" xml:space="preserve">
+    <value>Delete File</value>
+  </data>
+  <data name="UploadNewFile" xml:space="preserve">
+    <value>Upload New File</value>
+  </data>
+  <data name="ManageCourseImages" xml:space="preserve">
+    <value>Manage Course Images</value>
+  </data>
+  <data name="CurrentImages" xml:space="preserve">
+    <value>Current Images</value>
+  </data>
+  <data name="NoDescription" xml:space="preserve">
+    <value>No Description</value>
+  </data>
+  <data name="NoImagesUploaded" xml:space="preserve">
+    <value>No images uploaded currently</value>
+  </data>
+  <data name="MaxImagesReached" xml:space="preserve">
+    <value>Maximum limit reached (4 images)</value>
+  </data>
+  <data name="CannotAddMoreImages" xml:space="preserve">
+    <value>Cannot add more than 4 images for the course. Please delete an existing image first.</value>
+  </data>
+  <data name="YouCanAddUpTo" xml:space="preserve">
+    <value>You can add up to</value>
+  </data>
+  <data name="AdditionalImage" xml:space="preserve">
+    <value>Additional Image</value>
+  </data>
+  <data name="UploadNewImages" xml:space="preserve">
+    <value>Upload New Images</value>
+  </data>
+  <data name="YouCanUploadUpTo" xml:space="preserve">
+    <value>You can upload up to</value>
+  </data>
+  <data name="AllowedFormats" xml:space="preserve">
+    <value>Allowed: JPG, JPEG, PNG, GIF, WEBP (10MB maximum per image)</value>
+  </data>
+  <data name="SaveChanges" xml:space="preserve">
+    <value>Save Changes</value>
+  </data>
+  <data name="ConfirmDeleteImage" xml:space="preserve">
+    <value>Are you sure you want to delete this image?</value>
+  </data>
+  <data name="Deleting" xml:space="preserve">
+    <value>Deleting</value>
+  </data>
+  <data name="ImageDeletedSuccessfully" xml:space="preserve">
+    <value>Image deleted successfully</value>
+  </data>
+  <data name="FailedToDeleteImage" xml:space="preserve">
+    <value>Failed to delete image</value>
+  </data>
+  <data name="ErrorDeletingImage" xml:space="preserve">
+    <value>Error occurred while deleting image</value>
+  </data>
+  <data name="AddNewImages" xml:space="preserve">
+    <value>Add New Images</value>
+  </data>
+  <data name="CannotUploadMoreThan" xml:space="preserve">
+    <value>Cannot upload more than</value>
+  </data>
+  <data name="Images" xml:space="preserve">
+    <value>images</value>
+  </data>
+  <data name="SelectedFilesCount" xml:space="preserve">
+    <value>Selected Files Count</value>
+  </data>
+  <data name="From" xml:space="preserve">
+    <value>From</value>
+  </data>
+  <data name="ConfirmDeleteAttachment" xml:space="preserve">
+    <value>Are you sure you want to delete the attachment file? You will be able to upload a new file.</value>
+  </data>
+  <data name="AttachmentDeletedUploadNew" xml:space="preserve">
+    <value>Attachment file deleted. You can now upload a new file if you want.</value>
+  </data>
+  <data name="InvalidFileTypePDFOnly" xml:space="preserve">
+    <value>File type not allowed. Allowed: PDF only</value>
+  </data>
+  <data name="FileSelected" xml:space="preserve">
+    <value>File Selected</value>
+  </data>
+  <data name="Size" xml:space="preserve">
+    <value>Size</value>
+  </data>
+  <data name="EditEvent" xml:space="preserve">
+    <value>Edit Event</value>
+  </data>
+  <data name="CurrentAttachment" xml:space="preserve">
+    <value>Current File</value>
+  </data>
+  <data name="RemoveAttachment" xml:space="preserve">
+    <value>Delete File</value>
+  </data>
+  <data name="AttachmentHint" xml:space="preserve">
+    <value>Only PDF files allowed, maximum 10MB</value>
+  </data>
+  <data name="MaxImagesWarning" xml:space="preserve">
+    <value>Cannot add more than 4 images for the event. Please delete an existing image first.</value>
+  </data>
+  <data name="RemainingSlotsInfo" xml:space="preserve">
+    <value>You can add up to {0} image {1}</value>
+  </data>
+  <data name="AdditionalSingle" xml:space="preserve">
+    <value>additional</value>
+  </data>
+  <data name="AdditionalMultiple" xml:space="preserve">
+    <value>additional</value>
+  </data>
+  <data name="MaxFilesExceeded" xml:space="preserve">
+    <value>Cannot upload more than {0} images</value>
+  </data>
+  <data name="FileTypeNotAllowed" xml:space="preserve">
+    <value>File type not allowed. Allowed: PDF only</value>
+  </data>
+  <data name="AttachmentDeletedSuccess" xml:space="preserve">
+    <value>Attachment file deleted. You can now upload a new file if you want.</value>
+  </data>
+  <data name="DeleteError" xml:space="preserve">
+    <value>Error occurred while deleting image</value>
+  </data>
+  <data name="FileSize" xml:space="preserve">
+    <value>Size: {0} MB</value>
+  </data>
+  <data name="UserPreview" xml:space="preserve">
+    <value>User Data Preview</value>
+  </data>
+  <data name="PersonalInformation" xml:space="preserve">
+    <value>Personal Information</value>
+  </data>
+  <data name="SecurityActivity" xml:space="preserve">
+    <value>Security and Activity</value>
+  </data>
+  <data name="RolesPermissions" xml:space="preserve">
+    <value>Roles and Permissions</value>
+  </data>
+  <data name="Confirmed" xml:space="preserve">
+    <value>Confirmed</value>
+  </data>
+  <data name="NotConfirmed" xml:space="preserve">
+    <value>Not Confirmed</value>
+  </data>
+  <data name="NotSpecified" xml:space="preserve">
+    <value>Not Specified</value>
+  </data>
+  <data name="NotModified" xml:space="preserve">
+    <value>Not Modified</value>
+  </data>
+  <data name="PhoneNumber" xml:space="preserve">
+    <value>Phone Number</value>
+  </data>
+  <data name="CreationDate" xml:space="preserve">
+    <value>Creation Date</value>
+  </data>
+  <data name="LastLogin" xml:space="preserve">
+    <value>Last Login</value>
+  </data>
+  <data name="BirthDate" xml:space="preserve">
+    <value>Birth Date</value>
+  </data>
+  <data name="Age" xml:space="preserve">
+    <value>Age</value>
+  </data>
+  <data name="Years" xml:space="preserve">
+    <value>Years</value>
+  </data>
+  <data name="LastModified" xml:space="preserve">
+    <value>Last Modified</value>
+  </data>
+  <data name="EmailConfirmed" xml:space="preserve">
+    <value>Email Confirmed</value>
+  </data>
+  <data name="PhoneConfirmed" xml:space="preserve">
+    <value>Phone Confirmed</value>
+  </data>
+  <data name="NoRoles" xml:space="preserve">
+    <value>No roles assigned to this user</value>
+  </data>
+  <data name="RolesSummary" xml:space="preserve">
+    <value>Permissions Summary</value>
+  </data>
+  <data name="UserHasRoles" xml:space="preserve">
+    <value>User has  role/roles assigned in the system</value>
+  </data>
+  <data name="BackToList" xml:space="preserve">
+    <value>Back to List</value>
+  </data>
+  <data name="DeleteConfirmation" xml:space="preserve">
+    <value>Are you sure you want to delete this image?</value>
+  </data>
+  <data name="AlbumMediaManagement" xml:space="preserve">
+    <value>Album Media Management</value>
+  </data>
+  <data name="AlbumMediaManagementTitle" xml:space="preserve">
+    <value>Album Media Management: </value>
+  </data>
+  <data name="AddNewMedia" xml:space="preserve">
+    <value>Add New Media</value>
+  </data>
+  <data name="BackToAlbums" xml:space="preserve">
+    <value>Back to Albums</value>
+  </data>
+  <data name="Id" xml:space="preserve">
+    <value>ID</value>
+  </data>
+  <data name="Image" xml:space="preserve">
+    <value>Image</value>
+  </data>
+  <data name="Video" xml:space="preserve">
+    <value>Video</value>
+  </data>
+  <data name="NoMediaInAlbum" xml:space="preserve">
+    <value>No media in this album</value>
+  </data>
+  <data name="AddFirstMedia" xml:space="preserve">
+    <value>Add First Media</value>
+  </data>
+  <data name="ImagePreview" xml:space="preserve">
+    <value>Image Preview</value>
+  </data>
+  <data name="DeleteMedia" xml:space="preserve">
+    <value>Delete Media</value>
+  </data>
+  <data name="ConfirmDeleteMedia" xml:space="preserve">
+    <value>Are you sure you want to delete this media?</value>
+  </data>
+  <data name="AddNewMediaModal" xml:space="preserve">
+    <value>Add New Media</value>
+  </data>
+  <data name="MediaType" xml:space="preserve">
+    <value>Media Type</value>
+  </data>
+  <data name="MediaTypeHint" xml:space="preserve">
+    <value>Media type is determined by album type</value>
+  </data>
+  <data name="DisplayOrder" xml:space="preserve">
+    <value>Display Order</value>
+  </data>
+  <data name="DisplayOrderHint" xml:space="preserve">
+    <value>Determines the order of media appearance in the album</value>
+  </data>
+  <data name="UploadImage" xml:space="preserve">
+    <value>Upload Image</value>
+  </data>
+  <data name="ImagePreviewHint" xml:space="preserve">
+    <value>Image preview will appear here after selecting file</value>
+  </data>
+  <data name="FileSizeHint" xml:space="preserve">
+    <value>Maximum file size: 10 MB. Allowed types: JPG, PNG, GIF, WebP</value>
+  </data>
+  <data name="NewImagePreview" xml:space="preserve">
+    <value>New Image Preview</value>
+  </data>
+  <data name="Remove" xml:space="preserve">
+    <value>Remove</value>
+  </data>
+  <data name="VideoUrl" xml:space="preserve">
+    <value>Video URL</value>
+  </data>
+  <data name="VideoUrlHint" xml:space="preserve">
+    <value>Direct video URL (e.g., .mp4, .mov)</value>
+  </data>
+  <data name="ThumbnailUrl" xml:space="preserve">
+    <value>Thumbnail URL</value>
+  </data>
+  <data name="ThumbnailUrlHint" xml:space="preserve">
+    <value>Video thumbnail (optional)</value>
+  </data>
+  <data name="VideoPreviewHint" xml:space="preserve">
+    <value>Video preview will appear here after entering URL</value>
+  </data>
+  <data name="Caption" xml:space="preserve">
+    <value>Caption</value>
+  </data>
+  <data name="CaptionHint" xml:space="preserve">
+    <value>Description or comment on media (optional)</value>
+  </data>
+  <data name="AddMedia" xml:space="preserve">
+    <value>Add Media</value>
+  </data>
+  <data name="Adding" xml:space="preserve">
+    <value>Adding...</value>
+  </data>
+  <data name="FileSizeError" xml:space="preserve">
+    <value>File size must be less than 10 MB</value>
+  </data>
+  <data name="FileTypeError" xml:space="preserve">
+    <value>File type not allowed. Allowed: JPG, PNG, GIF, WebP</value>
+  </data>
+  <data name="AddMediaError" xml:space="preserve">
+    <value>Error occurred while adding media</value>
+  </data>
+  <data name="EditAlbumMediaManagement" xml:space="preserve">
+    <value>Edit Album - Media Management</value>
+  </data>
+  <data name="Number" xml:space="preserve">
+    <value>#</value>
+  </data>
+  <data name="Url" xml:space="preserve">
+    <value>URL</value>
+  </data>
+  <data name="IrreversibleAction" xml:space="preserve">
+    <value>This action cannot be undone</value>
+  </data>
+  <data name="NoImageSelected" xml:space="preserve">
+    <value>No image selected yet</value>
+  </data>
+  <data name="SelectedImagePreview" xml:space="preserve">
+    <value>Selected Image Preview</value>
+  </data>
+  <data name="PleaseSelectImage" xml:space="preserve">
+    <value>Please select an image</value>
+  </data>
+  <data name="MediaAddError" xml:space="preserve">
+    <value>Error occurred while adding media</value>
+  </data>
+  <data name="EditAlbumProperties" xml:space="preserve">
+    <value>Edit Album Properties</value>
+  </data>
+  <data name="AlbumType" xml:space="preserve">
+    <value>Album Type</value>
+  </data>
+  <data name="SelectAlbumType" xml:space="preserve">
+    <value>-- Select Album Type --</value>
+  </data>
+  <data name="CoverImage" xml:space="preserve">
+    <value>Cover Image</value>
+  </data>
+  <data name="CurrentCover" xml:space="preserve">
+    <value>Current Cover</value>
+  </data>
+  <data name="NoCoverImage" xml:space="preserve">
+    <value>No cover image currently</value>
+  </data>
+  <data name="TitleHint" xml:space="preserve">
+    <value>Clear and expressive title describing album content</value>
+  </data>
+  <data name="AddNewNews" xml:space="preserve">
+    <value>Add New News</value>
+  </data>
+  <data name="News" xml:space="preserve">
+    <value>News</value>
+  </data>
+  <data name="ImageHint" xml:space="preserve">
+    <value>Allowed formats: jpg, png, maximum 5MB</value>
+  </data>
+  <data name="ValidationEnterArabicTitle" xml:space="preserve">
+    <value>Please enter title in Arabic at least</value>
+  </data>
+  <data name="EditNews" xml:space="preserve">
+    <value>Edit News</value>
+  </data>
+  <data name="Status" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="CurrentImage" xml:space="preserve">
+    <value>Current Image</value>
+  </data>
+  <data name="RemoveCurrentImage" xml:space="preserve">
+    <value>Delete Current Image</value>
+  </data>
+  <data name="RolePermissions" xml:space="preserve">
+    <value>{0} - Permissions</value>
+  </data>
+  <data name="RoleGroup" xml:space="preserve">
+    <value>Group</value>
+  </data>
+  <data name="RoleGroupPlaceholder" xml:space="preserve">
+    <value>Group</value>
+  </data>
+  <data name="CanDo" xml:space="preserve">
+    <value>Can Do</value>
+  </data>
+  <data name="SelectAll" xml:space="preserve">
+    <value>Select All</value>
+  </data>
+  <data name="DeselectAll" xml:space="preserve">
+    <value>Deselect All</value>
+  </data>
+  <data name="SelectGroup" xml:space="preserve">
+    <value>Select Group</value>
+  </data>
+  <data name="SavePermissions" xml:space="preserve">
+    <value>Save Permissions</value>
+  </data>
+  <data name="TotalPermissions" xml:space="preserve">
+    <value>Total Permissions: {0} - Selected: {1}</value>
+  </data>
+  <data name="AdminGroups" xml:space="preserve">
+    <value>Admin Groups</value>
+  </data>
+  <data name="AddGroup" xml:space="preserve">
+    <value>Add Group</value>
+  </data>
+  <data name="AdminGroupsList" xml:space="preserve">
+    <value>Admin Groups</value>
+  </data>
+  <data name="Group" xml:space="preserve">
+    <value>Group</value>
+  </data>
+  <data name="GroupPlaceholder" xml:space="preserve">
+    <value>Group</value>
+  </data>
+  <data name="Add" xml:space="preserve">
+    <value>Add</value>
+  </data>
+  <data name="Permissions" xml:space="preserve">
+    <value>Permissions</value>
+  </data>
+  <data name="ConfirmDeleteGroup" xml:space="preserve">
+    <value>Do you really want to delete group "{0}"?</value>
+  </data>
+  <data name="ContactUsInfo" xml:space="preserve">
+    <value>Contact Us Information</value>
+  </data>
+  <data name="SubmissionDate" xml:space="preserve">
+    <value>Submission Date</value>
+  </data>
+  <data name="Subject" xml:space="preserve">
+    <value>Subject</value>
+  </data>
+  <data name="Message" xml:space="preserve">
+    <value>Message</value>
+  </data>
+  <data name="AboutAcademy" xml:space="preserve">
+    <value>About Academy</value>
+  </data>
+  <data name="AboutClub" xml:space="preserve">
+    <value>About Club</value>
+  </data>
+  <data name="NoTitleAR" xml:space="preserve">
+    <value>No Title</value>
+  </data>
+  <data name="RemainingSlotSingle" xml:space="preserve">
+    <value>You can add one additional image</value>
+  </data>
+  <data name="RemainingSlotMultiple" xml:space="preserve">
+    <value>You can add up to {0} additional images</value>
+  </data>
+  <data name="SmartVisionCMS" xml:space="preserve">
+    <value>Smart Vision CMS</value>
+  </data>
+  <data name="Hi" xml:space="preserve">
+    <value>Hi</value>
+  </data>
+  <data name="Admin" xml:space="preserve">
+    <value>Admin</value>
+  </data>
+  <data name="Loading" xml:space="preserve">
+    <value>Loading...</value>
+  </data>
+  <data name="LastVisitPrefix" xml:space="preserve">
+    <value>Last visit: </value>
+  </data>
+  <data name="LastVisitNotAvailable" xml:space="preserve">
+    <value>Last visit not available</value>
+  </data>
+  <data name="LastVisitNA" xml:space="preserve">
+    <value>Last visit N/A</value>
+  </data>
+  <data name="Notifications" xml:space="preserve">
+    <value>Notifications</value>
+  </data>
+  <data name="ClearAll" xml:space="preserve">
+    <value>Clear All</value>
+  </data>
+  <data name="NotificationSample1" xml:space="preserve">
+    <value>5 new members joined today</value>
+  </data>
+  <data name="NotificationSample2" xml:space="preserve">
+    <value>Very long description here</value>
+  </data>
+  <data name="NotificationSample3" xml:space="preserve">
+    <value>25 sales made</value>
+  </data>
+  <data name="NotificationSample4" xml:space="preserve">
+    <value>You changed your username</value>
+  </data>
+  <data name="NotificationSample5" xml:space="preserve">
+    <value>New order received</value>
+  </data>
+  <data name="NotificationSample6" xml:space="preserve">
+    <value>New user registered</value>
+  </data>
+  <data name="NotificationSample7" xml:space="preserve">
+    <value>Database error</value>
+  </data>
+  <data name="MainMenu" xml:space="preserve">
+    <value>MAIN MENU</value>
+  </data>
+  <data name="CMSVersion" xml:space="preserve">
+    <value>CMS V.1.0</value>
+  </data>
+  <data name="StaticPages" xml:space="preserve">
+    <value>Static Pages</value>
+  </data>
+  <data name="QualityPolicy" xml:space="preserve">
+    <value>Quality Policy</value>
+  </data>
+  <data name="PrivacyPolicy" xml:space="preserve">
+    <value>Privacy Policy</value>
+  </data>
+  <data name="TermsAndConditions" xml:space="preserve">
+    <value>Terms &amp; Conditions</value>
+  </data>
+  <data name="About" xml:space="preserve">
+    <value>About</value>
+  </data>
+  <data name="ShowAll" xml:space="preserve">
+    <value>Show All</value>
+  </data>
+  <data name="Media" xml:space="preserve">
+    <value>Album</value>
+  </data>
+  <data name="AllAlbums" xml:space="preserve">
+    <value>All Albums</value>
+  </data>
+  <data name="Videos" xml:space="preserve">
+    <value>Videos</value>
+  </data>
+  <data name="VideoManagement" xml:space="preserve">
+    <value>Video Management</value>
+  </data>
+  <data name="NewsManagement" xml:space="preserve">
+    <value>News Management</value>
+  </data>
+  <data name="AllNews" xml:space="preserve">
+    <value>All News</value>
+  </data>
+  <data name="EventsManagement" xml:space="preserve">
+    <value>Events Management</value>
+  </data>
+  <data name="AllEvents" xml:space="preserve">
+    <value>All Events</value>
+  </data>
+  <data name="CoursesManagement" xml:space="preserve">
+    <value>Courses Management</value>
+  </data>
+  <data name="AllCourses" xml:space="preserve">
+    <value>All Courses</value>
+  </data>
+  <data name="Slider" xml:space="preserve">
+    <value>Slider</value>
+  </data>
+  <data name="SliderManagement" xml:space="preserve">
+    <value>Slider Management</value>
+  </data>
+  <data name="ShowSlider" xml:space="preserve">
+    <value>Show Slider</value>
+  </data>
+  <data name="ContactUsMessages" xml:space="preserve">
+    <value>Contact Us Messages</value>
+  </data>
+  <data name="AllMessages" xml:space="preserve">
+    <value>All Messages</value>
+  </data>
+  <data name="Supervision" xml:space="preserve">
+    <value>Supervision</value>
+  </data>
+  <data name="Supervisors" xml:space="preserve">
+    <value>Supervisors</value>
+  </data>
+  <data name="Groups" xml:space="preserve">
+    <value>Groups</value>
+  </data>
+  <data name="Copyright" xml:space="preserve">
+    <value>Copyright</value>
+  </data>
+  <data name="SmartVisionITSolutions" xml:space="preserve">
+    <value>Smart Vision IT Solutions</value>
+  </data>
+  <data name="AllRightsReserved" xml:space="preserve">
+    <value>All Rights Reserved</value>
+  </data>
+  <data name="PoweredBy" xml:space="preserve">
+    <value>Powered By</value>
+  </data>
+  <data name="UnexpectedErrorLoadingPage" xml:space="preserve">
+    <value>Unexpected error occurred while loading the page.</value>
+  </data>
+  <data name="InvalidInputData" xml:space="preserve">
+    <value>Invalid input data. Please check your entries.</value>
+  </data>
+  <data name="OperationCompletedSuccessfully" xml:space="preserve">
+    <value>Operation completed successfully.</value>
+  </data>
+  <data name="UnexpectedErrorUpdatingGoogleMapUrl" xml:space="preserve">
+    <value>An unexpected error occurred while updating the Google Map URL.</value>
+  </data>
+  <data name="QualityPolicyNotFound" xml:space="preserve">
+    <value>Quality Policy section not found.</value>
+  </data>
+  <data name="PrivacyPolicyNotFound" xml:space="preserve">
+    <value>Privacy Policy section not found.</value>
+  </data>
+  <data name="TermsAndConditionsNotFound" xml:space="preserve">
+    <value>Terms and Conditions section not found.</value>
+  </data>
+  <data name="ErrorLoadingPage" xml:space="preserve">
+    <value>Error loading page.</value>
+  </data>
+  <data name="PageNameRequired" xml:space="preserve">
+    <value>Page name is required.</value>
+  </data>
+  <data name="ErrorLoadingUpdatePage" xml:space="preserve">
+    <value>Error loading update page.</value>
+  </data>
+  <data name="UnexpectedErrorUpdatingPage" xml:space="preserve">
+    <value>An unexpected error occurred while updating the page.</value>
+  </data>
+  <data name="ContentNotAvailable" xml:space="preserve">
+    <value>Content not available at the moment.</value>
+  </data>
+  <data name="To" xml:space="preserve">
+    <value>To</value>
+  </data>
+  <data name="Entries" xml:space="preserve">
+    <value>Entries</value>
+  </data>
+  <data name="EditAlbum" xml:space="preserve">
+    <value>Edit Album</value>
+  </data>
+  <data name="BasicInformation" xml:space="preserve">
+    <value>Basic Information</value>
+  </data>
+  <data name="AlbumTitle" xml:space="preserve">
+    <value>Album Title</value>
+  </data>
+  <data name="AlbumDate" xml:space="preserve">
+    <value>Album Date</value>
+  </data>
+  <data name="AlbumTitleAR" xml:space="preserve">
+    <value>Album Title AR</value>
+  </data>
+  <data name="AlbumTitleEN" xml:space="preserve">
+    <value>Album Title EN </value>
+  </data>
+  <data name="ArabicTitle" xml:space="preserve">
+    <value>Arabic Title</value>
+  </data>
+  <data name="VideoURLPlaceholder" xml:space="preserve">
+    <value>Enter video URL...</value>
+  </data>
+  <data name="EnterVideoURLForPreview" xml:space="preserve">
+    <value>Enter video URL for previe....</value>
+  </data>
+  <data name="ArabicTitlePlaceholder" xml:space="preserve">
+    <value>Enter Arabic title...</value>
+  </data>
+  <data name="VideoURLHelp" xml:space="preserve">
+    <value>Paste a valid video URL (e.g., YouTube or Vimeo) to preview the video</value>
+  </data>
+  <data name="TitleHelp" xml:space="preserve">
+    <value>Enter a clear and descriptive title to help users understand the content</value>
+  </data>
+  <data name="EnglishTitlePlaceholder" xml:space="preserve">
+    <value>Enter English title...</value>
+  </data>
+  <data name="PleaseProvideValidVideoURL" xml:space="preserve">
+    <value>Please Provide Valid VideoURL</value>
+  </data>
+  <data name="VideoURLRequired" xml:space="preserve">
+    <value>Video URL Required</value>
+  </data>
+  <data name="ArabicTitleRequired" xml:space="preserve">
+    <value>Arabic Title Required</value>
+  </data>
+  <data name="EnglishTitleRequired" xml:space="preserve">
+    <value>English Title Required</value>
+  </data>
+  <data name="AddNewVideo" xml:space="preserve">
+    <value>Add New Video</value>
+  </data>
+  <data name="ManageVideos" xml:space="preserve">
+    <value>ManageVideos</value>
+  </data>
+  <data name="ConfirmDeleteItem" xml:space="preserve">
+    <value>Are you sure you want to delete this Element?</value>
+  </data>
+  <data name="NoEventsToDisplay" xml:space="preserve">
+    <value>No Events To Display</value>
+  </data>
+  <data name="AddFirstEvent" xml:space="preserve">
+    <value>Add First Event</value>
+  </data>
+  <data name="Duration" xml:space="preserve">
+    <value>Event Duration</value>
+  </data>
+  <data name="Logout" xml:space="preserve">
+    <value>Log out</value>
+  </data>
+  <data name="Title" xml:space="preserve">
+    <value>Title</value>
+  </data>
+  <data name="ConfirmPassword" xml:space="preserve">
+    <value>Confirm Password</value>
+  </data>
+  <data name="Password" xml:space="preserve">
+    <value>Password</value>
+  </data>
+  <data name="AboutUsNotFound" xml:space="preserve">
+    <value>AboutUs Not Found</value>
+  </data>
+  <data name="StrategyGoalsNotFound" xml:space="preserve">
+    <value>StrategyGoals Not Found</value>
+  </data>
+  <data name="DirectorWordNotFound" xml:space="preserve">
+    <value>DirectorWord Not Found</value>
+  </data>
+  <data name="SectionNotFound" xml:space="preserve">
+    <value>Section Not Found</value>
+  </data>
+  <data name="AboutUs" xml:space="preserve">
+    <value>AboutUs</value>
+  </data>
+  <data name="StrategyGoals" xml:space="preserve">
+    <value>Strategy Goals</value>
+  </data>
+  <data name="DirectorWord" xml:space="preserve">
+    <value>Director Word</value>
+  </data>
+  <data name="AboutPage" xml:space="preserve">
+    <value>AboutPage</value>
+  </data>
+  <data name="LoginError" xml:space="preserve">
+    <value>Login Error</value>
+  </data>
+  <data name="RegistrationSuccessful" xml:space="preserve">
+    <value>Registration Successful</value>
+  </data>
+  <data name="ErrorLoadingCourses" xml:space="preserve">
+    <value>An error occurred while loading courses.</value>
+  </data>
+  <data name="CourseCreatedSuccessfully" xml:space="preserve">
+    <value>Course created successfully.</value>
+  </data>
+  <data name="ErrorCreatingCourse" xml:space="preserve">
+    <value>An error occurred while creating the course.</value>
+  </data>
+  <data name="CourseNotFound" xml:space="preserve">
+    <value>Course not found.</value>
+  </data>
+  <data name="ErrorLoadingCourse" xml:space="preserve">
+    <value>An error occurred while loading the course.</value>
+  </data>
+  <data name="InvalidFormData" xml:space="preserve">
+    <value>Form data is invalid.</value>
+  </data>
+  <data name="AttachmentDeletedSuccessfully" xml:space="preserve">
+    <value>Attachment deleted successfully.</value>
+  </data>
+  <data name="AttachmentReplacedSuccessfully" xml:space="preserve">
+    <value>Attachment replaced successfully.</value>
+  </data>
+  <data name="AttachmentUpdatedSuccessfully" xml:space="preserve">
+    <value>Attachment updated successfully.</value>
+  </data>
+  <data name="AttachmentUploadFailed" xml:space="preserve">
+    <value>Failed to upload attachment: </value>
+  </data>
+  <data name="MaxImagesExceeded" xml:space="preserve">
+    <value>Cannot add more than 4 images. Maximum allowed is 4 images per course.</value>
+  </data>
+  <data name="MediaUploadFailed" xml:space="preserve">
+    <value>Failed to upload images</value>
+  </data>
+  <data name="MediaAddFailed" xml:space="preserve">
+    <value>Failed to add images</value>
+  </data>
+  <data name="ErrorUpdatingCourse" xml:space="preserve">
+    <value>An unexpected error occurred while updating the course.</value>
+  </data>
+  <data name="InvalidCourseId" xml:space="preserve">
+    <value>Invalid course ID.</value>
+  </data>
+  <data name="NoFilesReceived" xml:space="preserve">
+    <value>No files received.</value>
+  </data>
+  <data name="NoImagesSelected" xml:space="preserve">
+    <value>No images selected.</value>
+  </data>
+  <data name="ErrorAddingMedia" xml:space="preserve">
+    <value>An unexpected error occurred while adding images.</value>
+  </data>
+  <data name="InvalidId" xml:space="preserve">
+    <value>Invalid ID.</value>
+  </data>
+  <data name="ErrorDeletingMedia" xml:space="preserve">
+    <value>An unexpected error occurred while deleting media.</value>
+  </data>
+  <data name="CourseDeletedSuccessfully" xml:space="preserve">
+    <value>Course deleted successfully.</value>
+  </data>
+  <data name="ErrorDeletingCourse" xml:space="preserve">
+    <value>An error occurred while deleting the course.</value>
+  </data>
+  <data name="InvalidFile" xml:space="preserve">
+    <value>Invalid file.</value>
+  </data>
+  <data name="FileUploadedSuccessfully" xml:space="preserve">
+    <value>File uploaded successfully.</value>
+  </data>
+  <data name="FileUploadError" xml:space="preserve">
+    <value>An error occurred while uploading the file.</value>
+  </data>
+  <data name="ImageSizeExceeded" xml:space="preserve">
+    <value>Image size must be less than 10MB.</value>
+  </data>
+  <data name="EnterAlbumTitle" xml:space="preserve">
+    <value>Enter Album Title</value>
+  </data>
+  <data name="CreateVideo" xml:space="preserve">
+    <value>Create Video</value>
+  </data>
+  <data name="UpdateVideo" xml:space="preserve">
+    <value>Update Video</value>
+  </data>
+  <data name="ReadMore" xml:space="preserve">
+    <value>read more</value>
+  </data>
+  <data name="WelcomeToFujairahScienceClub" xml:space="preserve">
+    <value>Welcome to Fujairah Science Club</value>
+  </data>
+  <data name="DefaultSliderDescription" xml:space="preserve">
+    <value>Under the patronage of Mohammed Al Sharqi, the Fujairah Science Club organizes the Grand Sumo Bot Championship.</value>
+  </data>
+  <data name="QuickTips" xml:space="preserve">
+    <value>QuickTips</value>
+  </data>
+  <data name="DescriptionEn" xml:space="preserve">
+    <value>Description En</value>
+  </data>
+  <data name="DescriptionAr" xml:space="preserve">
+    <value>Description Ar</value>
+  </data>
+  <data name="ContactUpdatedSuccessfully" xml:space="preserve">
+    <value>Contact Updated Successfully</value>
+  </data>
+  <data name="Home" xml:space="preserve">
+    <value>Home</value>
+  </data>
+  <data name="MediaCenter" xml:space="preserve">
+    <value>MediaCenter</value>
+  </data>
+  <data name="Competitions" xml:space="preserve">
+    <value>Competitions</value>
+  </data>
+  <data name="VariousEvents" xml:space="preserve">
+    <value>VariousEvents</value>
+  </data>
+  <data name="OurNews" xml:space="preserve">
+    <value>Our News</value>
+  </data>
+  <data name="PhotoGallery" xml:space="preserve">
+    <value>PhotoGallery</value>
+  </data>
+  <data name="VideoGallery" xml:space="preserve">
+    <value>VideoGallery</value>
+  </data>
+  <data name="ContactUs" xml:space="preserve">
+    <value>ContactUs</value>
+  </data>
+  <data name="OurLocation" xml:space="preserve">
+    <value>Our Location</value>
+  </data>
+  <data name="Quality" xml:space="preserve">
+    <value>Quality Terms</value>
+  </data>
+  <data name="TermsOfUse" xml:space="preserve">
+    <value>Terms Of Use</value>
+  </data>
+  <data name="ManagerWordDescription" xml:space="preserve">
+    <value>ManagerWordDescription</value>
+  </data>
+  <data name="LastAdded" xml:space="preserve">
+    <value>Last Added</value>
+  </data>
+  <data name="OurCourses" xml:space="preserve">
+    <value>Our Courses</value>
+  </data>
+  <data name="CourseCategory" xml:space="preserve">
+    <value>Course Category</value>
+  </data>
+  <data name="DefaultNewsTitle" xml:space="preserve">
+    <value>عنوان افتراضي للاخبار</value>
+  </data>
+  <data name="DefaultStrategyDescription" xml:space="preserve">
+    <value>DefaultStrategyDescription</value>
+  </data>
+  <data name="Category" xml:space="preserve">
+    <value>Category</value>
+  </data>
+  <data name="Download" xml:space="preserve">
+    <value>Download</value>
+  </data>
+  <data name="NoDescriptionAvailable" xml:space="preserve">
+    <value>لا يوجد وصف متاح</value>
+  </data>
+  <data name="PreviousEvent" xml:space="preserve">
+    <value>Previous Event</value>
+  </data>
+  <data name="NextEvent" xml:space="preserve">
+    <value>NextEvent</value>
+  </data>
+  <data name="NextCourse" xml:space="preserve">
+    <value>Next Course</value>
+  </data>
+  <data name="PreviousCourse" xml:space="preserve">
+    <value>PreviousCourse</value>
+  </data>
+  <data name="ChooseYear" xml:space="preserve">
+    <value>Choose Year</value>
+  </data>
+  <data name="NoPhotosInAlbum" xml:space="preserve">
+    <value>No Photos In Album</value>
+  </data>
+  <data name="NoAlbumsFound" xml:space="preserve">
+    <value>No Albums Found</value>
+  </data>
+  <data name="NoNewsFound" xml:space="preserve">
+    <value>No News Found</value>
+  </data>
+  <data name="TryDifferentSearch" xml:space="preserve">
+    <value>Try Different Search</value>
+  </data>
+  <data name="Phone" xml:space="preserve">
+    <value>Phone</value>
+  </data>
+  <data name="language" xml:space="preserve">
+    <value>language</value>
+  </data>
+  <data name="FollowUs" xml:space="preserve">
+    <value>FollowUs</value>
+  </data>
+  <data name="Registration" xml:space="preserve">
+    <value>Registration</value>
+  </data>
+  <data name="Since1998Slogan" xml:space="preserve">
+    <value>Since 1998, the development of scientific creative talents is affiliated with the Government of Fujairah</value>
+  </data>
+  <data name="More" xml:space="preserve">
+    <value>More</value>
+  </data>
+  <data name="callus" xml:space="preserve">
+    <value>call us</value>
+  </data>
+  <data name="EmailUs" xml:space="preserve">
+    <value>e-Mail Us</value>
+  </data>
+  <data name="sendyourmessage" xml:space="preserve">
+    <value>Send your message</value>
+  </data>
+  <data name="contactform" xml:space="preserve">
+    <value>Contact form</value>
+  </data>
+  <data name="Yourname" xml:space="preserve">
+    <value>Your name</value>
+  </data>
+  <data name="EnterYourName" xml:space="preserve">
+    <value>Enter Your Name</value>
+  </data>
+  <data name="EnterYourEmail" xml:space="preserve">
+    <value>Enter Your Email</value>
+  </data>
+  <data name="Youremail" xml:space="preserve">
+    <value>Your email</value>
+  </data>
+  <data name="Yourmessage" xml:space="preserve">
+    <value>Your message (optional)</value>
+  </data>
+  <data name="EnterYourMessage" xml:space="preserve">
+    <value>Enter Your Message</value>
+  </data>
+  <data name="EnterYourSubject" xml:space="preserve">
+    <value>Enter Your Subject</value>
+  </data>
+  <data name="SendMSG" xml:space="preserve">
+    <value>Send MSG</value>
+  </data>
+  <data name="RequiredTitle" xml:space="preserve">
+    <value>Required Title</value>
+  </data>
+  <data name="WebsiteNameArRequired" xml:space="preserve">
+    <value>Website name in Arabic is required</value>
+  </data>
+  <data name="WebsiteNameArLength" xml:space="preserve">
+    <value>Website name in Arabic cannot exceed 200 characters</value>
+  </data>
+  <data name="EmailRequired" xml:space="preserve">
+    <value>Email is required</value>
+  </data>
+  <data name="EmailFormat" xml:space="preserve">
+    <value>Invalid email format</value>
+  </data>
+  <data name="EmailLength" xml:space="preserve">
+    <value>Email cannot exceed 100 characters</value>
+  </data>
+  <data name="TitleRequired" xml:space="preserve">
+    <value>Title is required</value>
+  </data>
+  <data name="TitleLength" xml:space="preserve">
+    <value>Title cannot exceed 200 characters</value>
+  </data>
+  <data name="DescriptionLength" xml:space="preserve">
+    <value>Description cannot exceed 1000 characters</value>
+  </data>
+  <data name="LanguageCodeRequired" xml:space="preserve">
+    <value>Language code is required</value>
+  </data>
+  <data name="LanguageCodeLength" xml:space="preserve">
+    <value>Language code cannot exceed 10 characters</value>
+  </data>
+  <data name="LanguageCodeFormat" xml:space="preserve">
+    <value>Language code must be either 'ar' or 'en'</value>
+  </data>
+  <data name="WebsiteNameEnRequired" xml:space="preserve">
+    <value>Website Name En Required</value>
+  </data>
+  <data name="Phone1Required" xml:space="preserve">
+    <value>Phone Required</value>
+  </data>
+  <data name="FacebookUrlFormat" xml:space="preserve">
+    <value>Invalid Facebook Url Format</value>
+  </data>
+  <data name="EnglishTitle" xml:space="preserve">
+    <value>English Title</value>
+  </data>
+  <data name="RemoveCoverImage" xml:space="preserve">
+    <value>Remove Cover Image</value>
+  </data>
+  <data name="CurrentCoverImage" xml:space="preserve">
+    <value>Current CoverImage</value>
+  </data>
+  <data name="UploadNewCoverImage" xml:space="preserve">
+    <value>Upload New Cover Image</value>
+  </data>
+  <data name="NewCoverImagePreview" xml:space="preserve">
+    <value>New Cover Image Preview</value>
+  </data>
+  <data name="ImageName" xml:space="preserve">
+    <value>Image Name</value>
+  </data>
+  <data name="ImageSize" xml:space="preserve">
+    <value>Image Size</value>
+  </data>
+  <data name="RoleNotFound" xml:space="preserve">
+    <value>Role not found</value>
+  </data>
+  <data name="CannotDeleteSuperAdmin" xml:space="preserve">
+    <value>Cannot delete super admin role</value>
+  </data>
+  <data name="RoleDeletedSuccessfully" xml:space="preserve">
+    <value>Role deleted successfully</value>
+  </data>
+  <data name="RetrievedSuccessfully" xml:space="preserve">
+    <value>Retrieved successfully</value>
+  </data>
+  <data name="SystemError" xml:space="preserve">
+    <value>System error occurred</value>
+  </data>
+  <data name="Roles.RetrievedSuccessfully" xml:space="preserve">
+    <value>Roles retrieved successfully</value>
+  </data>
+  <data name="UserAlreadyHasRole" xml:space="preserve">
+    <value>User already has this role</value>
+  </data>
+  <data name="AssignRoleFailed" xml:space="preserve">
+    <value>Failed to assign role to user</value>
+  </data>
+  <data name="AssignedSuccessfully" xml:space="preserve">
+    <value>Assigned successfully</value>
+  </data>
+  <data name="CreateRoleFailed" xml:space="preserve">
+    <value>Failed to create role</value>
+  </data>
+  <data name="CreatedSuccessfully" xml:space="preserve">
+    <value>Created successfully</value>
+  </data>
+  <data name="RemoveRoleFailed" xml:space="preserve">
+    <value>Failed to remove role from user</value>
+  </data>
+  <data name="RemovedSuccessfully" xml:space="preserve">
+    <value>Removed successfully</value>
+  </data>
+  <data name="UserDoesNotHaveRole" xml:space="preserve">
+    <value>User does not have this role</value>
+  </data>
+  <data name="UserInactive" xml:space="preserve">
+    <value>User is inactive</value>
+  </data>
+  <data name="UserRolesRetrievedSuccessfully" xml:space="preserve">
+    <value>User roles retrieved successfully</value>
+  </data>
+  <data name="RoleNameRequired" xml:space="preserve">
+    <value>Role name is required</value>
+  </data>
+  <data name="RoleExists" xml:space="preserve">
+    <value>Role exists</value>
+  </data>
+  <data name="RoleDoesNotExist" xml:space="preserve">
+    <value>Role does not exist</value>
+  </data>
+  <data name="RoleExistenceChecked" xml:space="preserve">
+    <value>Role existence checked for {0}: {1}</value>
+  </data>
+  <data name="UserIdOrRoleNameRequired" xml:space="preserve">
+    <value>User ID and role name are required</value>
+  </data>
+  <data name="CheckUserRoleSuccess" xml:space="preserve">
+    <value>Checked user role for {0}, role {1}: {2}</value>
+  </data>
+  <data name="UserInRole" xml:space="preserve">
+    <value>User is in role</value>
+  </data>
+  <data name="UserNotInRole" xml:space="preserve">
+    <value>User is not in role</value>
+  </data>
+  <data name="InvalidRolesProvided" xml:space="preserve">
+    <value>Invalid roles provided</value>
+  </data>
+  <data name="RemoveRolesFailed" xml:space="preserve">
+    <value>Failed to remove roles from user</value>
+  </data>
+  <data name="AddRolesFailed" xml:space="preserve">
+    <value>Failed to add roles to user</value>
+  </data>
+  <data name="UserRolesUpdatedSuccessfully" xml:space="preserve">
+    <value>User roles updated successfully</value>
+  </data>
+  <data name="UpdateUserRolesFailed" xml:space="preserve">
+    <value>Failed to update user roles</value>
+  </data>
+  <data name="Roles.RoleNotFound" xml:space="preserve">
+    <value>Role not found</value>
+  </data>
+  <data name="Roles.RoleAlreadyExists" xml:space="preserve">
+    <value>Role already exists</value>
+  </data>
+  <data name="Roles.UpdateRoleFailed" xml:space="preserve">
+    <value>Failed to update role</value>
+  </data>
+  <data name="Roles.UpdatedSuccessfully" xml:space="preserve">
+    <value>Role updated successfully</value>
+  </data>
+  <data name="Roles.SystemError" xml:space="preserve">
+    <value>System error occurred in roles service</value>
+  </data>
+  <data name="EventName" xml:space="preserve">
+    <value>Event Name</value>
+  </data>
+  <data name="EventNameEn" xml:space="preserve">
+    <value>Event Name En</value>
+  </data>
+  <data name="AlreadyHaveAccount" xml:space="preserve">
+    <value>Already Have Account</value>
+  </data>
+  <data name="CreateNewAccount" xml:space="preserve">
+    <value>Create New Account</value>
+  </data>
+  <data name="CreateAccount" xml:space="preserve">
+    <value>Create Account</value>
+  </data>
+  <data name="ContactMessages" xml:space="preserve">
+    <value>Contact Messages</value>
+  </data>
+  <data name="Name" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="ManageSliderImages" xml:space="preserve">
+    <value>Manage Slider Images</value>
+  </data>
+  <data name="AddNewImage" xml:space="preserve">
+    <value>Add New Image</value>
+  </data>
+  <data name="ArCaption" xml:space="preserve">
+    <value>Arabic Caption</value>
+  </data>
+  <data name="EnCaption" xml:space="preserve">
+    <value>English Caption</value>
+  </data>
+  <data name="NoCaption" xml:space="preserve">
+    <value>No Caption</value>
+  </data>
+  <data name="DeleteImage" xml:space="preserve">
+    <value>Delete Image</value>
+  </data>
+  <data name="NoImagesInSlider" xml:space="preserve">
+    <value>No images in this slider</value>
+  </data>
+  <data name="AddFirstImage" xml:space="preserve">
+    <value>Add First Image</value>
+  </data>
+  <data name="MaxImagesReachedTitle" xml:space="preserve">
+    <value>Maximum Image Limit Reached (4 images)</value>
+  </data>
+  <data name="MaxImagesReachedMessage" xml:space="preserve">
+    <value>To add a new image, please delete one of the existing images first.</value>
+  </data>
+  <data name="DeleteAttachment" xml:space="preserve">
+    <value>DeleteAttachment</value>
+  </data>
+  <data name="ConfirmDeleteCourse" xml:space="preserve">
+    <value>Confirm Delete Course</value>
+  </data>
+  <data name="VideosManagement" xml:space="preserve">
+    <value>Videos Management </value>
+  </data>
+  <data name="VideoDetails" xml:space="preserve">
+    <value>VideoDetails</value>
+  </data>
+  <data name="Edit Event" xml:space="preserve">
+    <value>Edit Event</value>
+  </data>
+  <data name="Event Type" xml:space="preserve">
+    <value>Event Type</value>
+  </data>
+  <data name="Select Event Type" xml:space="preserve">
+    <value>Select Event Type</value>
+  </data>
+  <data name="Start Date" xml:space="preserve">
+    <value>Start Date</value>
+  </data>
+  <data name="End Date" xml:space="preserve">
+    <value>End Date</value>
+  </data>
+  <data name="Age Group" xml:space="preserve">
+    <value>Age Group</value>
+  </data>
+  <data name="Age Group Example" xml:space="preserve">
+    <value>Example: 18-25 years</value>
+  </data>
+  <data name="Attachment File" xml:space="preserve">
+    <value>Attachment File</value>
+  </data>
+  <data name="View Current File" xml:space="preserve">
+    <value>View Current File</value>
+  </data>
+  <data name="Delete File" xml:space="preserve">
+    <value>Delete File</value>
+  </data>
+  <data name="Upload New File" xml:space="preserve">
+    <value>Upload New File</value>
+  </data>
+  <data name="PDF Only Max 10MB" xml:space="preserve">
+    <value>PDF Only - Max 10MB</value>
+  </data>
+  <data name="Event Images Management" xml:space="preserve">
+    <value>Event Images Management</value>
+  </data>
+  <data name="Current Images" xml:space="preserve">
+    <value>Current Images</value>
+  </data>
+  <data name="No Images Uploaded" xml:space="preserve">
+    <value>No Images Uploaded</value>
+  </data>
+  <data name="Add New Images" xml:space="preserve">
+    <value>Add New Images</value>
+  </data>
+  <data name="Upload New Images" xml:space="preserve">
+    <value>Upload New Images</value>
+  </data>
+  <data name="You can upload up to" xml:space="preserve">
+    <value>You can upload up to</value>
+  </data>
+  <data name="additional images" xml:space="preserve">
+    <value>additional images</value>
+  </data>
+  <data name="Allowed Formats" xml:space="preserve">
+    <value>Allowed Formats: JPG, PNG, GIF</value>
+  </data>
+  <data name="MaximumImagesReached" xml:space="preserve">
+    <value>Maximum Images Reached!</value>
+  </data>
+  <data name="Cannotaddmorethan4images" xml:space="preserve">
+    <value>Cannot add more than 4 images to the event</value>
+  </data>
+  <data name="Are you sure you want to delete this image?" xml:space="preserve">
+    <value>Are you sure you want to delete this image?</value>
+  </data>
+  <data name="Deleting..." xml:space="preserve">
+    <value>Deleting...</value>
+  </data>
+  <data name="Image deleted successfully" xml:space="preserve">
+    <value>Image deleted successfully</value>
+  </data>
+  <data name="Failed to delete image" xml:space="preserve">
+    <value>Failed to delete image</value>
+  </data>
+  <data name="Server error" xml:space="preserve">
+    <value>Server error</value>
+  </data>
+  <data name="Error deleting image" xml:space="preserve">
+    <value>Error deleting image</value>
+  </data>
+  <data name="Please enter title in both Arabic and English" xml:space="preserve">
+    <value>Please enter title in both Arabic and English</value>
+  </data>
+  <data name="Please enter location in both Arabic and English" xml:space="preserve">
+    <value>Please enter location in both Arabic and English</value>
+  </data>
+  <data name="Please enter age group in both Arabic and English" xml:space="preserve">
+    <value>Please enter age group in both Arabic and English</value>
+  </data>
+  <data name="Please select start date" xml:space="preserve">
+    <value>Please select start date</value>
+  </data>
+  <data name="Please select end date" xml:space="preserve">
+    <value>Please select end date</value>
+  </data>
+  <data name="Please select event type" xml:space="preserve">
+    <value>Please select event type</value>
+  </data>
+  <data name="Cannot select past start date" xml:space="preserve">
+    <value>Cannot select past start date</value>
+  </data>
+  <data name="End date must be after start date" xml:space="preserve">
+    <value>End date must be after start date</value>
+  </data>
+  <data name="Saving..." xml:space="preserve">
+    <value>Saving...</value>
+  </data>
+  <data name="Cannot upload more than" xml:space="preserve">
+    <value>Cannot upload more than</value>
+  </data>
+  <data name="Selected Files" xml:space="preserve">
+    <value>Selected Files</value>
+  </data>
+  <data name="of" xml:space="preserve">
+    <value>of</value>
+  </data>
+  <data name="Are you sure you want to delete the attachment?" xml:space="preserve">
+    <value>Are you sure you want to delete the attachment?</value>
+  </data>
+  <data name="Attachment deleted. You can now upload a new file." xml:space="preserve">
+    <value>Attachment deleted. You can now upload a new file.</value>
+  </data>
+  <data name="File type not allowed. Only PDF files are allowed." xml:space="preserve">
+    <value>File type not allowed. Only PDF files are allowed.</value>
+  </data>
+  <data name="File size must be less than 10MB" xml:space="preserve">
+    <value>File size must be less than 10MB</value>
+  </data>
+  <data name="File selected" xml:space="preserve">
+    <value>File selected</value>
+  </data>
+  <data name="Are you sure you want to delete this attachment?" xml:space="preserve">
+    <value>Are you sure you want to delete this attachment?</value>
+  </data>
+  <data name="RemoveCurrentFile" xml:space="preserve">
+    <value>Remove Current File</value>
+  </data>
+  <data name="Age Group Example English" xml:space="preserve">
+    <value>Example: 18-25 years</value>
+  </data>
+  <data name="DateRequired" xml:space="preserve">
+    <value>Date Required</value>
+  </data>
+  <data name="EditVideo" xml:space="preserve">
+    <value>Edit Video</value>
+  </data>
+  <data name="VideoUrlFormat" xml:space="preserve">
+    <value>Invalid Video Url Format</value>
+  </data>
+  <data name="VideoUrlLength" xml:space="preserve">
+    <value>VideoUrlLength</value>
+  </data>
+  <data name="UrlRequired" xml:space="preserve">
+    <value>Url Required</value>
+  </data>
+  <data name="VideoEdit" xml:space="preserve">
+    <value>Video Edit</value>
+  </data>
+  <data name="DeleteVideoConfirmation" xml:space="preserve">
+    <value>Are you sure you want to delete Video?</value>
+  </data>
+  <data name="ActionCannotBeUndone" xml:space="preserve">
+    <value>Action Cannot Be Un done</value>
+  </data>
+  <data name="DeleteVideo" xml:space="preserve">
+    <value>Delete Video </value>
+  </data>
+  <data name="NewPassword" xml:space="preserve">
+    <value>Password</value>
+  </data>
+  <data name="Role0" xml:space="preserve">
+    <value>Group</value>
+  </data>
+  <data name="LeaveEmptyToKeepCurrent" xml:space="preserve">
+    <value>Leave Empty To Keep Current</value>
+  </data>
+  <data name="GetInTouch" xml:space="preserve">
+    <value>Get In Touch</value>
+  </data>
+  <data name="OurLinks" xml:space="preserve">
+    <value>Our Links</value>
+  </data>
+  <data name="RoleIdRequired" xml:space="preserve">
+    <value>Role Id Required</value>
+  </data>
+  <data name="InvalidData" xml:space="preserve">
+    <value>InvalidData</value>
+  </data>
+  <data name="RoleIdAndPermissionRequired" xml:space="preserve">
+    <value>Role Id And Permission Required</value>
+  </data>
+  <data name="LoadPermissionsPageError" xml:space="preserve">
+    <value>Load Permissions Page Error</value>
+  </data>
+  <data name="UpdatePermissionsError" xml:space="preserve">
+    <value>Update Permissions Error</value>
+  </data>
+  <data name="AddPermissionError" xml:space="preserve">
+    <value>خطأ في إضافة الصلاحية للمجموعة</value>
+  </data>
+  <data name="ClearAllPermissionsError" xml:space="preserve">
+    <value>خطأ في مسح جميع الصلاحيات من المجموعة </value>
+  </data>
+  <data name="General" xml:space="preserve">
+    <value>General</value>
+  </data>
+  <data name="page_title" xml:space="preserve">
+    <value>Add New Slider Image</value>
+  </data>
+  <data name="slider_title" xml:space="preserve">
+    <value>Slider</value>
+  </data>
+  <data name="add_new_image" xml:space="preserve">
+    <value>Add New Image</value>
+  </data>
+  <data name="view_all" xml:space="preserve">
+    <value>View All</value>
+  </data>
+  <data name="media_file_label" xml:space="preserve">
+    <value>Media File</value>
+  </data>
+  <data name="title_ar_label" xml:space="preserve">
+    <value>Arabic Title</value>
+  </data>
+  <data name="caption_ar_label" xml:space="preserve">
+    <value>Arabic Caption</value>
+  </data>
+  <data name="title_en_label" xml:space="preserve">
+    <value>English Title</value>
+  </data>
+  <data name="caption_en_label" xml:space="preserve">
+    <value>English Caption</value>
+  </data>
+  <data name="title_ar_placeholder" xml:space="preserve">
+    <value>Image title in Arabic</value>
+  </data>
+  <data name="caption_ar_placeholder" xml:space="preserve">
+    <value>Descriptive caption in Arabic</value>
+  </data>
+  <data name="title_en_placeholder" xml:space="preserve">
+    <value>Image title in English</value>
+  </data>
+  <data name="caption_en_placeholder" xml:space="preserve">
+    <value>Descriptive caption for the image in English</value>
+  </data>
+  <data name="arabic_data_tab" xml:space="preserve">
+    <value>Data (Arabic)</value>
+  </data>
+  <data name="english_data_tab" xml:space="preserve">
+    <value>Data (English)</value>
+  </data>
+  <data name="max_images_reached" xml:space="preserve">
+    <value>Maximum number of images reached</value>
+  </data>
+  <data name="max_images_warning" xml:space="preserve">
+    <value>You cannot add more than 4 images to the slider. Please delete an existing one first.</value>
+  </data>
+  <data name="file_hint" xml:space="preserve">
+    <value>Maximum file size: 10 MB. Allowed types: JPG, PNG, GIF, WebP</value>
+  </data>
+  <data name="no_image_selected" xml:space="preserve">
+    <value>No image selected yet</value>
+  </data>
+  <data name="cancel_button" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="add_image_button" xml:space="preserve">
+    <value>Add Image</value>
+  </data>
+  <data name="remove_image_button" xml:space="preserve">
+    <value>Remove</value>
+  </data>
+  <data name="adding_in_progress" xml:space="preserve">
+    <value>Adding...</value>
+  </data>
+  <data name="file_required" xml:space="preserve">
+    <value>An image file must be selected</value>
+  </data>
+  <data name="file_size_exceeded" xml:space="preserve">
+    <value>File size exceeds 10 MB</value>
+  </data>
+  <data name="file_type_not_allowed" xml:space="preserve">
+    <value>File type not allowed. Allowed: JPG, PNG, GIF, WebP</value>
+  </data>
+  <data name="warning_icon" xml:space="preserve">
+    <value>Warning Icon</value>
+  </data>
+  <data name="plus_icon" xml:space="preserve">
+    <value>Plus Icon</value>
+  </data>
+  <data name="close_icon" xml:space="preserve">
+    <value>Close Icon</value>
+  </data>
+  <data name="spinner_icon" xml:space="preserve">
+    <value>Loading Icon</value>
+  </data>
+  <data name="image_preview" xml:space="preserve">
+    <value>Image Preview</value>
+  </data>
+  <data name="Untitled" xml:space="preserve">
+    <value>Un Titled</value>
+  </data>
+  <data name="OurLinks0" xml:space="preserve">
+    <value>Our Links</value>
+  </data>
+  <data name="AllYears" xml:space="preserve">
+    <value>All Years</value>
+  </data>
+</root>

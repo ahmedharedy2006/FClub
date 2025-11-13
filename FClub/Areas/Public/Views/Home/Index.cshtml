@@ -1,0 +1,668 @@
+﻿@using FClub.Application.Common
+@using FClub.Areas.Public.VM
+@using System.Globalization
+@using FClub.Domain.Enums
+@using Microsoft.AspNetCore.Localization
+@inject IAppLocalizer Localizer
+@model HomeViewModell
+
+@{
+    Layout = "_layout_Client";
+    ViewData["Title"] = Localizer["Home"];
+    ViewData["Description"] = "Welcome to Fujairah Science Club - Empowering scientific creativity and innovation";
+
+    var requestCulture = Context.Features.Get<IRequestCultureFeature>();
+    var currentCulture = requestCulture?.RequestCulture.Culture.Name ?? "en";
+    var isArabic = currentCulture.StartsWith("ar");
+    var textDirection = isArabic ? "rtl" : "ltr";
+    var contentAlignment = isArabic ? "content_right" : "content_left";
+    var rowAlignment = isArabic ? "flex-row-reverse" : "";
+    var managersWordTranslation = Model.AboutUs?.Translations?
+      .FirstOrDefault(t => t.LanguageCode == currentCulture);
+    ViewData["LayoutData"] = new LayoutViewModel
+    {
+        TopBarInfo = Model.TopBarInfo,
+        ContactSection = Model.ContactSection
+    };
+}
+
+<!-- Slider Section -->
+<section class="slider style_one pag_position_two">
+    <div class="banner_carousel owl-carousel owl_nav_none owl_dots_block theme_carousel owl-theme" data-options='{
+        "loop": true,
+        "margin": 0,
+        "autoHeight": true,
+        "lazyLoad": true,
+        "nav": true,
+        "dots": true,
+        "autoplay": true,
+        "autoplayTimeout": 7000,
+        "smartSpeed": 1000,
+        "animateOut": "fadeOut",
+        "animateIn": "fadeIn",
+        "mouseDrag": false,
+        "touchDrag": false,
+        "responsive": {
+            "0": { "items": 1 },
+            "768": { "items": 1 },
+            "1000": { "items": 1 }
+        }
+    }'>
+
+        @if (Model.SliderAlbum?.MediaItems != null && Model.SliderAlbum.MediaItems.Any())
+        {
+            @foreach (var slide in Model.SliderAlbum.MediaItems.OrderBy(m => m.DisplayOrder))
+            {
+                var displayTitle = isArabic ?
+                (slide.TitleAr ?? "مرحباً بكم في نادي الفجيرة العلمي") :
+                (slide.TitleEn ?? "Welcome to Fujairah Science Club");
+
+                var displayDescription = isArabic ?
+                (slide.CaptionAr ?? "تحت رعاية محمد الشرقى ينظم نادي الفجيرة العلمي بطولة السومو بوت الكبرى.") :
+                (slide.CaptionEn ?? "Under the patronage of Mohammed Al Sharqi, the Fujairah Science Club organizes the Grand Sumo Bot Championship.");
+
+                <div class="slide-item">
+                    <div class="slide-item-content @contentAlignment">
+                        <div class="image-layer" style="background-image:url(@(!string.IsNullOrEmpty(slide.Url) ? slide.Url : "~/assets/images/sliders/slider-1-bg.jpg")"></div>
+                        <div class="auto-container w-100">
+                            <div class="row @rowAlignment align-items-center">
+                                @if (isArabic)
+                                {
+                                    <!-- للغة العربية: النص على اليمين -->
+                                    <div class="col-lg-5 col-md-12 col-sm-12 col-xs-12">
+                                        <!-- مساحة فارغة على اليسار -->
+                                    </div>
+                                    <div class="col-lg-7 col-md-12 col-sm-12 col-xs-12">
+                                        <div class="slider_content text-right" dir="rtl">
+                                            <h3>@displayTitle</h3>
+                                            <h6>@displayDescription</h6>
+                                            <div class="theme_btn_all color_one"></div>
+                                            <a href="@Url.Action("Index", "Home")" target="_self" class="theme-btn one mr_top_20 animated _zoomIn">
+                                                @Localizer["ReadMore"]
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 60 60">
+                                                    <path d="m31 50.979c-.362.007-.727-.081-1.049-.28-.929-.572-1.212-1.814-.653-2.742.047-.082 5.886-9.826 17.032-15.958h-43.33c-1.103 0-2-.897-2-2s.897-2 2-2h43.33c-11.084-6.097-16.989-15.884-17.047-15.982-.547-.934-.244-2.177.689-2.73.946-.561 2.192-.236 2.757.715.909 1.45 9.433 14.449 24.722 18.046.915.225 1.549 1.026 1.549 1.952s-.63 1.729-1.532 1.948c-15.354 3.61-23.849 16.626-24.767 18.099-.36.577-1.025.919-1.7.932z"></path>
+                                                </svg>
+                                            </a>
+                                        </div>
+                                    </div>
+                                }
+                                else
+                                {
+                                    <!-- للغة الإنجليزية: النص على اليسار -->
+                                    <div class="col-lg-7 col-md-12 col-sm-12 col-xs-12">
+                                        <div class="slider_content text-left" dir="ltr">
+                                            <h3>@displayTitle</h3>
+                                            <h6>@displayDescription</h6>
+                                            <div class="theme_btn_all color_one"></div>
+                                            <a href="@Url.Action("Index", "Home")" target="_self" class="theme-btn one mr_top_20 animated _zoomIn">
+                                                @Localizer["ReadMore"]
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 60 60">
+                                                    <path d="m31 50.979c-.362.007-.727-.081-1.049-.28-.929-.572-1.212-1.814-.653-2.742.047-.082 5.886-9.826 17.032-15.958h-43.33c-1.103 0-2-.897-2-2s.897-2 2-2h43.33c-11.084-6.097-16.989-15.884-17.047-15.982-.547-.934-.244-2.177.689-2.73.946-.561 2.192-.236 2.757.715.909 1.45 9.433 14.449 24.722 18.046.915.225 1.549 1.026 1.549 1.952s-.63 1.729-1.532 1.948c-15.354 3.61-23.849 16.626-24.767 18.099-.36.577-1.025.919-1.7.932z"></path>
+                                                </svg>
+                                            </a>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-5 col-md-12 col-sm-12 col-xs-12">
+                                        <!-- مساحة فارغة على اليمين -->
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                    <div class="slider-mask">
+                        <img src="~/assets/images-changeable/slider-mask-@(isArabic ? "ar" : "en").webp" class="width_400" alt="mask">
+                    </div>
+                </div>
+            }
+        }
+        else
+        {
+            <!-- Default Slides إذا لم توجد بيانات -->
+            @for (int i = 1; i <= 3; i++)
+            {
+                <div class="slide-item">
+                    <div class="slide-item-content @contentAlignment">
+                        <div class="image-layer" style="background-image:url(~/assets/images/sliders/slider-@(i)-bg.jpg)"></div>
+                        <div class="auto-container">
+                            <div class="row @rowAlignment align-items-center">
+                                @if (isArabic)
+                                {
+                                    <!-- للغة العربية: النص على اليمين -->
+                                    <div class="col-lg-5 col-md-12 col-sm-12 col-xs-12">
+                                        <!-- مساحة فارغة على اليسار -->
+                                    </div>
+                                    <div class="col-lg-7 col-md-12 col-sm-12 col-xs-12">
+                                        <div class="slider_content text-right">
+                                            <h3>@Localizer["WelcomeToFujairahScienceClub"]</h3>
+                                            <h6>@Localizer["DefaultSliderDescription"]</h6>
+                                            <div class="theme_btn_all color_one"></div>
+                                            <a href="@Url.Action("Index", "Home")" target="_self" class="theme-btn one mr_top_20 animated _zoomIn">
+                                                @Localizer["ReadMore"]
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 60 60">
+                                                    <path d="m31 50.979c-.362.007-.727-.081-1.049-.28-.929-.572-1.212-1.814-.653-2.742.047-.082 5.886-9.826 17.032-15.958h-43.33c-1.103 0-2-.897-2-2s.897-2 2-2h43.33c-11.084-6.097-16.989-15.884-17.047-15.982-.547-.934-.244-2.177.689-2.73.946-.561 2.192-.236 2.757.715.909 1.45 9.433 14.449 24.722 18.046.915.225 1.549 1.026 1.549 1.952s-.63 1.729-1.532 1.948c-15.354 3.61-23.849 16.626-24.767 18.099-.36.577-1.025.919-1.7.932z"></path>
+                                                </svg>
+                                            </a>
+                                        </div>
+                                    </div>
+                                }
+                                else
+                                {
+                                    <!-- للغة الإنجليزية: النص على اليسار -->
+                                    <div class="col-lg-7 col-md-12 col-sm-12 col-xs-12">
+                                        <div class="slider_content text-left" dir="ltr">
+                                            <h3>@Localizer["WelcomeToFujairahScienceClub"]</h3>
+                                            <h6>@Localizer["DefaultSliderDescription"]</h6>
+                                            <div class="theme_btn_all color_one"></div>
+                                            <a href="@Url.Action("Index", "Home")" target="_self" class="theme-btn one mr_top_20 animated _zoomIn">
+                                                @Localizer["ReadMore"]
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 60 60">
+                                                    <path d="m31 50.979c-.362.007-.727-.081-1.049-.28-.929-.572-1.212-1.814-.653-2.742.047-.082 5.886-9.826 17.032-15.958h-43.33c-1.103 0-2-.897-2-2s.897-2 2-2h43.33c-11.084-6.097-16.989-15.884-17.047-15.982-.547-.934-.244-2.177.689-2.73.946-.561 2.192-.236 2.757.715.909 1.45 9.433 14.449 24.722 18.046.915.225 1.549 1.026 1.549 1.952s-.63 1.729-1.532 1.948c-15.354 3.61-23.849 16.626-24.767 18.099-.36.577-1.025.919-1.7.932z"></path>
+                                                </svg>
+                                            </a>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-5 col-md-12 col-sm-12 col-xs-12">
+                                        <!-- مساحة فارغة على اليمين -->
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                    <div class="slider-mask">
+                        <img src="~/assets/images-changeable/slider-mask-@(isArabic ? "ar" : "en").webp" class="width_400" alt="mask">
+                    </div>
+                </div>
+            }
+        }
+    </div>
+</section>
+<!-- About Us Section -->
+<section class="image-box-section p-relative">
+    <div class="scientific-bg-right">
+        <img src="~/assets/images/patern.webp" alt="patern">
+    </div>
+    <div class="pd_top_50"></div>
+    <div class="container">
+        <div class="row">
+            <div class="col-xl-4 col-lg-4 mb-5 mb-lg-5 mb-xl-0">
+                <div class="image_boxes style_three">
+                    <div class="shape-bottom-left"></div>
+                    <img src="@Url.Content(Model.AboutUs?.ImageUrl ?? "~/assets/images/AboutUs.jpg")"
+                         class="img-fluid object-fit-cover" alt="About Us"
+                         onerror="this.src='@Url.Content("~/assets/images/AboutUs.jpg")'">
+                </div>
+            </div>
+            <div class="col-xl-8 col-lg-8">
+                <div class="title_all_box style_one dark_color">
+                    <div class="title_sections ">
+                        <div class="before_title">
+                            <span>@Localizer["AboutUs"]</span>
+                        </div>
+                        <h3> @Html.Raw(managersWordTranslation?.Title ?? Localizer["ManagersWord"])</h3>
+                        @Html.Raw(managersWordTranslation?.Description ?? Localizer["ManagerWordDescription"])
+                    </div>
+                </div>
+                <div class="pd_top_30"></div>
+                <div class="row con-slogan">
+                    <div class="col-lg-9 col-md-9 col-sm-12 pd_zero">
+                        <div class="extra_content image_with_content dark_color">
+                            <div class="simple_image">
+                                <span class="icon icon-thumbs-up icon"></span>
+                                <h1>@Localizer["Since1998Slogan"]</h1>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-3 col-sm-12">
+                        <div class="theme_btn_all color_one">
+                            <a href="@Url.Action("DirectorWord", "AboutUs")" target="_self" class="theme-btn one mr_top_5">
+                                @Localizer["ReadMore"]
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 60 60">
+                                    <path d="m31 50.979c-.362.007-.727-.081-1.049-.28-.929-.572-1.212-1.814-.653-2.742.047-.082 5.886-9.826 17.032-15.958h-43.33c-1.103 0-2-.897-2-2s.897-2 2-2h43.33c-11.084-6.097-16.989-15.884-17.047-15.982-.547-.934-.244-2.177.689-2.73.946-.561 2.192-.236 2.757.715.909 1.45 9.433 14.449 24.722 18.046.915.225 1.549 1.026 1.549 1.952s-.63 1.729-1.532 1.948c-15.354 3.61-23.849 16.626-24.767 18.099-.36.577-1.025.919-1.7.932z"></path>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="pd_bottom_80"></div>
+    <div class="scientific-bg-left">
+        <img src="~/assets/images/patern-left.webp" alt="patern">
+    </div>
+</section>
+
+<!-- Courses Section -->
+<section class="service-section bg-repeat" style="background-image:url(~/assets/images/bg-cources.webp);">
+    <div class="pd_top_50"></div>
+    <div class="container-fluid pd_zero">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="title_all_box style_three dark_color text-center">
+                    <div class="title_sections ">
+                        <div class="before_title">
+                            <span>@Localizer["LastAdded"]</span>
+                        </div>
+                        <h2>@Localizer["OurCourses"]</h2>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="pd_bottom_30"></div>
+        <div class="container-fluid pd_zero">
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="project_caro_section  style_two light_color">
+                        <div class="swiper-container" data-swiper='{
+    "autoplay": { "delay": 4000 },
+    "freeMode": true,
+    "loop": true,
+    "loopedSlides": @Model.LatestCourses.Count,
+    "speed": 1000,
+    "centeredSlides": true,
+    "slidesPerView": 3,
+    "spaceBetween": 30,
+    "pagination": { "el": ".swiper-pagination", "clickable": true },
+    "breakpoints": {
+        "1200": { "slidesPerView": 5 },
+        "1024": { "slidesPerView": 3 },
+        "768": { "slidesPerView": 2 },
+        "576": { "slidesPerView": 1 },
+        "0": { "slidesPerView": 1 }
+    }
+}'>
+                            <div class="swiper-wrapper">
+                                @if (Model.LatestCourses != null && Model.LatestCourses.Any())
+                                {
+                                    @foreach (var course in Model.LatestCourses)
+                                    {
+                                        var courseTitle = isArabic
+                                        ? course.Translations.FirstOrDefault(t => t.LanguageCode == "ar")?.Title ?? "لا يوجد عنوان عربي"
+                                        : course.Translations.FirstOrDefault(t => t.LanguageCode == "en")?.Title ?? "Default English title";
+
+                                        var courseDescription = isArabic
+                                        ? course.Translations.FirstOrDefault(t => t.LanguageCode == "ar")?.Description ?? "لا يوجد وصف عربي"
+                                        : course.Translations.FirstOrDefault(t => t.LanguageCode == "en")?.Description ?? "Default English description";
+
+                                        var courseImage = course.CoverImageUrl ?? "~/assets/images/projects/project-4-img.jpg";
+                                        var imageUrl = Url.Content(courseImage);
+                                        <div class="swiper-slide">
+                                            <div class="project_post style_seven">
+                                                <div class="image_box">
+                                                    <img src="@imageUrl" class="img-fluid" alt="@courseTitle">
+                                                </div>
+                                                <div class="content_box ">
+                                                    <h2 class="title_pro">
+                                                        <a href="@Url.Action("Details", "Courses", new { id = course.Id })" rel="">@courseTitle</a>
+                                                    </h2>
+                                                    <p>@Localizer["CourseCategory"]</p>
+                                                    <div class="image_zoom_box ">
+                                                        <a href="@imageUrl" data-fancybox="gallery" aria-label="Zoom Plus">
+                                                            <span class="fa fa-plus zoom_icon"></span>
+                                                        </a>
+                                                    </div>
+                                                </div>
+                                                <div class="overlay ">
+                                                    <div class="text ">
+                                                        
+                                                            @if (!string.IsNullOrEmpty(courseDescription) && courseDescription.Length > 150)
+                                                            {
+                                                               @Html.Raw( courseDescription.Substring(0, 150))
+                                                            }
+                                                            else
+                                                            {
+                                                              @Html.Raw( courseDescription)
+                                                            }...
+                                                       
+                                                        <a href="@Url.Action("Details", "Courses", new { id = course.Id })" class="read_more tp_five">@Localizer["ReadMore"]</a>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    }
+                                }
+                                else
+                                {
+                                    <div>لا يوجد كورسات </div>
+                                    @* <!-- Default Courses إذا لم توجد بيانات -->
+                                    @for (int i = 1; i <= 6; i++)
+                                    {
+                                        <div class="swiper-slide">
+                                            <div class="project_post style_seven">
+                                                <div class="image_box">
+                                                    <img src="~/assets/images/projects/project-@(i)-img.jpg" class="img-fluid" alt="Course @i">
+                                                </div>
+                                                <div class="content_box ">
+                                                    <h2 class="title_pro">
+                                                        <a href="@Url.Action("Index", "Courses")" rel="">@Localizer["DefaultCourseTitle"] @i</a>
+                                                    </h2>
+                                                    <p>@Localizer["CourseCategory"]</p>
+                                                    <div class="image_zoom_box ">
+                                                        <a href="~/assets/images/projects/project-@(i)-img.jpg" data-fancybox="gallery" aria-label="Zoom Plus">
+                                                            <span class="fa fa-plus zoom_icon"></span>
+                                                        </a>
+                                                    </div>
+                                                </div>
+                                                <div class="overlay ">
+                                                    <div class="text ">
+                                                        <p class="short_desc">@Localizer["DefaultCourseDescription"]</p>
+                                                        <a href="@Url.Action("Index", "Courses")" class="read_more tp_five">@Localizer["ReadMore"]</a>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    } *@
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Events Section -->
+<section class="testimonial-section bg_op_1" style="background-image: url(~/assets/images/01.cdc27848.svg)">
+    <div class="pd_top_50"></div>
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="title_all_box style_three dark_color text-center pd_top_20">
+                    <div class="title_sections ">
+                        <div class="before_title">
+                            <span>@Localizer["LastAdded"]</span>
+                        </div>
+                        <h2>@Localizer["Events"]</h2>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="testimonial_sec light_color style_four">
+                <div class="swiper-container" data-swiper='{
+                    "autoplay": { "delay": 6000 },
+                    "freeMode": true,
+                    "loop": true,
+                    "speed": 1000,
+                    "centeredSlides": false,
+                    "slidesPerView": 2,
+                    "spaceBetween": 15,
+                    "pagination": { "el": ".swiper-pagination", "clickable": true },
+                    "navigation": { 
+                        "nextEl": ".next-single-one_three",
+                        "prevEl": ".prev-single-one_three"
+                    },
+                    "breakpoints": {
+                        "1200": { "slidesPerView": 3 },
+                        "1024": { "slidesPerView": 3 },
+                        "768": { "slidesPerView": 2 },
+                        "576": { "slidesPerView": 1 },
+                        "0": { "slidesPerView": 1 }
+                    }
+                }'>
+                    <div class="swiper-wrapper">
+                        @if (Model.LatestEvents != null && Model.LatestEvents.Any())
+                        {
+                            @foreach (var eventItem in Model.LatestEvents)
+                            {
+                                var eventTitle = isArabic
+                                ? eventItem.Translations.FirstOrDefault(t => t.LanguageCode == "ar")?.Title ?? "لا يوجد عنوان عربي"
+                                : eventItem.Translations.FirstOrDefault(t => t.LanguageCode == "en")?.Title ?? "No English title available";
+
+                                var eventDescription = isArabic
+                                ? eventItem.Translations.FirstOrDefault(t => t.LanguageCode == "ar")?.Description ?? "لا يوجد وصف عربي"
+                                : eventItem.Translations.FirstOrDefault(t => t.LanguageCode == "en")?.Description ?? "No English description available";
+
+                                var eventImage = eventItem.MediaAlbums
+                                .SelectMany(m => m.MediaItems) // دمج كل عناصر الميديا في قائمة واحدة
+                                .Select(mi => mi.Url)     // اختيار رابط الصورة
+                                .FirstOrDefault()              // أخذ أول صورة
+                                ?? "~/assets/images/sliders/event1.jpg";
+                                var imageUrl = Url.Content(eventImage);
+                                // صورة افتراضية إذا لم توجد صور
+                                var eventType = eventItem.EventType == EventType.Competition ? Localizer["Competitions"] : Localizer["VariousEvents"];
+
+                                <div class="swiper-slide">
+                                    <div class="testimonial_box card-style05 border-0 border-radius-10">
+                                        <div class="image-hover">
+                                            <img src="@imageUrl" alt="@eventTitle" class="border-radius-10">
+                                        </div>
+                                        <div class="card-body mr_right_15 mr_left_15 text-center border-radius-10 position-relative">
+                                            <div class="service-icon">@eventType</div>
+                                            <h3>
+                                                <a href="@Url.Action("Details", "Events", new { id = eventItem.Id })">@eventTitle</a>
+                                            </h3>
+                                            <div class="service-btn">
+                                                <p class="d-block">
+                                                    <i class="icon-calendar"></i> 
+                                                    @eventItem.StartDate.ToString("MMMM dd, yyyy") @Localizer["to"] @eventItem.Enddate.ToString("MMMM dd, yyyy")
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                        }
+                        else
+                        {
+                            <div>لا يوجد فاعليات حاليا</div>
+                            @* <!-- Default Events إذا لم توجد بيانات -->
+                            @for (int i = 1; i <= 6; i++)
+                            {
+                                <div class="swiper-slide">
+                                    <div class="testimonial_box card-style05 border-0 border-radius-10">
+                                        <div class="image-hover">
+                                            <img src="~/assets/images/sliders/event1.jpg" alt="Event @i" class="border-radius-10">
+                                        </div>
+                                        <div class="card-body mr_right_15 mr_left_15 text-center border-radius-10 position-relative">
+                                            <div class="service-icon">@Localizer["VariousEvents"]</div>
+                                            <h3>
+                                                <a href="@Url.Action("Index", "Events")">@Localizer["DefaultEventTitle"] @i</a>
+                                            </h3>
+                                            <div class="service-btn">
+                                                <p class="d-block">
+                                                    <i class="icon-calendar"></i> 
+                                                    @DateTime.Now.AddDays(i).ToString("MMMM dd, yyyy") to @DateTime.Now.AddDays(i + 7).ToString("MMMM dd, yyyy")
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            } *@
+                        }
+                    </div>
+                </div>
+                <div class="arrows">
+                    <div class="prev-single-one_three"></div>
+                    <div class="next-single-one_three"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="pd_bottom_50"></div>
+</section>
+
+<!-- Photo Gallery Section -->
+<section class="contact-box-sections">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="title_all_box style_three dark_color text-center">
+                    <div class="title_sections ">
+                        <div class="before_title">
+                            <span>@Localizer["LastAdded"]</span>
+                        </div>
+                        <h2>@Localizer["PhotoGallery"]</h2>
+                    </div>
+                </div>
+            </div>
+            <div class="pd_bottom_20"></div>
+            <div class="contact_form_box_all type_four">
+                <div class="image_grid_content style_one image_covered ">
+                    <div class="row">
+                        @if (Model.PhotoGallery != null && Model.PhotoGallery.Any())
+                        {
+                            @foreach (var album in Model.PhotoGallery.Take(6))
+                            {
+                                var albumTitle = isArabic ? album.TitleAr : album.Title;
+                                var albumImage = album.CoverImageUrl ?? "~/assets/images/sliders/slider-1-bg.jpg";
+
+                                var imageUrl = Url.Content(albumImage);
+
+                                <div class="col-12 col-md-6 col-lg-4 col-xl-4 col-xxl-4">
+                                    <div class="mg_image_box">
+                                        <div class="image_box">
+                                            <img decoding="async" src="@imageUrl" class="img" alt="@albumTitle">
+                                        </div>
+                                        <div class="content">
+                                            <h2>
+                                                <a target="_self" href="@Url.Action("Details", "MediaCenter", new { id = album.Id })">@albumTitle</a>
+                                            </h2>
+                                            <div class="tag">
+                                                <a aria-label="Album Details" target="_self" href="@Url.Action("Details", "MediaCenter", new { id = album.Id })">
+                                                    <i class="icon-link"></i>
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                        }
+                        else
+                        {
+                            <div>لا يوجد البومات</div>
+                            @* <!-- Default Photo Gallery إذا لم توجد بيانات -->
+                            @for (int i = 1; i <= 6; i++)
+                            {
+                                <div class="col-12 col-md-6 col-lg-4 col-xl-4 col-xxl-4">
+                                    <div class="mg_image_box">
+                                        <div class="image_box">
+                                            <img decoding="async" src="~/assets/images/sliders/slider-1-bg.jpg" class="img" alt="Album @i">
+                                        </div>
+                                        <div class="content">
+                                            <h2>
+                                                <a target="_self" href="@Url.Action("Index", "PhotoGallery")">@Localizer["DefaultAlbumTitle"] @i</a>
+                                            </h2>
+                                            <div class="tag">
+                                                <a aria-label="Album Details" target="_self" href="@Url.Action("Index", "PhotoGallery")">
+                                                    <i class="icon-link"></i>
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            } *@
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="pd_bottom_50"></div>
+    </div>
+</section>
+
+<!-- News Section -->
+<section class="blog-section p-relative border_t">
+    <div class="scientific-bg-right">
+        <img src="~/assets/images/patern.webp" alt="patern">
+    </div>
+    <div class="pd_bottom_50"></div>
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="title_all_box style_three dark_color text-center">
+                    <div class="title_sections ">
+                        <div class="before_title">
+                            <span>@Localizer["LastAdded"]</span>
+                        </div>
+                        <h2>@Localizer["OurNews"]</h2>
+                    </div>
+                </div>
+            </div>
+            <div class="pd_bottom_20"></div>
+        </div>
+        <div class="blog_post_section three_column style_four ">
+            <div class="row gutter_15px">
+                @if (Model.LatestNews != null && Model.LatestNews.Any())
+                {
+                    @foreach (var news in Model.LatestNews.Take(3))
+                    {
+
+
+
+                        var newsTitle = isArabic
+                        ? news.Translations.FirstOrDefault(t => t.LanguageCode == "ar")?.Title ?? "لا يوجد عنوان عربي"
+                        : news.Translations.FirstOrDefault(t => t.LanguageCode == "en")?.Title ?? "No English title available";
+                        var newsImage = news.ImageUrl ?? "~/assets/images/sliders/new1.webp";
+                        var newsDate = news.CreatedAt;
+
+                        <div class="col-12 col-md-12 col-lg-4 col-xl-4 col-xxl-4">
+                            <div class="grid_box _card style_man ">
+                                <div class="news_box style_four no_radius has_images" style="background-image: url('@newsImage');">
+                                    <div class="overlay"></div>
+                                    <div class="date">
+                                        <span class="date_in_month">@newsDate.ToString("MMM")</span>
+                                        <span class="date_in_number">@newsDate.Day</span>
+                                    </div>
+                                    <div class="content_box">
+                                        <h5 class="title">
+                                            <a href="@Url.Action("Details", "News", new { id = news.Id })" target="_self">@newsTitle</a>
+                                        </h5>
+                                    </div>
+                                    <div class="auhtour_box">
+                                        <div class="contnet_a">
+                                            <p>
+                                                <i class="icon-calendar"></i>
+                                            </p>
+                                            <h4>@newsDate.Year</h4>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                }
+                else
+                {
+                    <!-- Default News إذا لم توجد بيانات -->
+                    @for (int i = 1; i <= 3; i++)
+                    {
+                        <div class="col-12 col-md-12 col-lg-4 col-xl-4 col-xxl-4">
+                            <div class="grid_box _card style_man ">
+                                <div class="news_box style_four no_radius has_images" style="background-image: url('~/assets/images/sliders/new1.webp');">
+                                    <div class="overlay"></div>
+                                    <div class="date">
+                                        <span class="date_in_month">@DateTime.Now.AddDays(-i).ToString("MMM")</span>
+                                        <span class="date_in_number">@DateTime.Now.AddDays(-i).Day</span>
+                                    </div>
+                                    <div class="content_box">
+                                        <h5 class="title">
+                                            <a href="@Url.Action("Index", "News")" target="_self">@Localizer["DefaultNewsTitle"] @i</a>
+                                        </h5>
+                                    </div>
+                                    <div class="auhtour_box">
+                                        <div class="contnet_a">
+                                            <p>
+                                                <i class="icon-calendar"></i>
+                                            </p>
+                                            <h4>@DateTime.Now.Year</h4>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                }
+            </div>
+        </div>
+    </div>
+    <div class="pd_bottom_50"></div>
+    <div class="scientific-bg-left mins-b-69">
+        <img src="~/assets/images/patern-left.webp" alt="patern">
+    </div>
+</section>
+
+<script>
+
+</script>

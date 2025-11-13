@@ -1,0 +1,219 @@
+﻿@using FClub.Application.Common
+@using FClub.Areas.Public.VM
+@using Microsoft.AspNetCore.Http.Extensions
+@using Microsoft.AspNetCore.Localization
+@inject IAppLocalizer Localizer
+@model CourseDetailsViewModel
+
+@{
+    Layout = "_layout_Client";
+    ViewData["Description"] = "Learn more about Course";
+
+    var breadcrumbs = new List<Breadcrumb>
+    {
+        new Breadcrumb { Text = Localizer["Courses"], IsActive = false , Url= Url.Action("Index", "Course" )??"" },
+
+    };
+    ViewData["Breadcrumbs"] = breadcrumbs;
+
+    ViewData["LayoutData"] = new LayoutViewModel
+    {
+        TopBarInfo = Model.TopBarInfo,
+        ContactSection = Model.ContactSection
+    };
+
+    var requestCulture = Context.Features.Get<IRequestCultureFeature>();
+    var currentCulture = requestCulture?.RequestCulture.Culture.Name ?? "en";
+    var isArabic = currentCulture.StartsWith("ar");
+    var courseTranslation = isArabic
+      ? Model.Course.Translations?.FirstOrDefault(t => t.LanguageCode == "ar")
+      : Model.Course.Translations?.FirstOrDefault(t => t.LanguageCode == "en");
+
+    var courseTitle = courseTranslation?.Title ?? (isArabic ? "لا يوجد عنوان" : "No title available");
+    var pageTitle = Model.Course.Translations?.FirstOrDefault()?.Title ?? Localizer["CourseDetails"];
+    var startDate = Model.Course.StartDate.ToString("MMMM dd, yyyy");
+    var endDate = Model.Course.EndDate.ToString("MMMM dd, yyyy");
+    ViewData["Title"] = courseTitle;
+
+   
+}
+
+
+
+
+                <!-- Course Details Section -->
+                <section class="p-relative">
+                    <div class="scientific-bg-right">
+                        <img width="861" src="~/assets/images/testimonial.png" alt="pattern">
+                    </div>
+                    <div class="pd_top_50"></div>
+                    <div class="container">
+                        <div class="row">
+                            <div class="col-lg-5 col-xl-5 col-md-12">
+                                @{
+                                    var coverImage = Model.Course.CoverImageUrl
+                                    ?? "~/assets/images/sliders/slider-3-bg.jpg";
+                                }
+
+                                <div class="sidebar-widget-img image-hover">
+                                    <img src="@Url.Content(coverImage)" class="h-course-300 w-100" alt="@courseTranslation?.Title">
+                                </div>
+
+                                <div class="sidebar-widget">
+                                    <div class="project-sidebar">
+                                        <h2 class="mrb-40 widget-title">@courseTitle</h2>
+                                        <ul class="list project-info-list">
+                                            <li>
+                                                <span><i class="icon-calendar1"></i>@Localizer["StartDate"]: </span>
+                                                @startDate
+                                            </li>
+                                            <li>
+                                                <span><i class="icon-calendar1"></i>@Localizer["EndDate"]: </span>
+                                                @endDate
+                                            </li>
+
+                                            @if (!string.IsNullOrEmpty(courseTranslation.Specialization))
+                                            {
+                                                <li>
+                                                    <span><i class="icon-list"></i>@Localizer["Category"]: </span>
+                                                    @courseTranslation.Specialization
+                                                </li>
+                                            }
+
+                                            @if (!string.IsNullOrEmpty(courseTranslation.Location))
+                                            {
+                                                <li>
+                                                    <span><i class="icon-map-pin"></i>@Localizer["Location"]: </span>
+                                                    @courseTranslation.Location
+                                                </li>
+                                            }
+
+                                            @if (!string.IsNullOrEmpty(Model.Course.AttachmentPath))
+                                            {
+                                                <li>
+                                                    <span><i class="icon-download-symbol"></i>@Localizer["Details"]: </span>
+                                                    <a href="@Url.Content(Model.Course.AttachmentPath)" download>@Localizer["Download"]</a>
+                                                </li>
+                                            }
+                                            <li class="mrt-15">
+                                                <div class="theme_btn_all color_one w-100">
+                                                    <a href="#" target="_blank" rel="" class="theme-btn five w-100">
+                                                        subscribe <i class="icon-right-arrow"></i>
+                                                    </a>
+                                                </div>
+                                            </li>
+
+                                        </ul>
+                                    </div>
+                                </div>   <hr>
+
+                                <div class="share_me border-radius-10">
+                                    <div class="share_socail">
+                                        <button class="m_icon" title="facebook" data-sharer="facebook"
+                                                data-title="@courseTranslation?.Title"
+                                                data-url="@Context.Request.GetDisplayUrl()">
+                                            <i class="fa fa-facebook"></i>
+                                        </button>
+                                        <button class="m_icon" title="twitter" data-sharer="twitter"
+                                                data-title="@courseTranslation?.Title"
+                                                data-url="@Context.Request.GetDisplayUrl()">
+                                            <i class="fa fa-twitter"></i>
+                                        </button>
+                                        <button class="m_icon" title="Instagram" data-sharer="instagram"
+                                                data-title="@courseTranslation?.Title"
+                                                data-url="@Context.Request.GetDisplayUrl()">
+                                            <i class="fa fa-instagram"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-7 col-xl-7 col-md-12 order-list" style="white-space: pre-wrap; word-break: break-word;">
+                                @if (!string.IsNullOrEmpty(courseTranslation?.Description))
+                                {
+                                    @Html.Raw(courseTranslation.Description)
+                                }
+                                else
+                                {
+                                    <p class="text-muted">@Localizer["NoDescriptionAvailable"]</p>
+                                }
+                            </div>
+
+
+                        </div>
+                    </div>
+
+                    <div class="scientific-bg-left">
+                        <img width="861" src="~/assets/images/testimonial-left.webp" alt="pattern">
+                    </div>
+                    <div class="pd_bottom_40"></div>
+                </section>
+
+                @* <!-- Navigation Between Courses -->
+                <section class="bg_op_1" style="background-image: url(@Url.Content("~/assets/images/bg-footer-01.webp"));">
+                    <div class="pd_top_15"></div>
+                    <div class="container">
+                        <div class="row">
+                            <div class="col-6 text-start">
+                                @if (Model.PreviousCourse != null)
+                                {
+                                    <div class="theme_btn_all color_one">
+                                        <a href="@Url.Action("Details", "Courses", new { area = "Public", id = Model.PreviousCourse.Id })"
+                                           class="theme-btn ten fw-bold">
+                                            <i class="icon-left-arrow"></i> @Localizer["PreviousCourse"]
+                                        </a>
+                                    </div>
+                                }
+                            </div>
+                            <div class="col-6 text-end">
+                                @if (Model.NextCourse != null)
+                                {
+                                    <div class="theme_btn_all color_one">
+                                        <a href="@Url.Action("Details", "Courses", new { area = "Public", id = Model.NextCourse.Id })"
+                                           class="theme-btn four fw-bold">
+                                            @Localizer["NextCourse"] <i class="icon-right-arrow"></i>
+                                        </a>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                    <div class="pd_top_15"></div>
+                </section> *@
+
+<!-- Navigation Between Events -->
+@if (Model.PreviousCourse != null || Model.NextCourse != null)
+{
+    <section class="bg_op_1 d-flex align-items-center py-4 mb-4" style="background-image: url(@Url.Content("~/assets/images/bg-footer-01.webp"));">
+        <div class="pd_top_15"></div>
+        <div class="container">
+            <div class="row">
+                <div class="col-6 text-start">
+                    @if (Model.PreviousCourse != null)
+                    {
+                        <div class="theme_btn_all color_one">
+                            <a href="@Url.Action("Details", new { id = Model.PreviousCourse.Id })" class="theme-btn ten fw-bold">
+                                <i class="icon-left-arrow"></i> @Localizer["PreviousCourse"]
+                            </a>
+                        </div>
+                    }
+                </div>
+                <div class="col-6 text-end">
+                    @if (Model.NextCourse != null)
+                    {
+                        <div class="theme_btn_all color_one">
+                            <a href="@Url.Action("Details", new { id = Model.NextCourse.Id })" class="theme-btn four fw-bold">
+                                @Localizer["NextCourse"] <i class="icon-right-arrow"></i>
+                            </a>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <div class="pd_top_15"></div>
+    </section>
+}
+
+
+
+             

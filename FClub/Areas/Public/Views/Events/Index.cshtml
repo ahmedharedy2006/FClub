@@ -1,0 +1,91 @@
+﻿@inject IAppLocalizer Localizer
+
+@using FClub.Application.Common
+@using FClub.Areas.Public.VM
+@{
+    Layout = "_layout_Client";
+
+    ViewData["Title"] =  Localizer["Events"];
+
+
+
+
+
+    ViewData["LayoutData"] = new LayoutViewModel
+    {
+        TopBarInfo = Model.TopBarInfo,
+        ContactSection = Model.ContactSection
+    };
+
+
+}
+          <section class="rts-project-area rts-section-gap bg-project-three margin-controlerproject  p-relative">
+            <div class="scientific-bg-right">
+              <img width="500" src="~/assets/images/bg-green.webp" alt="patern">
+            </div>
+            <div class="container">
+              <div class="row g-0">
+                <div class="col-lg-6">
+                  <div class="title-area-project-w-in">
+                    <div class="pd_top_50"></div>
+                    <div class="title_all_box-white style_one dark_color">
+                      <div class="title_sections ">
+                        <div class="before_title before_title_white">
+                          <span>recent</span>
+                        </div>
+                        <h3>our events</h3>
+                      </div>
+                    </div>
+                    <div class="bg-email">
+                      <div class="content-wrapper">
+                        <div class="col-lg-8 col-xl-9 col-md-12 col-sm-12"> Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-lg-6">
+                  <div class="bg-input-project">
+                    <div class="product-form">
+                      <div class="row">
+                        <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12 mb-4 mb-lg-4 mb-xl-0">
+                          <div class="icon_box_all style_five dark_color_one">
+                            <div class="icon_content">
+                              <div class="icon">
+                                <i class="icon-megaphone"></i>
+                              </div>
+                              <div class="text_box">
+                                <h2>
+                                                <a target="_self" a href="@Url.Action("VariousEvents", "Events", new { area = "Public" })"> Various Events</a>
+                                </h2>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12 mb-4 mb-lg-4 mb-xl-0">
+                          <div class="icon_box_all style_five dark_color_one">
+                            <div class="icon_content">
+                              <div class="icon">
+                                <i class="fa fa-trophy"></i>
+                              </div>
+                              <div class="text_box">
+                                <h2>
+                                                <a target="_self" href="@Url.Action("Competitions", "Events", new { area = "Public" })">Competitions</a>
+                                </h2>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+          <section class="p-relative ">
+            <div class="pd_top_50"></div>
+            <div class="container">
+              <div class="row"></div>
+            </div>
+          </section>
+       

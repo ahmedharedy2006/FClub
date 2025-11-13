@@ -1,0 +1,59 @@
+﻿@using FClub.Application.Common
+@using FClub.Domain.DTOS.ContactUsForm
+@model CreateContactRequest
+@inject IAppLocalizer Localizer
+
+<form class="contact-form" method="post" asp-area="Public" asp-controller="ContactUsForm" asp-action="Create">
+    @Html.AntiForgeryToken()
+
+    <div class="row">
+        <div class="col-md-4 mr_bottom_15">
+            <p>
+                <label asp-for="SenderName">
+                    @Localizer["Yourname"]
+                    <input type="text" asp-for="SenderName" size="40" placeholder="@Localizer["EnterYourName"]" required>
+                    <i class="fa fa-user"></i>
+                    <span class="error-msg" asp-validation-for="SenderName"></span>
+                </label>
+            </p>
+        </div>
+        <div class="col-md-4 mr_bottom_15">
+            <p>
+                <label asp-for="Email">
+                    @Localizer["Youremail"]
+                    <input type="email" asp-for="Email" size="40" placeholder="@Localizer["EnterYourEmail"]" required>
+                    <i class="fa fa-envelope"></i>
+                    <span class="error-msg" asp-validation-for="Email"></span>
+                </label>
+            </p>
+        </div>
+        <div class="col-md-4 mr_bottom_15">
+            <p>
+                <label asp-for="Subject">
+                     @Localizer["Subject"]
+                    <input type="text" asp-for="Subject" size="40" placeholder="@Localizer["EnterYourSubject"]" required>
+                    <i class="fa fa-edit"></i>
+                    <span class="error-msg" asp-validation-for="Subject"></span>
+                </label>
+            </p>
+        </div>
+        <div class="col-md-12 mr_bottom_15">
+            <p>
+                <label asp-for="Message">
+                     @Localizer["Yourmessage"]
+                    <textarea asp-for="Message" cols="40" rows="10" placeholder="@Localizer["EnterYourMessage"]"></textarea>
+                    <i class="fa fa-comments"></i>
+                    <span class="error-msg" asp-validation-for="Message"></span>
+                </label>
+            </p>
+        </div>
+        @* class="theme-btn one" *@
+        <div class="col-md-2 offset-md-5">
+            <button  type="submit">
+                <i class="icon-send"></i>@Localizer["SendMSG"]
+            </button>
+        </div>
+    </div>
+</form>
+
+

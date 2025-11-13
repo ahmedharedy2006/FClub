@@ -1,0 +1,317 @@
+﻿@using FClub.Application.Common
+@using FClub.Areas.Public.VM
+@using FClub.Domain.Enums
+@using Microsoft.AspNetCore.Localization
+@using System.Globalization
+@inject IAppLocalizer Localizer
+@model SubAboutUsViewModel
+
+@{
+    Layout = "_layout_Client";
+
+    var requestCulture = Context.Features.Get<IRequestCultureFeature>();
+    var currentCulture = requestCulture?.RequestCulture.Culture.Name ?? "en";
+    var isArabic = currentCulture.StartsWith("ar");
+
+    // الحصول على الترجمات لكل قسم
+    var aboutUsTranslation = Model.AboutUs?.Translations?.FirstOrDefault(t => t.LanguageCode == currentCulture);
+    var strategyTranslation = Model.StrategyGoals?.Translations?.FirstOrDefault(t => t.LanguageCode == currentCulture);
+    var directorTranslation = Model.DirectorWord?.Translations?.FirstOrDefault(t => t.LanguageCode == currentCulture);
+
+    // تحديد القسم الحالي بناءً على الصفحة
+    string pageTitle = "";
+    string pageDescription = "";
+    string pageImage = "";
+    string breadcrumbText = "";
+
+    if (Model.CurrentSection == SectionType.DirectorWord)
+    {
+        pageTitle = directorTranslation?.Title ?? Localizer["ManagersWord"];
+        pageDescription = directorTranslation?.Description ?? Localizer["DefaultDirectorDescription"];
+        pageImage = Model.DirectorWord?.ImageUrl ?? "~/assets/images/about/about-8.jpg";
+        breadcrumbText = Localizer["ManagersWord"];
+    }
+    else if (Model.CurrentSection == SectionType.Strategy_Goals)
+    {
+        pageTitle = strategyTranslation?.Title ?? Localizer["StrategyAndGoals"];
+        pageDescription = strategyTranslation?.Description ?? Localizer["DefaultStrategyDescription"];
+        pageImage = Model.StrategyGoals?.ImageUrl ?? "~/assets/images/projects/project-1-img.jpg";
+        breadcrumbText = Localizer["StrategyAndGoals"];
+    }
+    else
+    {
+        pageTitle = aboutUsTranslation?.Title ?? Localizer["AboutUs"];
+        pageDescription = aboutUsTranslation?.Description ?? Localizer["DefaultAboutDescription"];
+        pageImage = Model.AboutUs?.ImageUrl ?? "~/assets/images/projects/project-2-img.jpg";
+        breadcrumbText = Localizer["AboutUs"];
+    }
+
+    ViewData["Title"] = pageTitle;
+    ViewData["Description"] = pageDescription;
+
+    var breadcrumbs = new List<Breadcrumb>
+    {
+        new Breadcrumb { Text = Localizer["AboutUs"], Url = Url.Action("AboutUs", "AboutUs") },
+        // new Breadcrumb { Text = breadcrumbText, IsActive = true }
+    };
+    ViewData["Breadcrumbs"] = breadcrumbs;
+
+    ViewData["LayoutData"] = new LayoutViewModel
+    {
+        TopBarInfo = Model.TopBarInfo,
+        ContactSection = Model.ContactSection
+    };
+}
+
+
+
+<!-- Content Section -->
+<section class="p-relative">
+    <div class="pd_top_50"></div>
+    <div class="container">
+        <div class="row bg-white-feature">
+            <div class="col-xl-8 col-lg-6 col-md-12 col-sm-12 col-xs-12">
+                <div class="equalizer-box">
+                    <div class="equalizer">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                    <h3>@pageTitle</h3>
+                </div>
+                <p>@pageDescription</p>
+
+                @if (!string.IsNullOrEmpty(pageDescription) && pageDescription.Length > 500)
+                {
+                    <p>@pageDescription.Substring(500)</p>
+                }
+                @* else if (Model.CurrentSection == SectionType.DirectorWord)
+                {
+                    <p>@Localizer["DefaultDirectorAdditionalContent"]</p>
+                }
+                else if (Model.CurrentSection == SectionType.Strategy_Goals)
+                {
+                    <p>@Localizer["DefaultStrategyAdditionalContent"]</p>
+                }
+                else
+                {
+                    <p>@Localizer["DefaultAboutAdditionalContent"]</p>
+                } *@
+            </div>
+            <div class="col-xl-4 col-lg-6 col-md-12 col-sm-12 col-xs-12">
+                <div class="about-imgs">
+                    <img src="@pageImage" alt="@pageTitle" class="img-fluid">
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Related Sections -->
+<section class="service_section grid_all two_column dark_color bg_op_1" style="background-image: url(~/assets/images/01.cdc27848.svg)">
+    <div class="pd_top_50"></div>
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="title_all_box style_three dark_color text-center">
+                    <div class="title_sections">
+                        <div class="before_title">
+                            <span>@Localizer["More"]</span>
+                        </div>
+                        <h2>@Localizer["AboutUs"]</h2>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="pd_bottom_0"></div>
+
+        <!-- الحل: إضافة شرط لاتجاه الصفحة -->
+        @if (isArabic)
+        {
+            <!-- النسخة العربية (RTL) -->
+            <div class="row bg-cer-animated bg-white-feature border-0 position-relative">
+                <div class="rotating-bg"></div>
+                <div class="col-xl-9 col-lg-9 col-md-12 col-sm-12 col-xs-12 offset-xl-3 offset-lg-3 mr_top_15">
+                    <!-- المحتوى بالعربي -->
+                    @if (Model.CurrentSection != SectionType.AboutUs)
+                    {
+                        <div class="icon_box_all style_two dark_color_one border-radius-10 mr_bottom_15">
+                            <div class="icon_content">
+                                <div class="icon">
+                                    <span class="icon-users"></span>
+                                </div>
+                                <div class="txt_content">
+                                    <h3>
+                                        <a href="@Url.Action("About", "AboutUs")" target="_self">
+                                            @(aboutUsTranslation?.Title ?? Localizer["AboutUs"])
+                                        </a>
+                                    </h3>
+                                    <p>
+                                        @if (!string.IsNullOrEmpty(aboutUsTranslation?.Description))
+                                        {
+                                            @(aboutUsTranslation.Description.Length > 100 ? aboutUsTranslation.Description.Substring(0, 100) + "..." : aboutUsTranslation.Description)
+                                        }
+                                        else
+                                        {
+                                            @Localizer["DefaultAboutDescription"]
+                                        }
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    }
+
+                    @if (Model.CurrentSection != SectionType.Strategy_Goals)
+                    {
+                        <div class="icon_box_all style_two dark_color_one border-radius-10 mr_bottom_15">
+                            <div class="icon_content">
+                                <div class="icon">
+                                    <span class="icon-target"></span>
+                                </div>
+                                <div class="txt_content">
+                                    <h3>
+                                        <a href="@Url.Action("StrategyGoals", "AboutUs")" target="_self">
+                                            @(strategyTranslation?.Title ?? Localizer["StrategyAndGoals"])
+                                        </a>
+                                    </h3>
+                                    <p>
+                                        @if (!string.IsNullOrEmpty(strategyTranslation?.Description))
+                                        {
+                                            @(strategyTranslation.Description.Length > 100 ? strategyTranslation.Description.Substring(0, 100) + "..." : strategyTranslation.Description)
+                                        }
+                                        else
+                                        {
+                                            @Localizer["DefaultStrategyDescription"]
+                                        }
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    }
+
+                    @if (Model.CurrentSection != SectionType.DirectorWord)
+                    {
+                        <div class="icon_box_all style_two dark_color_one border-radius-10 mr_bottom_15">
+                            <div class="icon_content">
+                                <div class="icon">
+                                    <span class="icon-quote"></span>
+                                </div>
+                                <div class="txt_content">
+                                    <h3>
+                                        <a href="@Url.Action("DirectorWord", "AboutUs")" target="_self">
+                                            @(directorTranslation?.Title ?? Localizer["ManagersWord"])
+                                        </a>
+                                    </h3>
+                                    <p>
+                                        @if (!string.IsNullOrEmpty(directorTranslation?.Description))
+                                        {
+                                            @(directorTranslation.Description.Length > 100 ? directorTranslation.Description.Substring(0, 100) + "..." : directorTranslation.Description)
+                                        }
+                                        else
+                                        {
+                                            @Localizer["DefaultDirectorDescription"]
+                                        }
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        }
+        else
+        {
+            <!-- النسخة الإنجليزية (LTR) -->
+            <div class="row bg-cer-animated bg-white-feature border-0 position-relative">
+                <div class="rotating-bg rotating-bg-ltr"></div>
+                <div class="col-xl-9 col-lg-9 col-md-12 col-sm-12 col-xs-12 mr_top_15">
+                    <!-- المحتوى بالإنجليزية -->
+                    @if (Model.CurrentSection != SectionType.AboutUs)
+                    {
+                        <div class="icon_box_all style_two dark_color_one border-radius-10 mr_bottom_15">
+                            <div class="icon_content">
+                                <div class="icon">
+                                    <span class="icon-users"></span>
+                                </div>
+                                <div class="txt_content">
+                                    <h3>
+                                        <a href="@Url.Action("About", "AboutUs")" target="_self">
+                                            @(aboutUsTranslation?.Title ?? Localizer["AboutUs"])
+                                        </a>
+                                    </h3>
+                                    <p>
+                                        @if (!string.IsNullOrEmpty(aboutUsTranslation?.Description))
+                                        {
+                                            @(aboutUsTranslation.Description.Length > 100 ? aboutUsTranslation.Description.Substring(0, 100) + "..." : aboutUsTranslation.Description)
+                                        }
+                                        else
+                                        {
+                                            @Localizer["DefaultAboutDescription"]
+                                        }
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    }
+
+                    @if (Model.CurrentSection != SectionType.Strategy_Goals)
+                    {
+                        <div class="icon_box_all style_two dark_color_one border-radius-10 mr_bottom_15">
+                            <div class="icon_content">
+                                <div class="icon">
+                                    <span class="icon-target"></span>
+                                </div>
+                                <div class="txt_content">
+                                    <h3>
+                                        <a href="@Url.Action("StrategyGoals", "AboutUs")" target="_self">
+                                            @(strategyTranslation?.Title ?? Localizer["StrategyAndGoals"])
+                                        </a>
+                                    </h3>
+                                    <p>
+                                        @if (!string.IsNullOrEmpty(strategyTranslation?.Description))
+                                        {
+                                            @(strategyTranslation.Description.Length > 100 ? strategyTranslation.Description.Substring(0, 100) + "..." : strategyTranslation.Description)
+                                        }
+                                        else
+                                        {
+                                            @Localizer["DefaultStrategyDescription"]
+                                        }
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    }
+
+                    @if (Model.CurrentSection != SectionType.DirectorWord)
+                    {
+                        <div class="icon_box_all style_two dark_color_one border-radius-10 mr_bottom_15">
+                            <div class="icon_content">
+                                <div class="icon">
+                                    <span class="icon-quote"></span>
+                                </div>
+                                <div class="txt_content">
+                                    <h3>
+                                        <a href="@Url.Action("DirectorWord", "AboutUs")" target="_self">
+                                            @(directorTranslation?.Title ?? Localizer["ManagersWord"])
+                                        </a>
+                                    </h3>
+                                    <p>
+                                        @if (!string.IsNullOrEmpty(directorTranslation?.Description))
+                                        {
+                                            @(directorTranslation.Description.Length > 100 ? directorTranslation.Description.Substring(0, 100) + "..." : directorTranslation.Description)
+                                        }
+                                        else
+                                        {
+                                            @Localizer["DefaultDirectorDescription"]
+                                        }
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        }
+    </div>
+    <div class="pd_bottom_50"></div>
+</section>

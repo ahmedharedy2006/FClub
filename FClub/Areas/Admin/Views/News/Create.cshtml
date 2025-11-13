@@ -1,0 +1,190 @@
+﻿@using FClub.Application.Common
+@using FClub.Domain.DTOS.News
+@model CreateNewsDto
+@inject IAppLocalizer Localizer
+@{
+    ViewData["Title"] = Localizer["AddNewNews"];
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+<section class="content">
+    <div class="row">
+        <div class="col-12">
+            <div class="box-head">
+                <div class="box-body-head">
+                    <ul class="bubbles">
+                        @for (int i = 0; i < 20; i++)
+                        {
+                            <li class="bubble"></li>
+                        }
+                    </ul>
+                    <div class="clearfix">
+                        <div class="row">
+                            <div class="col-sm-6 col-12 d-flex align-items-center">
+                                <h4 class="text-capitalize">
+                                    <b><span class="quick-link">@Localizer["News"]</span></b> - @Localizer["AddNew"]
+                                </h4>
+                            </div>
+                            <div class="col-sm-6 col-12 d-flex justify-content-end">
+                                <a asp-action="Index" class="btn btn-rss float-end">@Localizer["ViewAll"]</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-xl-12 col-12">
+            <div class="box">
+                <div class="row box-body">
+                    <div class="col-12">
+                        <form asp-action="Create" method="POST" enctype="multipart/form-data">
+                            @Html.AntiForgeryToken()
+
+                            <ul class="nav nav-tabs mb-3" id="languageTabs" role="tablist">
+                                <li class="nav-item" role="presentation">
+                                    <a class="nav-link active rounded-top" id="ar-tab" data-bs-toggle="tab" href="#ar-tabs" role="tab" aria-controls="ar-tabs" aria-selected="true">@Localizer["Arabic"]</a>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <a class="nav-link rounded-top" id="en-tab" data-bs-toggle="tab" href="#en-tabs" role="tab" aria-controls="en-tabs" aria-selected="false">@Localizer["English"]</a>
+                                </li>
+                            </ul>
+
+                            <div class="tab-content" id="languageTabsContent">
+                                <!-- Arabic Tab -->
+                                <div class="tab-pane fade show active" id="ar-tabs" role="tabpanel" aria-labelledby="ar-tab">
+                                    <div class="mb-3 row">
+                                        <label for="arTitle" class="col-sm-2 col-form-label">@Localizer["TitleAR"]</label>
+                                        <div class="col-sm-10">
+                                            <input type="text" id="arTitle" name="Translations[0].Title" class="form-control" style="direction: rtl" required>
+                                            <input type="hidden" name="Translations[0].LanguageCode" value="ar">
+                                        </div>
+                                    </div>
+
+                                    <div class="mb-3 row">
+                                        <label for="arDescription" class="col-sm-2 col-form-label">@Localizer["Description"]</label>
+                                        <div class="col-sm-10">
+                                            <textarea id="arDescription" name="Translations[0].Description" class="form-control" rows="5" style="direction: rtl"></textarea>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- English Tab -->
+                                <div class="tab-pane fade" id="en-tabs" role="tabpanel" aria-labelledby="en-tab">
+                                    <div class="mb-3 row">
+                                        <label for="enTitle" class="col-sm-2 col-form-label">@Localizer["TitleEN"]</label>
+                                        <div class="col-sm-10">
+                                            <input type="text" id="enTitle" name="Translations[1].Title" class="form-control" required>
+                                            <input type="hidden" name="Translations[1].LanguageCode" value="en">
+                                        </div>
+                                    </div>
+
+                                    <div class="mb-3 row">
+                                        <label for="enDescription" class="col-sm-2 col-form-label">@Localizer["Description"]</label>
+                                        <div class="col-sm-10">
+                                            <textarea id="enDescription" name="Translations[1].Description" class="form-control" rows="5"></textarea>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Image Upload -->
+                            <div class="row mt-3">
+                                <div class="col-sm-12">
+                                    <div class="row">
+                                        <div class="col-sm-2">
+                                            <label for="imageFile" class="mt-5 col-sm-2 col-form-label">@Localizer["Image"]</label>
+                                        </div>
+                                        <div class="col-sm-10">
+                                            <input type="file" id="imageFile" name="imageFile" class="form-control" accept="image/*">
+                                            <font class="hint">@Localizer["ImageHint"]</font>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Image Preview -->
+                            <div class="row mt-3" id="imagePreviewContainer" style="display: none;">
+                                <div class="col-sm-12">
+                                    <div class="row">
+                                        <div class="col-sm-2"></div>
+                                        <div class="col-sm-10">
+                                            <img id="imagePreview" class="img-thumbnail" style="max-height: 200px; max-width: 300px;">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Existing Image URL (for edit) -->
+                            <input type="hidden" asp-for="ImageUrl" id="imageUrl">
+
+                            <div class="col-12 d-flex justify-content-end mt-4">
+                                <button type="submit" class="btn btn-rss mt-10">@Localizer["Save"]</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script>
+        // Image preview functionality
+        document.getElementById('imageFile').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            const preview = document.getElementById('imagePreview');
+            const previewContainer = document.getElementById('imagePreviewContainer');
+
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    preview.src = e.target.result;
+                    previewContainer.style.display = 'block';
+                }
+                reader.readAsDataURL(file);
+            } else {
+                previewContainer.style.display = 'none';
+            }
+        });
+
+        // Form validation
+        document.querySelector('form').addEventListener('submit', function(e) {
+            const arTitle = document.getElementById('arTitle').value.trim();
+            const enTitle = document.getElementById('enTitle').value.trim();
+
+            if (!arTitle || !enTitle) {
+                e.preventDefault();
+                alert('@Localizer["ValidationEnterTitles"]');
+                return false;
+            }
+
+            // Check if at least one translation has title
+            let hasValidTranslation = false;
+            document.querySelectorAll('input[name*="Title"]').forEach(input => {
+                if (input.value.trim()) {
+                    hasValidTranslation = true;
+                }
+            });
+
+            if (!hasValidTranslation) {
+                e.preventDefault();
+                alert('@Localizer["ValidationEnterArabicTitle"]');
+                return false;
+            }
+        });
+
+        // Initialize tabs
+        var triggerTabList = [].slice.call(document.querySelectorAll('#languageTabs a'))
+        triggerTabList.forEach(function (triggerEl) {
+            var tabTrigger = new bootstrap.Tab(triggerEl)
+            triggerEl.addEventListener('click', function (event) {
+                event.preventDefault()
+                tabTrigger.show()
+            })
+        });
+    </script>
+}
